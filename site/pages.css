@@ -1,16 +1,7 @@
-/* 내 취향, 어떻게 찾나요, 없는 쪽 */
+/* 이용 방법, 없는 쪽 */
 .sheet-top { position: relative; padding: 128px 20px 56px; background: linear-gradient(var(--sky), var(--c-bg)); text-align: center; overflow: clip; }
 .sheet-top h1 { font-size: var(--fs-verdict); } .sheet-top .cloud:nth-of-type(1) { top: 96px; left: 12%; } .sheet-top .cloud:nth-of-type(2) { top: 132px; right: 10%; scale: .8; }
 .top nav [aria-current] { background: color-mix(in oklab, var(--c-bg) 72%, transparent); } .scrolled .top nav [aria-current] { background: var(--c-surface); }
-
-/* 줄에 건 내 이름. 한 줄마다 끈이 하나씩 지나간다 */
-.basket { --row: 312px; display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); grid-auto-rows: var(--row); gap: 0 26px; max-width: 1080px; min-height: 0; margin: 0 auto; padding: 14px 32px 20px; list-style: none; background: repeating-linear-gradient(#0000 0 12px, color-mix(in oklab, color-mix(in oklab, var(--c-action) 55%, var(--c-text)) 60%, var(--c-bg)) 12px 16px, #0000 16px var(--row)); }
-.basket[hidden] { display: none; }
-.basket .tag { width: auto; height: max-content; margin-inline: 0; }
-.basket .tag-name { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; min-height: 0; margin-top: 8px; }
-.tag-news { display: block; margin-top: 8px; font-size: var(--fs-tiny); font-weight: 700; }
-.tag-row { display: flex; align-items: center; justify-content: space-between; margin: 8px -8px -8px 0; } .tag-see { display: flex; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 4px; } .tag-del { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: none; } .tag-del .ico { width: 21px; height: 21px; } .tag-del:hover { background: color-mix(in oklab, var(--c-text) 9%, transparent); }
-.mine-note { max-width: 1080px; margin: 0 auto; padding: 10px 32px 72px; font-size: var(--fs-small); } .p-mine .notice { padding: 0 20px 96px; } .notice[hidden] { display: none; } .notice a.solid { text-decoration: none; }
 
 /* 들킨 정도: 언덕 하나에서 꾀꼬리가 점점 드러난다 */
 .meadow { padding: 40px 32px 72px; text-align: center; } .meadow h2, .ask-me h2 { font-size: var(--fs-h2); }
@@ -35,5 +26,4 @@
 }
 @media (max-width: 640px) {
   .sheet-top { padding: calc(98px + env(safe-area-inset-top)) 20px 36px; } .sheet-top .cloud { display: none; } .meadow { padding: 20px 20px 48px; }
-  .basket { --row: 300px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; padding: 14px 16px 12px; } .basket .tag { padding-inline: 14px; } .basket .tag-art { width: 62px; } .mine-note { padding: 10px 20px 52px; }
 }

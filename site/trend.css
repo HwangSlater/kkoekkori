@@ -1,0 +1,44 @@
+/* 실시간 현황(머리의 한 줄, 모아 보기)과 자랑하기, 결과 아래 이어 찾기 */
+.top nav { align-items: center; }
+.now { --h: 40px; display: flex; align-items: center; gap: 4px; min-width: 0; height: 44px; padding: 0 12px 0 16px; border-radius: var(--r-pill); background: var(--c-bg); box-shadow: var(--shade); font-weight: 700; font-size: var(--fs-small); text-align: left; transition: transform .2s var(--boing); }
+.now:hover { transform: translateY(-2px); } .now:active { transform: scale(.96); } .now > i .ico { width: 18px; height: 18px; }
+.now-win { position: relative; display: block; width: 214px; height: var(--h); overflow: hidden; }
+.now-row { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.now-row b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; } .now-say { flex: none; margin-left: auto; font-size: var(--fs-tiny); font-weight: 400; } .now-row:is(.is-safe, .is-tip) .now-say { font-weight: 700; color: color-mix(in oklab, var(--c-action) 62%, var(--c-text)); }
+.now-no { flex: none; min-width: 12px; font-family: var(--f-heading); font-weight: 900; color: color-mix(in oklab, var(--c-action) 78%, var(--c-text)); } .now-no:empty { display: none; }
+.now-row.in { animation: roll-in .42s var(--ease) both; } .now-row.out { animation: roll-out .42s var(--ease) both; }
+
+/* 친구 얼굴만 동그랗게(결과 아래 대화) */
+.face { flex: none; display: block; width: var(--f, 34px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--c-accent); } .face svg { display: block; width: 124%; margin: -10% 0 0 -12%; overflow: visible; } .face .say { display: none; }
+
+/* 모아 보기 */
+/* 제목과 닫기는 두고 목록만 넘긴다 */
+.trend[open] { display: flex; flex-direction: column; overflow: hidden; } .trend-body { min-height: 0; margin: 0 -24px; padding: 0 24px; overflow-y: auto; overscroll-behavior: contain; }
+.trend h2 { font-size: var(--fs-shout); padding: 0 44px; text-wrap: balance; } .trend-note { margin-top: 14px; font-size: var(--fs-small); text-wrap: balance; }
+.whos { margin: 14px 0 0; padding: 0; list-style: none; text-align: left; } .whos li + li { border-top: 2px solid color-mix(in oklab, var(--c-surface) 60%, var(--c-bg)); }
+.who { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 6px 10px; background: none; text-align: left; transition: background .15s var(--ease); border-radius: 14px; } .who:hover { background: var(--wash); }
+.who-no { flex: none; width: 34px; font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-count); text-align: center; } .who-no.is-top { color: color-mix(in oklab, var(--c-action) 82%, var(--c-text)); font-size: var(--fs-shout); } .who.is-tip .who-no { width: auto; font-size: var(--fs-tiny); }
+.who-text { flex: 1; min-width: 0; } .who-text b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--f-heading); font-weight: 700; font-size: var(--fs-count); line-height: 1.35; } .who-text span { display: block; font-size: var(--fs-tiny); }
+.who.is-safe .who-text span { font-weight: 700; color: color-mix(in oklab, var(--c-action) 62%, var(--c-text)); } .who-when { flex: none; font-size: var(--fs-tiny); }
+.whos.chat li + li { border: 0; } .whos.chat .who { padding: 5px 0; gap: 14px; } .whos.chat .who:hover { background: none; } .whos.chat .face { --f: 50px; }
+.whos.chat .who-text { position: relative; padding: 9px 18px 11px; border-radius: 20px; background: var(--wash); } .whos.chat .who-text::before { content: ""; position: absolute; left: -6px; top: 22px; width: 14px; height: 14px; border-radius: 3px; background: inherit; rotate: 45deg; } .whos.chat .who:hover .who-text { background: var(--c-surface); } .whos.chat .who-when { order: 3; min-width: 48px; text-align: right; }
+
+/* 자랑하기 */
+.boast { margin-top: 26px; text-align: center; } .boast-title { font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-shout); } .boast-note { margin-top: 4px; font-size: var(--fs-small); overflow-wrap: anywhere; text-wrap: balance; } .boast .acts { margin-top: 14px; }
+.boast.pop-in { animation: pop-in .45s var(--boing); } [data-act=brag]:hover .ico { transform: rotate(-12deg) scale(1.1); }
+
+/* 이어 찾기: 적는 칸이 아래에 따라다닌다 */
+.next-list .whos { max-width: 520px; margin: 18px auto 0; } .ground .whos li + li { border-color: color-mix(in oklab, var(--c-bg) 46%, transparent); } .ground .who:hover { background: color-mix(in oklab, var(--c-bg) 42%, transparent); } .ground .whos.chat .who-text { background: var(--c-bg); } .ground .whos.chat .who:hover { background: none; } .ground .whos.chat .face { background: var(--c-surface); }
+.next-list > .plain { margin-top: 14px; }
+.next .ask { position: sticky; z-index: 3; bottom: calc(14px + env(safe-area-inset-bottom)); margin-top: 26px; } .next .ask > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .next .field { animation: rise-in .5s 1.6s var(--boing) both; }
+.next .ask::before { content: ""; position: absolute; z-index: -1; inset: -26px -20px -20px; background: linear-gradient(#0000, var(--hill-front) 60%); pointer-events: none; animation: rise-in .5s 1.6s both; }
+
+@keyframes roll-in { from { transform: translateY(100%); opacity: 0; } } @keyframes roll-out { to { transform: translateY(-100%); opacity: 0; } }
+@keyframes rise-in { from { transform: translateY(40px); opacity: 0; } } @keyframes pop-in { from { transform: scale(.92); opacity: 0; } }
+
+/* 컴퓨터에서는 단추 바로 아래로 펼친다 */
+@media (min-width: 641px) { .sheet.trend { margin: 70px max(32px, env(safe-area-inset-right)) auto auto; max-height: calc(100% - 100px); } }
+@media (max-width: 640px) {
+  /* 제목이 바로 아래 크게 있으니 머리에는 꾀꼬리만 두고 자리를 현황에 준다 */
+  .top:has(.now) { gap: 6px; } .top:has(.now) .brand { min-width: 44px; justify-content: center; font-size: 0; } .top:has(.now) .brand-nut { width: 32px; } .top:has(.now) nav { flex: 1; min-width: 0; } .now { flex: 1; } .now-win { flex: 1; width: auto; }
+}

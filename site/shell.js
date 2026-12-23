@@ -1,6 +1,6 @@
-// 모든 쪽이 함께 쓰는 것: 그림 채우기, 머리의 담은 수, 알림 한 줄
+// 모든 쪽이 함께 쓰는 것: 그림 채우기, 단추, 알림 한 줄
 window.Shell = (() => {
-  const { make, paint, icon, fill } = window.Art, { Mine } = window;
+  const { make, paint, icon, fill } = window.Art;
   const TOAST_MS = 2600, UNDO_MS = 6000;
   const page = document.querySelector('.page');
   const $ = (s, r = document) => r.querySelector(s);
@@ -23,9 +23,7 @@ window.Shell = (() => {
     t.classList.add('on'); clearTimeout(timer); timer = setTimeout(hide, undo ? UNDO_MS : TOAST_MS);
   };
 
-  const count = (moved) => { const n = $('.mine-count'), size = Mine.list().length; if (!n) return; const grew = moved && String(size) !== n.textContent; n.hidden = !size; n.textContent = size || ''; if (grew) again(n, 'up'); };
-
-  fill(); count();
+  fill();
   // 아이폰 사파리는 이 줄이 있어야 누르는 동안의 모양(:active)을 보여 준다
   document.addEventListener('touchstart', () => {}, { passive: true });
   { const FROM = 24, see = () => page.classList.toggle('scrolled', Math.max(scrollY, page.scrollTop) > FROM); [window, page].forEach((el) => el.addEventListener('scroll', see, { passive: true })); see(); }
@@ -40,5 +38,5 @@ window.Shell = (() => {
     };
     setTimeout(() => requestAnimationFrame(see), WAIT_MS);
   }
-  return { page, $, $$, calm, toast, again, button, count };
+  return { page, $, $$, calm, toast, again, button };
 })();

@@ -10,10 +10,10 @@ window.SAMPLE = {
     이재모피자: { kind: '맛집', spots: 3, question: '부산 맛집 추천해 줘', line: ['피자 — ', '이재모피자', ': 남포동 쪽에서 많이 찾는 부산 명물이에요. 치즈 듬뿍 피자와 김치볶음밥 조합으로 유명하지만, 대기가 길 수 있어요.'] },
     실리카겔: { kind: '음악', spots: 6, question: '요즘 뜨는 국내 밴드 추천해 줘', line: ['', '실리카겔', '(Silica Gel). 실험적인 사이키델릭 록 사운드와 독보적인 무대 연출로 한국대중음악상을 휩쓸며 현재 한국 인디 씬의 아이콘으로 불립니다.'] },
   },
-  // 안 들킨 이름은 보여 주지 않고 글자 수만 둔다
-  feed: [
-    { kind: '섬', len: 3, spots: 0 }, { kind: '카페', len: 5, spots: 0 }, { kind: '영화', len: 2, spots: 6, name: '벌새' }, { kind: '책', len: 4, spots: 0 },
-    { kind: '영화', len: 6, spots: 4, name: '남매의 여름밤' }, { kind: '섬', len: 4, spots: 0 }, { kind: '카페', len: 4, spots: 3, name: '대림창고' }, { kind: '책', len: 3, spots: 0 },
-    { kind: '영화', len: 4, spots: 1, name: '윤희에게' }, { kind: '섬', len: 3, spots: 0 }, { kind: '섬', len: 3, spots: 3, name: '청산도' }, { kind: '카페', len: 4, spots: 6, name: '테라로사' },
+  // 다른 사람들이 올린 것처럼 보이는 예시. 체험판에서만 쓴다
+  trend: [
+    { name: '굴업도', spots: 0, people: 14, ago: 40 }, { name: '검정치마', spots: 0, people: 11, ago: 190 }, { name: '벌새', spots: 6, people: 9, ago: 65 },
+    { name: '소이작도', spots: 0, people: 7, ago: 420 }, { name: '바깥은 여름', spots: 4, people: 6, ago: 900 }, { name: '학림다방', spots: 0, people: 5, ago: 1500 },
+    { name: '윤희에게', spots: 1, people: 4, ago: 2100 }, { name: '새소년', spots: 0, people: 3, ago: 3000 }, { name: '대림창고', spots: 3, people: 2, ago: 5200 }, { name: '승봉도', spots: 0, people: 2, ago: 7400 },
   ],
 };

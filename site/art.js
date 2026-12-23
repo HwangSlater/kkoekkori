@@ -50,7 +50,6 @@ window.Art = (() => {
   // 가린 이름은 글자 하나에 도토리 한 알. 띄어쓰기는 세지 않는다
   const ACORN = '<svg class="one" viewBox="0 0 44 52"><path class="one-nut" d="M7 23H37C38 38 29 46 22 50C15 46 6 38 7 23Z"/><path class="one-glow" d="M13 27Q13 35 18 40"/><path class="acorn-stem" d="M22 9Q21 4 25 2"/><path class="acorn-cap" d="M22 7C34 7 41 14 41 21Q41 26 36 26H8Q3 26 3 21C3 14 10 7 22 7Z"/><path class="acorn-hatch" d="M12 11L24 25M22 8L35 24M32 11L20 25M22 8L9 24"/></svg>';
   const letters = (s) => [...s.replace(/\s/g, '')].length;
-  const acorns = (n) => ACORN.repeat(n);
   const paper = (k) => PAPER[k];
   const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${window.ICONS[k]}</svg>`;
 
@@ -67,5 +66,5 @@ window.Art = (() => {
     root.querySelectorAll('[data-thing]').forEach((el) => paint(el, thing(el.dataset.thing)));
   };
   const leaves = (n) => Array.from({ length: n }, (_, i) => `<i style="--x:${(i * 6.4 + 2) % 100}%;--d:${(i * 0.17) % 1.5}s;--r:${(i * 47) % 360}deg"></i>`).join('');
-  return { animal, nut, thing, paper, icon, acorns, letters, ACORN, paint, make, fill, leaves, CLIPS };
+  return { animal, nut, thing, paper, icon, letters, ACORN, paint, make, fill, leaves, CLIPS };
 })();

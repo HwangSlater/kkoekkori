@@ -5,7 +5,8 @@
 .stage.moving { overflow-y: visible; } .stage.moving::before { content: ''; position: absolute; inset: 100% 0 auto; height: 400px; background: color-mix(in oklab, var(--sky) 45%, var(--c-bg)); } /* 낮아지는 동안 무대 아래로 이어지는 하늘 */
 .scene, .leaves { position: absolute; inset: 0; pointer-events: none; }
 /* 큰 화면에서는 언덕이 높아지고 그 위의 것들도 같은 비율로 올라간다 */
-.hills { position: absolute; inset: auto 0 0; --k: 1; height: calc(380px * var(--k)); }
+:root { --k: 1; }
+.hills { position: absolute; inset: auto 0 0; height: calc(380px * var(--k)); }
 .hills::after { content: ''; position: absolute; inset: 100% 0 auto; height: 400px; background: var(--hill-front); } /* 무대가 다시 높아질 때 언덕 아래로 하늘이 비치지 않게 */
 .depth { position: absolute; inset: 0; pointer-events: none; }
 @media (min-width: 641px) and (min-height: 860px) { :is([data-state=home], [data-state=seek]) .hills { --k: 1.24; } }

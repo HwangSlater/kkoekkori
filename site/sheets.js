@@ -1,7 +1,7 @@
 // 휴대폰에서 아래 구역 대신 여는 창. 글과 그림은 컴퓨터용 구역의 것을 그대로 옮겨 담아 한 곳에서만 고친다
 (() => {
   const { make } = window.Art, { page, $, $$, calm } = window.Shell;
-  const talk = $('.talk'), looks = $('.looks'), pages = $('.talk-pages'), dots = $('.talk-dots'), next = $('.talk-next');
+  const talk = $('.talk'), pages = $('.talk-pages'), dots = $('.talk-dots'), next = $('.talk-next');
   const copy = (el) => { const c = el.cloneNode(true); [c, ...$$('.watch, .off', c)].forEach((x) => { x.classList.remove('off'); x.classList.add('seen'); }); return c; };
 
   // 설명 한 장: 구역의 그림과 제목, 글
@@ -20,12 +20,7 @@
     talk.close(); $('#q').focus();
   });
 
-  const OPEN = {
-    talk: () => { fillTalk(); talk.showModal(); pages.scrollLeft = 0; moved = -MOVE_MS; mark(); next.focus({ preventScroll: true }); },
-    crowd: () => { $('.looks-in').replaceChildren(copy($('main > .others')), copy($('main > .hide'))); looks.showModal(); },
-  };
-  $$('[data-open]').forEach((b) => b.addEventListener('click', () => OPEN[b.dataset.open]()));
-  // 창 안의 이름을 누르면 창을 닫고 찾는다(찾기는 app.js). 닫으면 옮겨 담은 그림을 치워 움직임을 멈춘다
-  looks.addEventListener('click', (e) => { if (e.target.closest('[data-pick]')) looks.close(); });
-  [talk, looks].forEach((d) => d.addEventListener('close', () => { page.append($('.toast')); pages.replaceChildren(); $('.looks-in').replaceChildren(); }));
+  $('[data-open=talk]').addEventListener('click', () => { fillTalk(); talk.showModal(); pages.scrollLeft = 0; moved = -MOVE_MS; mark(); next.focus({ preventScroll: true }); });
+  // 닫으면 옮겨 담은 그림을 치워 움직임을 멈춘다
+  talk.addEventListener('close', () => { page.append($('.toast')); pages.replaceChildren(); });
 })();

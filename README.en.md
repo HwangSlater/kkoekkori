@@ -57,7 +57,7 @@ We counted these rates ourselves from eight weeks of GenRank's nationwide questi
 
 - If your name was found, you see the question and the sentence it appeared in. If it's a different thing with the same name, say so and it no longer counts.
 - Save the certificate as an image or share a link. Names that weren't found are masked.
-- Names you've checked stay in your collection, ready for next week.
+- Press "Show it off" (자랑하기) to post your result to the live board. It ranks the names people posted most in the last seven days, and tapping one runs the search for you.
 - Try tapping the animals. Each one reacts differently.
 
 ## How it works
@@ -82,12 +82,13 @@ We use four [GenRank API](https://www.genrank.com/api/v2/docs.md) routes.
 
 ## How names are handled
 
-You typed it because you want to keep it to yourself, so that came first.
+You typed it because you want to keep it to yourself, so you decide whether anyone sees it.
 
-- **Names that weren't found are never stored on the server.** We keep only the number of letters and a one-way value used to tell whether two people typed the same name.
-- Other visitors see only the number of letters. Names that were found are shown, since the AI answers already said them.
+- **Searching stores nothing.** Other people see a name and its result only if you press "Show it off".
+- You can take it down any time from the same device, and it is deleted after seven days.
+- Names containing phone numbers, web addresses or swear words can't be posted.
+- IP addresses are used only to stop repeat posting and excessive searching, and are kept only as a scrambled value.
 - Names never go into a URL sent to the server. Shared links carry only the category, the number of letters and how many services mentioned it.
-- Your collection lives only in your browser.
 - Full answers are never published. You see only the one sentence we found.
 
 ## Run it yourself
@@ -102,7 +103,7 @@ python -m http.server 8000 -d site    # http://localhost:8000
 
 To run it on your own data, you need a [GenRank API key](https://www.genrank.com/api-key), a [Supabase](https://supabase.com) project and Node 18 or later.
 
-1. Run the SQL files in `supabase/migrations/` in name order in the Supabase SQL Editor.
+1. Run the SQL files in `supabase/migrations/` in name order in the Supabase SQL Editor. To block a word from being posted, run `select private.block('regex')`.
 2. Fetch this week's answers. Each question is saved as it arrives, so if the connection drops or you hit the daily limit, run the same command again to continue.
    ```bash
    node scripts/fetch_answers.mjs <API key file> <output folder>

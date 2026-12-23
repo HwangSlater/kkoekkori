@@ -1,17 +1,18 @@
 // 결과 카드와 쪽지. 그림 틀만 paint 로 넣고 이름과 문장은 모두 textContent 로 넣는다
 window.Cards = (() => {
-  const { animal, thing, paper, acorns, letters, paint, make, fill } = window.Art;
+  const { animal, thing, paper, letters, paint, make, fill } = window.Art;
   const ORDER = ['cat', 'seal', 'capybara', 'hamster', 'puppy', 'panda'];
   const NUM = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
   const TOPIC = { 섬: '섬과 산', 카페: '카페와 맛집', 맛집: '카페와 맛집' }; // 카페와 맛집은 서버가 함께 찾는다
   const NEXT = { 1: 'AI 1곳에서만 나온 이름은 10개 중 6개가 다음 주에 사라졌어요', 2: 'AI 2곳에서 나온 이름은 10개 중 8개가 다음 주에도 나왔어요' };
-  const LEVEL = ['아직 안 들켰어요', '살짝 들켰어요', '꽤 들켰어요', '이미 많이 들켰어요'];
-  const MOST = 7;      // 쪽지 한 줄에 들어가는 도토리 수
+  const LEVEL = ['', '살짝 들켰어요', '꽤 들켰어요', '이미 많이 들켰어요'];
+  const UNSEEN = '여섯 탐정 모두 찾기 실패';
   const LONG = 10;     // 이보다 긴 이름은 증서에서 한 단계 작게 쓴다
   const LOCAL = ['카페', '맛집']; // 동네 가게에는 전국 질문에서 센 비율을 쓰지 않는다
 
   const $ = (s, r) => r.querySelector(s);
-  const batchim = (s) => { const c = s.trim().at(-1)?.charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 > 0; };
+  // 받침이 있는지. 숫자와 영문은 읽는 소리로 본다(1987은 칠, 실리카겔 Silica Gel 은 엘)
+  const batchim = (s) => { const last = s.trim().replace(/[^가-힣a-z0-9]+$/i, '').at(-1) ?? ''; if (/[a-z0-9]/i.test(last)) return /[013678lmn]/i.test(last); const c = last.charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 > 0; };
   const eun = (s) => s + (batchim(s) ? '은' : '는'), eul = (s) => s + (batchim(s) ? '을' : '를');
   const levelText = (spots) => LEVEL[Math.min(spots, LEVEL.length - 1)];
   // 찾은 곳 수. 가운데 것은 굵게 쓴다
@@ -42,10 +43,10 @@ window.Cards = (() => {
   const certificate = (box, d) => {
     paint(box, CERT); fill(box);
     const name = $('.cert-name span', box);
-    if (d.hidden) { name.className = 'acorns'; paint(name, acorns(letters(d.name))); } else { name.textContent = d.name; name.parentNode.classList.toggle('long', letters(d.name) > LONG); }
+    name.textContent = d.name; name.parentNode.classList.toggle('long', letters(d.name) > LONG);
     $('.cert-body', box).textContent = certBody(d);
     $('.cert-date', box).textContent = weekText(d.week);
-    $('.cert-no', box).textContent = '여섯 탐정 모두 찾기 실패';
+    $('.cert-no', box).textContent = d.up?.no ? `제 ${d.up.no}호` : UNSEEN;
   };
   const caught = (box, d) => {
     paint(box, FOUND); fill(box);
@@ -65,13 +66,5 @@ window.Cards = (() => {
     return b;
   };
 
-  // 빨랫줄 쪽지. 안 들킨 이름은 글자 수만큼 도토리로 보인다
-  const tag = (x, i, mine) => {
-    const li = make('li', '', `tag${x.spots ? ' is-found' : ''}${mine ? ' is-mine' : ''}`); li.style.setProperty('--i', i);
-    const art = make('span', '', 'tag-art'), name = make('span', x.name ?? '', 'tag-name'); paint(art, thing(x.kind || '비밀'));
-    if (!x.name) { const bar = make('span', '', 'acorns'); paint(bar, acorns(Math.min(x.len, MOST))); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', '가린 이름'); name.append(bar); }
-    li.append(art, name, make('span', x.name ? x.kind : `${num(x.len)} 글자 ${x.kind || '비밀'}`, 'tag-what'), make('span', x.spots ? `AI ${x.spots}곳에 들킴` : '안 들킴', 'tag-mark'));
-    return li;
-  };
-  return { ORDER, num, eun, levelText, foundText, weekText, certBody, certificate, caught, spot, tag };
+  return { ORDER, UNSEEN, num, eun, eul, levelText, foundText, weekText, certBody, certificate, caught, spot };
 })();

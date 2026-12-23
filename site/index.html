@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="scene.css">
 <link rel="stylesheet" href="life.css">
 <link rel="stylesheet" href="cert.css">
-<link rel="stylesheet" href="others.css">
+<link rel="stylesheet" href="trend.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="sheets.css">
 </head>
@@ -30,7 +30,7 @@
 <div class="page" data-state="home">
   <header class="top" data-base="1">
     <a class="brand" href="index.html" data-home><span class="brand-nut" data-nut></span>못 찾겠다 꾀꼬리!</a>
-    <nav aria-label="메뉴"><a href="mine.html" class="mine"><i data-icon="acorn"></i><span>보관함</span><b class="mine-count" hidden></b></a><a href="how.html" class="how"><i data-icon="help"></i><span>이용 방법</span></a></nav>
+    <nav aria-label="메뉴"><a href="how.html" class="how"><i data-icon="help"></i><span>이용 방법</span></a></nav>
   </header>
 
   <main>
@@ -70,14 +70,13 @@
         <div class="panel p-home">
           <p class="from" hidden></p>
           <h1>못 찾겠다 꾀꼬리!</h1>
-          <p class="lead"><span>나만 알고 싶은 책이나 카페가 있나요?</span><span>AI 6곳이 이번 주에 추천했는지 찾아드려요.</span></p>
+          <p class="lead"><span>나만 알고 싶은 곳이나 작품이 있나요?</span><span>AI 6곳이 이번 주에 추천했는지 찾아드려요.</span></p>
           <form class="ask" method="dialog" novalidate>
             <label for="q">찾을 이름</label>
             <div class="field"><input id="q" name="q" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: 굴업도"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
             <p class="hint" role="status" aria-live="polite"></p>
-            <fieldset class="kinds"><legend>분야 선택</legend><label class="kind"><input type="radio" name="kind" value="책"><span data-thing="책" aria-hidden="true"></span>책</label><label class="kind"><input type="radio" name="kind" value="영화"><span data-thing="영화" aria-hidden="true"></span>영화</label><label class="kind"><input type="radio" name="kind" value="음악"><span data-thing="음악" aria-hidden="true"></span>음악</label><label class="kind"><input type="radio" name="kind" value="섬"><span data-thing="섬" aria-hidden="true"></span>섬</label><label class="kind"><input type="radio" name="kind" value="카페"><span data-thing="카페" aria-hidden="true"></span>카페</label><label class="kind"><input type="radio" name="kind" value="맛집"><span data-thing="맛집" aria-hidden="true"></span>맛집</label></fieldset>
           </form>
-          <div class="more"><button type="button" data-open="talk"><i data-icon="talk"></i>설명 듣기</button><button type="button" data-open="crowd"><i data-icon="people"></i>다른 사람 결과 보기</button></div>
+          <div class="more"><button type="button" data-open="talk"><i data-icon="talk"></i>설명 듣기</button><button type="button" data-open="trend"><i data-icon="people"></i>실시간 현황</button></div>
         </div>
         <div class="panel p-seek" role="status"><p class="seek-name"></p><p class="lead">AI 6곳의 이번 주 추천을 살펴보고 있어요</p></div>
         <div class="panel p-result"><p class="shout"></p><h2 class="verdict" tabindex="-1"></h2></div>
@@ -87,11 +86,10 @@
     <section class="ground result-only" aria-label="결과">
       <div class="card-wrap"></div>
       <div class="next">
-        <h2 class="next-title">다른 것들도 찾아볼까요?</h2>
-        <div class="picks"></div>
+        <div class="next-list"></div>
         <form class="ask small" method="dialog" novalidate>
-          <label for="q2">찾을 이름</label>
-          <div class="field"><input id="q2" name="q" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: 학림다방"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
+          <label for="q2">다음은 뭘 찾아볼까요?</label>
+          <div class="field"><input id="q2" name="q" maxlength="40" autocomplete="off" enterkeyhint="search"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
           <p class="hint" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -115,7 +113,7 @@
     <section class="duo flip home-only" data-base="5">
       <div class="duo-text">
         <h2>안 들켰다면 증서를 드려요</h2>
-        <p>이름을 가리고 공유할 수 있어요. 자랑은 하고, 이름은 비밀로 해 두세요.</p>
+        <p>증서는 이미지로 저장할 수 있어요. 자랑하기를 누르면 다른 사람들에게도 보여요.</p>
       </div>
       <div class="duo-art proof watch" aria-hidden="true">
         <div class="proof-cert"></div>
@@ -131,16 +129,6 @@
       <div class="rail" tabindex="0" role="group" aria-label="찾아볼 만한 이름"></div>
     </section>
 
-    <section class="others" data-base="11">
-      <h2>다른 사람들은 이런 걸 찾아봤어요</h2>
-      <p class="tally" role="status"></p>
-      <div class="line-wrap">
-        <svg class="rope" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q180 40 360 14T720 14T1080 14T1440 12"/></svg>
-        <div class="run" tabindex="0" role="group" aria-label="다른 사람들이 찾아본 이름"><ul class="tags"></ul></div>
-      </div>
-      <p class="others-note">안 들킨 이름은 저장하지 않고 글자 수만 보여 드려요</p>
-    </section>
-
     <section class="last home-only" data-base="12">
       <h2>내 최애는 안 들켰을까요?</h2>
       <button class="solid" type="button" data-write><i data-icon="pencil"></i>지금 찾아보기</button>
@@ -153,7 +141,7 @@
 
   <footer class="foot" data-base="13">
     <p class="foot-name">못 찾겠다 꾀꼬리!</p>
-    <nav aria-label="아래 메뉴"><a href="mine.html">보관함</a><a href="how.html">이용 방법</a></nav>
+    <nav aria-label="아래 메뉴"><a href="how.html">이용 방법</a></nav>
     <p>출처: <a class="link" href="https://www.genrank.com" rel="noopener">GenRank.com</a>, 2026년 12월 20일 주 기준</p>
     <p>이 페이지에는 데브시스터즈에서 제작한 ‘<a class="link" href="fonts/CookieRun-License.pdf">쿠키런 글꼴</a>’이 적용되어 있습니다.</p>
   </footer>
@@ -162,10 +150,6 @@
     <div class="talk-pages" tabindex="0" role="group" aria-label="옆으로 넘겨 보기"></div>
     <div class="talk-dots" aria-hidden="true"></div>
     <button class="solid talk-next" type="button">다음</button>
-  </dialog>
-  <dialog class="sheet looks" aria-label="다른 사람 결과">
-    <button class="sheet-close" type="button" data-do="close" aria-label="닫기"><i data-icon="close"></i></button>
-    <div class="looks-in"></div>
   </dialog>
   <dialog class="sheet share" aria-labelledby="share-title">
     <button class="sheet-close" type="button" data-do="close" aria-label="닫기"><i data-icon="close"></i></button>
@@ -184,10 +168,10 @@
 <script src="db.js"></script>
 <script src="cards.js"></script>
 <script src="share.js"></script>
-<script src="store.js"></script>
 <script src="shell.js"></script>
 <script src="life.js"></script>
 <script src="sheets.js"></script>
+<script src="trend.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

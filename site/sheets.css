@@ -1,4 +1,4 @@
-/* 위로 뜨는 창: 공유하기, 휴대폰의 「설명 듣기」와 「다른 사람들 보기」 */
+/* 위로 뜨는 창: 공유하기, 휴대폰의 「설명 듣기」, 실시간 현황(trend.css) */
 .sheet { width: min(100% - 32px, 440px); max-height: calc(100% - 32px); padding: 26px 24px 24px; border: 0; border-radius: var(--r-card); background: var(--c-bg); color: var(--c-text); font-family: var(--f-body); font-size: var(--fs-body); text-align: center; }
 .sheet::backdrop { background: color-mix(in oklab, var(--c-text) 46%, transparent); } .sheet[open] { animation: rise .35s var(--ease); }
 .sheet-close { position: absolute; z-index: 3; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: none; } .sheet-close:hover { background: var(--c-surface); } .sheet-close .ico { width: 24px; height: 24px; }
@@ -18,16 +18,12 @@
 .talk-dots { display: flex; justify-content: center; gap: 8px; margin: 18px 0; } .talk-dots i { width: 9px; height: 9px; border-radius: var(--r-pill); background: color-mix(in oklab, var(--c-text) 20%, var(--c-bg)); transition: width .25s var(--ease), background .25s; } .talk-dots i.on { width: 24px; background: var(--c-action); }
 .talk-next { width: calc(100% - 40px); }
 
-/* 다른 사람들 보기 */
-.looks { padding: 24px 0 26px; } .looks .others { padding: 0; } .looks .others h2 { padding: 0 60px; font-size: var(--fs-shout); text-wrap: balance; } .looks .tally { font-size: var(--fs-body); } .looks .line-wrap { margin-top: 34px; }
-.looks .hide { padding: 26px 0 0; } .looks .hide-head { justify-content: center; } .looks .hide h2 { font-size: var(--fs-count); } .looks .rail .spot { width: 148px; }
-
 @media (max-width: 640px) {
   /* 엄지가 닿는 아래에서 올라온다 */
   .sheet { width: 100%; max-width: 100%; max-height: calc(100% - 24px); margin: auto 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); border-radius: var(--r-card) var(--r-card) 0 0; } .sheet[open] { animation: sheet .35s var(--ease); }
   .more { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
   .more button { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 16px; border-radius: var(--r-pill); background: var(--c-bg); font-weight: 700; font-size: var(--fs-small); white-space: nowrap; transition: transform .2s var(--boing); } .more button:active { transform: scale(.95); }
-  .page[data-state=home] main > :is(.tell, .duo, .hide, .others, .last) { display: none; }
+  .page[data-state=home] main > :is(.tell, .duo, .hide, .last) { display: none; }
 }
 @media (max-width: 359px) { .more button { padding: 0 13px; } .more .ico { display: none; } }
 /* 키 작은 휴대폰에서도 단추까지 한눈에 */
