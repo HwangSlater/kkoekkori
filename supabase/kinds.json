@@ -1,0 +1,8 @@
+{
+  "책": { "from": ["content", "products"], "match": "^books?-" },
+  "영화": { "from": ["content"], "match": "(^|-)(film|films|movie|movies)(-|$)" },
+  "음악": { "from": ["people", "services", "products", "software", "places"], "match": "(^|-)(music|songs?|bands?)(-|$)", "skip": "^education-|academies|^ai-tools|streaming" },
+  "섬": { "from": ["places"], "match": "(island|mountain|hiking|national-parks)", "skip": "(gear|brand)" },
+  "카페": { "regions": ["places-cafes"] },
+  "맛집": { "regions": ["places-dining", "places-dining-korean", "places-dining-western", "places-dining-chinese", "places-dining-japanese"] }
+}

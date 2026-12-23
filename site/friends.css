@@ -1,0 +1,85 @@
+/* 친구들의 색, 표정, 몸짓. 색은 모두 tokens.css 의 여섯 색에서 섞는다 */
+.art-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.move { position: relative; }
+.beast, .kko { display: block; width: 100%; overflow: visible; transform-origin: 50% 100%; }
+.beast { --fur: var(--c-bg); --in: var(--rosy); transform-origin: 50% 97%; }
+.beast.puppy { --fur: color-mix(in oklab, var(--c-bg) 90%, color-mix(in oklab, var(--c-action) 40%, var(--c-accent))); --ear: color-mix(in oklab, var(--c-bg) 76%, color-mix(in oklab, var(--c-action) 60%, var(--c-accent))); --cloth: color-mix(in oklab, color-mix(in oklab, var(--c-action) 72%, var(--c-text)) 64%, var(--c-accent)); --trim: var(--c-action); }
+.beast.cat { --fur: color-mix(in oklab, color-mix(in oklab, var(--c-action) 56%, var(--c-accent)) 86%, var(--c-bg)); --in: color-mix(in oklab, var(--c-action) 30%, var(--c-bg)); --cloth: color-mix(in oklab, var(--c-text) 76%, var(--c-bg)); --trim: var(--c-action); }
+.beast.capybara { --fur: color-mix(in oklab, color-mix(in oklab, var(--c-action) 58%, var(--c-text)) 62%, var(--c-accent)); --in: oklch(from var(--fur) calc(l - .12) c h); --cloth: color-mix(in oklab, #607b8f 62%, var(--c-bg)); --trim: var(--c-accent); }
+.beast.hamster { --fur: color-mix(in oklab, color-mix(in oklab, var(--c-action) 40%, var(--c-accent)) 88%, var(--c-bg)); --cloth: color-mix(in oklab, color-mix(in oklab, var(--c-action) 60%, var(--c-text)) 86%, var(--c-bg)); --trim: var(--c-accent); }
+.beast.panda { --fur: color-mix(in oklab, var(--c-bg) 97%, var(--c-text)); --cloth: color-mix(in oklab, var(--leafy) 82%, var(--c-text)); --trim: var(--c-accent); }
+.beast.seal { --fur: color-mix(in oklab, #607b8f 20%, var(--c-bg)); --cloth: color-mix(in oklab, var(--c-action) 62%, var(--c-accent)); --trim: color-mix(in oklab, var(--c-text) 84%, var(--c-bg)); }
+.beast, .kko { --dk: oklch(from var(--fur) calc(l - .065) calc(c + .018) h); --dk2: oklch(from var(--fur) calc(l - .16) calc(c + .03) h); --lt: color-mix(in oklab, var(--fur) 40%, var(--c-bg)); }
+.beast.puppy { --dk: color-mix(in oklab, var(--c-bg) 72%, color-mix(in oklab, var(--c-action) 50%, var(--c-accent))); } .beast.panda { --dk: color-mix(in oklab, #607b8f 26%, var(--c-bg)); } .beast.seal { --dk: color-mix(in oklab, #607b8f 42%, var(--c-bg)); --dk2: color-mix(in oklab, #607b8f 70%, var(--c-bg)); }
+
+.fur { fill: var(--fur); } .fur-deep { fill: var(--dk); } .shade { fill: var(--dk); opacity: .55; } .light { fill: var(--c-bg); opacity: .16; }
+.soft { fill: var(--lt); } .in { fill: var(--in); }
+.ink { fill: var(--c-text); } .glint { fill: var(--c-bg); }
+.nose-pink { fill: color-mix(in oklab, var(--c-action) 78%, var(--c-text)); }
+.cheeks { fill: var(--c-action); opacity: .4; } .blush-line { fill: none; stroke: var(--c-action); stroke-width: 1.7; stroke-linecap: round; opacity: .75; }
+.line, .stripe, .tail { fill: none; stroke: var(--c-text); stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+.thin { stroke-width: 1.7; opacity: .42; } .thin2 { stroke-width: 1.8; }
+.stripe { stroke: color-mix(in oklab, var(--fur) 50%, color-mix(in oklab, var(--c-action) 70%, var(--c-text))); stroke-width: 4.4; } .tail { stroke: var(--fur); stroke-width: 13; } .tip { stroke: color-mix(in oklab, var(--fur) 50%, color-mix(in oklab, var(--c-action) 70%, var(--c-text))); }
+.petal { fill: var(--c-bg); } .pollen { fill: var(--c-action); }
+.sprout-leaf { fill: var(--leafy); } .sprout-leaf.two { fill: var(--bush); }
+.pale { fill: color-mix(in oklab, var(--fur) 14%, var(--c-bg)); } .black { fill: color-mix(in oklab, var(--c-text) 78%, var(--c-bg)); } .mask { fill: color-mix(in oklab, var(--c-text) 46%, var(--c-bg)); } .muzzle { fill: var(--dk); } .ear-soft { fill: var(--ear); }
+.tongue { fill: color-mix(in oklab, var(--c-action) 58%, var(--rosy)); } .teeth { fill: var(--c-bg); stroke: var(--c-text); stroke-width: 1.2; } .spot-dot, .peel-dot { fill: none; stroke: var(--c-text); stroke-width: 2.4; stroke-linecap: round; }
+.capybara { --limb: color-mix(in oklab, var(--dk) 84%, var(--c-text)); } .capybara :is(.paw ellipse, .feet ellipse) { fill: var(--limb); } .capybara .toes { stroke: var(--fur); }
+.panda :is(.paw ellipse, .fur-deep) { fill: color-mix(in oklab, var(--c-text) 78%, var(--c-bg)); }
+/* 손에 든 것과 머리 위 귤 */
+.peel { fill: color-mix(in oklab, var(--c-action) 88%, var(--c-accent)); } .peel-top { fill: var(--leafy); } .peel-dot { stroke: color-mix(in oklab, var(--c-action) 74%, var(--c-text)); opacity: .6; }
+.note { fill: var(--c-bg); } .note-back { fill: var(--c-accent); } .note-line, .note-ring { fill: none; stroke: color-mix(in oklab, var(--c-text) 46%, var(--c-bg)); stroke-width: 2; stroke-linecap: round; } .note-ring { stroke: var(--c-text); stroke-width: 2.4; } .cane { fill: none; stroke: var(--leafy); stroke-width: 6; stroke-linecap: round; }
+
+/* 탐정 옷. 천 색 하나(--cloth)에서 접힌 곳, 체크 줄, 박음질 색을 낸다 */
+.beast { --cloth-deep: oklch(from var(--cloth) calc(l - .085) calc(c + .008) h); --cloth-lit: oklch(from var(--cloth) calc(l + .1) c h); }
+.cloth { fill: var(--cloth); } .cloth-deep, .bill { fill: var(--cloth-deep); } .bill { stroke: var(--cloth); stroke-width: 1.6; } .gloss { fill: var(--c-bg); opacity: .3; } .shirt { fill: var(--c-bg); }
+.weave, .stitch { fill: none; stroke: var(--cloth-lit); stroke-width: 2.6; stroke-linecap: round; opacity: .75; } .stitch { stroke-width: 1.7; stroke-dasharray: 3.4 3.6; opacity: .9; }
+.trim { fill: var(--trim); } .trim-deep { fill: oklch(from var(--trim) calc(l - .1) c h); } .buckle { fill: none; stroke: var(--trim); stroke-width: 2.8; } .button { fill: var(--trim); }
+
+/* 손과 돋보기 */
+.paw { transform-box: fill-box; transform-origin: center; transition: transform .34s var(--boing); } .paw ellipse { fill: var(--dk); }
+.toes { fill: none; stroke: var(--dk2); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity .2s .1s; }
+.reach { fill: none; stroke: var(--dk); stroke-width: 18; stroke-linecap: round; opacity: 0; transition: opacity .14s; } .reach.in-sleeve { stroke: var(--cloth); } .capybara .reach { stroke: var(--limb); }
+/* 이름을 적는 동안: 눈을 질끈 감고 두 손으로 볼을 꾹 누른다. 떨림은 그림 통째로(조각을 늘 움직이면 매 장면 다시 칠한다) */
+.tight { fill: none; stroke: var(--c-text); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; } .blush { transform-box: fill-box; transform-origin: center; transition: transform .3s var(--boing); }
+.typing .stage :is(.toes, .reach, .tight) { opacity: 1; } .typing .stage .reach { transition-delay: .1s; } .typing .stage .beast :is(.open, .glad, .hold) { opacity: 0; } .typing .stage .beast .blush { transform: scale(1.35); }
+.typing .stage .pl { transform: translate(var(--l1), var(--up)) rotate(18deg) scale(1.3, 1.15); } .typing .stage .pr { transform: translate(var(--l2), var(--up)) rotate(-18deg) scale(1.3, 1.15); }
+.typing .stage .beast { animation: tremble .34s ease-in-out infinite; } .easy.typing .stage .beast { animation: none; }
+.tool { opacity: 0; transform: translateY(20px); transition: opacity .2s, transform .34s var(--boing); }
+.lens { fill: color-mix(in oklab, var(--c-bg) 90%, var(--sky)); stroke: var(--c-text); stroke-width: 5; } .grip { stroke: var(--c-action); stroke-width: 8.5; stroke-linecap: round; } .gleam { fill: none; stroke: var(--c-surface); stroke-width: 3; stroke-linecap: round; }
+:is([data-state=seek] .stage, .near, .crowd, .is-wait) .tool { opacity: 1; transform: none; }
+:is([data-state=seek] .stage, .near, .crowd, .is-wait) .pr { transform: translate(var(--gx), var(--gy)); } :is([data-state=seek] .stage, .near, .crowd, .is-wait) .hold { opacity: 0; }
+/* 찾는 동안에는 두 눈을 굴리고, 찾으면 웃는다 */
+[data-state=seek] .stage .beast .open { animation: glance 2.8s ease-in-out infinite; }
+.near .open { opacity: 0; } .near .glad { opacity: 1; }
+
+/* 표정: 보통, 웃음, 식은땀 */
+.glad, .sweat { opacity: 0; }
+.sweat { fill: color-mix(in oklab, #607b8f 40%, var(--c-surface)); transform-box: fill-box; transform-origin: 50% 0; }
+.happy .open, [data-state=safe] .stage .kko .open { opacity: 0; } .happy .glad, [data-state=safe] .stage .kko .glad { opacity: 1; }
+[data-state=safe] .stage .beast .sweat, [data-state=caught] .stage .kko .sweat { opacity: 1; animation: drip 1.5s ease-in 3; }
+
+/* 꾀꼬리 */
+.kko { --fur: color-mix(in oklab, var(--c-accent) 78%, var(--c-action)); --yel: oklch(from var(--c-accent) calc(l - .01) calc(c + .042) calc(h - 6)); }
+.kko-body { fill: var(--yel); } .kko-shade { fill: oklch(from var(--yel) calc(l - .07) calc(c + .02) calc(h - 8)); opacity: .6; } .kko-belly { fill: color-mix(in oklab, var(--yel) 34%, var(--c-bg)); } .kko-down { fill: none; stroke: oklch(from var(--yel) calc(l - .06) c h); stroke-width: 2; stroke-linecap: round; opacity: .7; }
+.kko-wing { fill: oklch(from var(--yel) calc(l - .045) calc(c + .015) calc(h - 5)); } .kko-tip, .kko-mask, .kko-tail { fill: color-mix(in oklab, var(--c-text) 90%, var(--c-bg)); }
+.kko-foot { fill: none; stroke: var(--c-action); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.beak-top { fill: var(--c-action); } .beak-low { fill: color-mix(in oklab, var(--c-action) 66%, var(--c-text)); }
+.acorn { --cap: color-mix(in oklab, color-mix(in oklab, var(--c-action) 62%, var(--c-text)) 86%, var(--c-bg)); transform-origin: 80px 70px; }
+.acorn-cap { fill: var(--cap); } .acorn-rim { fill: oklch(from var(--cap) calc(l - .07) c h); } .acorn-hatch { fill: none; stroke: oklch(from var(--cap) calc(l - .1) c h); stroke-width: 2.2; opacity: .55; stroke-linecap: round; } .acorn-light { fill: var(--c-bg); opacity: .26; }
+.acorn-stem { fill: none; stroke: oklch(from var(--cap) calc(l - .05) c h); stroke-width: 6.5; stroke-linecap: round; } .acorn-leaf { fill: var(--leafy); } .acorn-vein { fill: none; stroke: var(--bush-lit); stroke-width: 1.8; stroke-linecap: round; }
+.one { --cap: color-mix(in oklab, color-mix(in oklab, var(--c-action) 62%, var(--c-text)) 86%, var(--c-bg)); display: inline-block; width: 1em; overflow: visible; } .one-nut { fill: color-mix(in oklab, var(--c-accent) 40%, var(--c-action)); } .one-glow { fill: none; stroke: var(--c-bg); stroke-width: 3; stroke-linecap: round; opacity: .5; } .one .acorn-hatch { stroke-width: 1.8; } .one .acorn-stem { stroke-width: 4; }
+.wing { transform-origin: 34px 116px; }
+[data-state=safe] .stage .wing { animation: flap .5s ease-in-out 6; }
+[data-state=caught] .stage .beak-low { transform: translateY(2px) scaleY(1.5); transform-box: fill-box; transform-origin: 50% 0; }
+[data-state=caught] .stage .kko .acorn { animation: hat-off .6s .5s var(--boing) both; }
+
+@keyframes glance { 0%, 15%, 100% { transform: translateX(-3px); } 45%, 75% { transform: translateX(3.5px); } }
+@keyframes tremble { 25% { transform: translateX(-.8px); } 75% { transform: translateX(.8px); } }
+@keyframes nod { 0%, 100% { transform: none; } 30% { transform: rotate(-2.4deg); } 70% { transform: rotate(2deg) translateY(1px); } }
+@keyframes drip { 0% { opacity: 0; transform: translateY(-3px) scale(.6); } 25%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(12px); } }
+@keyframes flap { 50% { transform: rotate(15deg); } }
+@keyframes flop { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-4deg); } }
+@keyframes tail { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes step { 50% { transform: translateY(-6px); } }
+@keyframes hat-off { 40% { transform: translateY(-24px) rotate(-9deg); } }

@@ -1,0 +1,71 @@
+// 그림 모음: 숨은 것들, 풍경, 증서. 캐릭터는 cast.js 에 있다
+window.Art = (() => {
+  const { animal, nut, eye, cheek } = window.Cast;
+  const CLIPS = `${window.Cast.CLIPS}<path id="stamp-arc" d="M25.5 70A44.5 44.5 0 0 1 114.5 70"/>`;
+  const daisy = (x, y, r = 5) => `<g class="daisy" transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<ellipse class="petal" cx="0" cy="${-r}" rx="${r * 0.72}" ry="${r * 0.95}" transform="rotate(${a})"/>`).join('')}<circle class="pollen" r="${r * 0.62}"/></g>`;
+  // 도장 테두리: 둥근 끝이 번갈아 나온다
+  const spikes = (cx, cy, R, r, n) => {
+    const at = (rad, i) => { const a = (Math.PI * i) / n - Math.PI / 2; return `${(cx + rad * Math.cos(a)).toFixed(1)} ${(cy + rad * Math.sin(a)).toFixed(1)}`; };
+    let d = `M${at(r, -1)}`; for (let i = 0; i < 2 * n; i += 2) d += `Q${at(R * 1.07, i)} ${at(r, i + 1)}`; return `${d}Z`;
+  };
+
+  // 숨은 것들: 책, 영화, 노래, 섬, 카페, 맛집. 도토리처럼 모두 얼굴이 있다
+  const face = (x, y, w = 13) => `${cheek(x - w - 7, y + 8, 0.6)}${cheek(x + w + 7, y + 8, 0.6)}<g class="eyes open">${eye(x - w, y, 0.68)}${eye(x + w, y, 0.68)}</g><path class="line" d="M${x - 5} ${y + 7}Q${x} ${y + 12} ${x + 5} ${y + 7}"/>`;
+  const THINGS = {
+    비밀: `<path class="t-deep" d="M14 60H106V98Q106 108 96 108H24Q14 108 14 98Z"/><path class="t-main" d="M14 60Q14 26 48 26H72Q106 26 106 60V66H14Z"/><path class="t-mark" d="M26 30H38V108H26ZM82 30H94V108H82Z"/><path class="t-page" d="M48 52H72V72Q72 80 60 80Q48 80 48 72Z"/><path class="t-dark" d="M60 58a5 5 0 0 1 3 9l2 7H55l2-7a5 5 0 0 1 3-9Z"/>`,
+    책: `<path class="t-page" d="M30 20H96V108H30Z"/><path class="t-main" d="M26 14H90Q96 14 96 20V96H34Q26 96 26 104Z"/><path class="t-deep" d="M26 14H36V96Q26 96 26 104Z"/><path class="t-main" d="M26 104Q26 112 34 112H96V106H34Q31 106 31 103Z"/><path class="t-mark" d="M74 14H86V40L80 34L74 40Z"/>${face(65, 62)}`,
+    영화: `<path class="t-dark" d="M18 50H102V100Q102 108 94 108H26Q18 108 18 100Z"/><g class="t-clap"><path class="t-page" d="M18 34H102V50H18Z"/><path class="t-dark" d="M18 34H30L22 50H18ZM44 34H58L50 50H36ZM72 34H86L78 50H64ZM98 34H102V50H92Z"/></g><path class="t-panel" d="M27 58H93V94Q93 100 87 100H33Q27 100 27 94Z"/>${face(60, 76)}`,
+    음악: `<rect class="t-main" x="12" y="34" width="96" height="68" rx="12"/><rect class="t-page" x="21" y="43" width="78" height="38" rx="9"/><path class="t-deep" d="M34 102L40 88H80L86 102Z"/><g class="t-reel"><circle class="t-dark" cx="42" cy="61" r="11"/><circle class="t-page" cx="42" cy="61" r="4.4"/><path class="t-teeth" d="M42 52V56M42 66V70M33 61H37M47 61H51"/></g><g class="t-reel"><circle class="t-dark" cx="78" cy="61" r="11"/><circle class="t-page" cx="78" cy="61" r="4.4"/><path class="t-teeth" d="M78 52V56M78 66V70M69 61H73M83 61H87"/></g>${cheek(28, 75, 0.55)}${cheek(92, 75, 0.55)}<path class="line" d="M55 71Q60 77 65 71"/>`,
+    섬: `<g class="t-tree"><path class="t-trunk" d="M82 52Q86 36 80 22"/><path class="t-green" d="M80 24C70 10 58 14 54 24C64 20 72 22 80 24ZM80 24C80 8 94 4 102 12C92 12 86 18 80 24ZM80 24C94 18 106 26 106 38C98 30 90 28 80 24ZM80 24C68 24 62 34 64 44C70 36 74 30 80 24Z"/></g><path class="t-green" d="M14 96C16 62 36 44 60 44C84 44 104 62 106 96Z"/><path class="t-sand" d="M4 104C14 88 106 88 116 104V112H4Z"/>${face(58, 70)}`,
+    카페: `<g class="t-steam"><path d="M42 30Q36 22 42 14T42 0"/><path d="M62 30Q56 22 62 14T62 0"/></g><path class="t-ring" d="M88 54Q110 52 108 70T84 88"/><path class="t-main" d="M16 40H90V76Q90 104 62 104H44Q16 104 16 76Z"/><ellipse class="t-dark" cx="53" cy="40" rx="37" ry="8"/><ellipse class="t-page" cx="53" cy="107" rx="46" ry="6"/>${face(53, 66)}`,
+    맛집: `<g class="t-steam"><path d="M46 20Q41 13 46 7T46 -6"/><path d="M66 20Q61 13 66 7T66 -6"/></g><path class="t-sticks" d="M72 46L108 10M80 50L116 18"/><path class="t-page" d="M22 60C20 48 28 42 34 42C36 32 46 28 54 31C62 25 74 28 78 36C88 35 98 44 98 60Z"/><path class="t-grain" d="M40 47l5 -3M56 40l5 2M72 46l5 -3M52 51l5 1M86 52l-5 -2"/><path class="t-main" d="M10 56H110C110 84 92 104 76 106H44C28 104 10 84 10 56Z"/><path class="t-mark" d="M10 56H110Q110 61 109 65H11Q10 61 10 56Z"/><path class="t-deep" d="M42 104H78L80 112H40Z"/>${face(60, 80)}`,
+  };
+  const shrub = '<svg class="shrub" viewBox="0 0 150 84"><path d="M12 84C2 84 0 74 4 64C8 52 16 50 20 48C16 22 34 4 54 6C70 7 80 16 84 26C94 16 122 18 124 44C140 48 150 62 146 74C144 82 140 84 134 84Z"/></svg>';
+  const wave = `<svg class="shrub sea" viewBox="0 0 200 60"><path class="t-sea" d="M0 14${'q8 -10 16 0t16 0'.repeat(7)}V60H0Z"/></svg>`;
+  const thing = (k) => `<svg class="thing" viewBox="0 0 120 116">${THINGS[k]}</svg>${k === '섬' ? wave : shrub}`;
+
+  // ── 풍경에 놓는 것들 ──
+  const PROPS = {
+    tree: `<svg viewBox="0 0 120 150"><path class="bark" d="M52 82C55 104 52 126 45 143Q60 139 77 143C69 126 67 104 70 82Z"/><path class="bark-line" d="M59 100V122M65 108V126"/><path class="crown" d="M60 6C82 3 97 16 97 32C115 36 119 58 106 70C104 88 82 95 66 88C52 98 26 94 22 78C4 72 2 48 20 38C20 18 40 4 60 6Z"/><path class="crown-low" d="M106 70C104 88 82 95 66 88C52 98 26 94 22 78C36 84 54 82 66 72C80 80 96 78 106 70Z"/><path class="crown-line" d="M38 36q5 6 11 1M66 26q5 6 11 1M52 58q5 6 11 1M80 52q5 6 11 1M28 60q5 5 10 1"/><circle class="fruit" cx="44" cy="50" r="4.6"/><circle class="fruit" cx="78" cy="40" r="4.6"/><circle class="fruit" cx="70" cy="68" r="4.6"/></svg>`,
+    pine: `<svg viewBox="0 0 90 150"><path class="bark" d="M39 112H51L53 144H37Z"/><path class="pine" d="M45 62C54 76 72 100 84 112C88 120 72 123 45 123C18 123 2 120 6 112C18 100 36 76 45 62Z"/><path class="pine two" d="M45 34C52 48 66 68 76 80C79 87 66 90 45 90C24 90 11 87 14 80C24 68 38 48 45 34Z"/><path class="pine three" d="M45 5C51 20 60 36 68 48C71 55 60 58 45 58C30 58 19 55 22 48C30 36 39 20 45 5Z"/></svg>`,
+    bush: `<svg viewBox="0 0 190 112"><path class="leafage" d="M16 110C0 106 -3 84 12 75C7 54 28 41 45 48C50 23 83 13 103 28C121 13 151 24 151 48C171 43 190 60 181 79C195 87 191 107 176 110Z"/><path class="leafage-low" d="M16 110C0 106 -3 84 12 75C22 90 44 92 58 82C76 98 108 98 124 82C142 94 168 92 181 79C195 87 191 107 176 110Z"/><path class="crown-line" d="M62 46q6 6 12 1M106 44q6 6 12 1M34 68q6 6 12 1M84 66q6 6 12 1M140 66q6 6 12 1"/><circle class="fruit" cx="52" cy="64" r="5"/><circle class="fruit" cx="128" cy="58" r="5"/><circle class="fruit" cx="98" cy="84" r="5"/>${daisy(74, 88, 5)}${daisy(156, 84, 4.4)}${daisy(26, 88, 4.4)}</svg>`,
+    shrub: `<svg viewBox="0 0 150 84"><path class="leafage" d="M12 83C2 83 0 73 4 64C8 52 16 50 20 48C16 22 34 4 54 6C70 7 80 16 84 26C94 16 122 18 124 44C140 48 150 62 146 73C144 81 140 83 134 83Z"/><path class="leafage-low" d="M12 83C2 83 0 73 4 64C16 74 34 74 46 66C60 78 86 78 98 66C112 76 134 76 146 73C144 81 140 83 134 83Z"/><path class="crown-line" d="M44 30q5 5 10 1M98 42q5 5 10 1M28 54q5 5 10 1M70 50q5 5 10 1"/></svg>`,
+    sun: `<svg class="rays" viewBox="0 0 160 160">${Array.from({ length: 12 }, (_, i) => `<path d="M80 ${i % 2 ? 13 : 7}V24" transform="rotate(${i * 30} 80 80)"/>`).join('')}</svg><svg class="sun-body" viewBox="0 0 160 160"><circle class="sun-face" cx="80" cy="80" r="46"/><g class="cheeks"><ellipse cx="54" cy="90" rx="7" ry="4.4"/><ellipse cx="106" cy="90" rx="7" ry="4.4"/></g><path class="line" d="M56 78Q63 71 70 78M90 78Q97 71 104 78M73 90Q80 97 87 90"/></svg>`,
+    cloud: '<svg viewBox="0 0 170 92"><path class="puff" d="M34 88C10 88 2 60 22 50C18 28 46 16 62 30C74 6 112 8 118 36C140 30 158 50 149 68C146 84 132 88 122 88Z"/><path class="puff-low" d="M34 88C10 88 2 60 22 50C24 68 48 76 64 68C82 80 108 76 118 66C130 74 142 74 149 68C146 84 132 88 122 88Z"/></svg>',
+    sleepy: '<svg viewBox="0 0 170 92"><path class="puff" d="M34 88C10 88 2 60 22 50C18 28 46 16 62 30C74 6 112 8 118 36C140 30 158 50 149 68C146 84 132 88 122 88Z"/><path class="puff-low" d="M34 88C10 88 2 60 22 50C24 74 60 82 86 80C112 80 138 80 149 68C146 84 132 88 122 88Z"/><g class="cheeks"><ellipse cx="60" cy="62" rx="6" ry="3.8"/><ellipse cx="106" cy="62" rx="6" ry="3.8"/></g><path class="line thin2" d="M62 51Q68 56 74 51M92 51Q98 56 104 51M79 60Q83 64 87 60"/></svg>',
+    sign: '<svg viewBox="0 0 170 120"><path class="post" d="M78 40H92L94 118H76Z"/><path class="board" d="M12 22Q12 14 20 14L132 10Q137 10 140 13L162 34Q165 37 162 40L142 60Q139 63 134 63L20 62Q12 62 12 54Z"/><path class="board-line" d="M22 26L128 22M24 52L130 53"/><text x="77" y="44">여긴 없어요</text><circle class="nail" cx="24" cy="38" r="2.4"/></svg>',
+    stump: '<svg viewBox="0 0 150 96"><path class="bark" d="M38 34C40 56 34 78 24 92H126C116 78 110 56 112 34Z"/><path class="bark-line" d="M54 56V80M72 60V86M94 54V78"/><ellipse class="ring-out" cx="75" cy="34" rx="37" ry="14"/><path class="ring-in" d="M75 27C92 27 98 33 96 37C92 43 58 43 54 36C54 31 66 30 75 31C84 32 86 36 78 37"/><g class="shroom" transform="translate(116 48)"><path class="stem" d="M-6 14H6L8 44H-8Z"/><path class="hood" d="M-22 18C-22 -6 22 -6 22 18Q0 25 -22 18Z"/><circle class="glint" cx="-8" cy="7" r="3.2"/><circle class="glint" cx="6" cy="3" r="2.6"/><circle class="glint" cx="12" cy="12" r="2.4"/></g><g class="shroom" transform="translate(142 68) scale(.62)"><path class="stem" d="M-6 14H6L8 40H-8Z"/><path class="hood" d="M-22 18C-22 -6 22 -6 22 18Q0 25 -22 18Z"/><circle class="glint" cx="-6" cy="8" r="3.4"/><circle class="glint" cx="9" cy="8" r="3"/></g></svg>',
+    butterfly: '<svg viewBox="0 0 40 34"><g class="wings"><g><path d="M19 18C12 2 0 2 2 13C3 19 10 21 19 18ZM19 19C10 19 5 25 9 30C14 33 19 27 19 19Z"/></g><g><path d="M21 18C28 2 40 2 38 13C37 19 30 21 21 18ZM21 19C30 19 35 25 31 30C26 33 21 27 21 19Z"/></g></g><path class="line thin2" d="M20 12V28M20 12Q18 6 15 5M20 12Q22 6 25 5"/></svg>',
+    grass: '<svg viewBox="0 0 34 20"><path d="M4 20Q3 9 0 5Q8 9 9 20ZM10 20Q11 6 15 0Q17 9 16 20ZM18 20Q20 10 27 5Q24 13 25 20ZM26 20Q28 14 34 12Q31 16 31 20Z"/></svg>',
+  };
+
+  // ── 증서에 쓰는 것들 ──
+  const half = Array.from({ length: 9 }, (_, i) => { const t = (100 + i * 17) * Math.PI / 180, r = 92, x = 110 + r * Math.cos(t), y = 104 + r * Math.sin(t), deg = 100 + i * 17; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg + 90})"><path class="lf" d="M0 0C6 -13 17 -17 26 -13C23 -3 12 5 0 0Z"/><path class="lf two" d="M0 0C6 12 16 16 25 14C24 4 13 -4 0 0Z"/>${i % 3 === 1 ? '<circle class="fruit" cx="3" cy="-9" r="4.2"/>' : ''}</g>`; }).join('');
+  const PAPER = {
+    wreath: `<svg viewBox="0 0 220 214"><g class="wreath-l">${half}</g><g transform="translate(220 0) scale(-1 1)"><g class="wreath-r">${half}</g></g><path class="knot" d="M110 198C98 186 84 190 82 198C84 207 98 209 110 198ZM110 198C122 186 136 190 138 198C136 207 122 209 110 198ZM106 200L96 214M114 200L124 214"/></svg>`,
+    ribbon: '<svg viewBox="0 0 340 76" preserveAspectRatio="none"><path class="rb-tail" d="M52 22L4 26L18 46L6 68L62 62ZM288 22L336 26L322 46L334 68L278 62Z"/><path class="rb-fold" d="M44 56L62 62V48ZM296 56L278 62V48Z"/><path class="rb-main" d="M44 12Q170 -2 296 12V56Q170 42 44 56Z"/><path class="rb-stitch" d="M52 18Q170 4 288 18M52 49Q170 35 288 49"/></svg>',
+    stamp: `<svg class="stamp" viewBox="0 0 140 140" role="img" aria-label="안 들킴"><path class="stamp-edge" d="${spikes(70, 70, 66, 61, 24)}"/><circle class="stamp-ring" cx="70" cy="70" r="54"/><circle class="stamp-ring thin" cx="70" cy="70" r="36"/><text class="stamp-round"><textPath href="#stamp-arc" startOffset="50%">못 찾겠다 꾀꼬리</textPath></text><path class="stamp-star" d="M70 111l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8ZM50 106l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6ZM90 106l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z"/><text class="stamp-word" x="70" y="66">안</text><text class="stamp-word" x="70" y="91">들킴</text></svg>`,
+    sprig: '<svg viewBox="0 0 70 70"><path class="sp-stem" d="M6 6Q34 10 60 6M6 6Q10 34 6 60"/><path class="lf" d="M20 9C24 20 36 22 42 17C38 8 28 4 20 9ZM9 20C20 24 22 36 17 42C8 38 4 28 9 20Z"/><path class="lf two" d="M40 8C46 14 56 14 60 8C54 2 46 2 40 8ZM8 40C14 46 14 56 8 60C2 54 2 46 8 40Z"/><circle class="fruit" cx="12" cy="12" r="5"/></svg>',
+  };
+  // 가린 이름은 글자 하나에 도토리 한 알. 띄어쓰기는 세지 않는다
+  const ACORN = '<svg class="one" viewBox="0 0 44 52"><path class="one-nut" d="M7 23H37C38 38 29 46 22 50C15 46 6 38 7 23Z"/><path class="one-glow" d="M13 27Q13 35 18 40"/><path class="acorn-stem" d="M22 9Q21 4 25 2"/><path class="acorn-cap" d="M22 7C34 7 41 14 41 21Q41 26 36 26H8Q3 26 3 21C3 14 10 7 22 7Z"/><path class="acorn-hatch" d="M12 11L24 25M22 8L35 24M32 11L20 25M22 8L9 24"/></svg>';
+  const letters = (s) => [...s.replace(/\s/g, '')].length;
+  const acorns = (n) => ACORN.repeat(n);
+  const paper = (k) => PAPER[k];
+  const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${window.ICONS[k]}</svg>`;
+
+  // 고정 그림과 빈 틀만 받는다. 이름과 문장은 부르는 쪽에서 textContent 로 넣는다
+  const paint = (el, art) => { el.innerHTML = art; }; // lint:allow inner-html 이 파일과 app.js 에 적힌 고정 그림만 받음, 입력값 없음
+  const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const fill = (root = document) => {
+    if (!document.getElementById('in-head')) { const defs = make('div', '', 'art-defs'); defs.setAttribute('aria-hidden', 'true'); paint(defs, `<svg width="0" height="0"><defs>${CLIPS}</defs></svg>`); document.body.prepend(defs); }
+    root.querySelectorAll('[data-animal]').forEach((el) => paint(el, animal(el.dataset.animal)));
+    root.querySelectorAll('[data-nut]').forEach((el) => paint(el, nut()));
+    root.querySelectorAll('[data-prop]').forEach((el) => paint(el, PROPS[el.dataset.prop]));
+    root.querySelectorAll('[data-paper]').forEach((el) => paint(el, PAPER[el.dataset.paper]));
+    root.querySelectorAll('[data-icon]').forEach((el) => paint(el, icon(el.dataset.icon)));
+    root.querySelectorAll('[data-thing]').forEach((el) => paint(el, thing(el.dataset.thing)));
+  };
+  const leaves = (n) => Array.from({ length: n }, (_, i) => `<i style="--x:${(i * 6.4 + 2) % 100}%;--d:${(i * 0.17) % 1.5}s;--r:${(i * 47) % 360}deg"></i>`).join('');
+  return { animal, nut, thing, paper, icon, acorns, letters, ACORN, paint, make, fill, leaves, CLIPS };
+})();

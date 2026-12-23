@@ -1,0 +1,8 @@
+# 배포 도구가 만드는 연결 정보
+.vercel
+# 비밀 값
+.env*
+# 이 컴퓨터에만 두는 작업 기록. README 그림만 올린다
+/.claude/
+/docs/*
+!/docs/images/

@@ -1,0 +1,82 @@
+/* 살아 있는 모습: 숨쉬기, 돌아가며 하는 몸짓, 바람, 누르면 하는 반응. 언제 할지는 life.js 가 정한다 */
+/* 늘 도는 것은 통째로 움직이는 것뿐이다. 그림 속 조각을 늘 움직이면 매 장면 다시 칠하느라 화면이 끊긴다 */
+:where(.stage .move) { transform-origin: 50% 97%; animation: breathe 3.4s ease-in-out var(--t, 0s) infinite; }
+.stage.off :is(.move, .nut, .cloud, .sun, .rays, .butterfly, .butterfly svg), .off :is(.hop-in, .proof-nut, .cloud, .tags) { animation-play-state: paused; }
+.can-follow .depth { transition: transform .4s ease-out; will-change: transform; } .can-follow .eyes { transition: translate .2s ease-out; }
+.easy .stage :is(.cloud, .sun, .rays, .butterfly svg) { animation: none; }
+
+/* 움직이는 조각의 축 */
+.eye { transform-box: fill-box; transform-origin: center; }
+.nod { transform-origin: 80px 118px; }
+.el, .er { transform-box: fill-box; transform-origin: 60% 100%; }
+.flop { transform-box: fill-box; transform-origin: 50% 0; }
+.tail-swing { transform-origin: 108px 160px; } .puppy .trail { transform-origin: 122px 162px; } .seal .trail { transform-origin: 104px 168px; }
+.hat { transform-origin: 80px 50px; } .mikan { transform-origin: 80px 8px; } .hold { transform-origin: 104px 150px; } .hamster .hold { transform-origin: 80px 140px; }
+.tool { transform-origin: 127px 141px; }
+
+/* 돌아가며 한 번씩 */
+.do-blink .eye { animation: blink-once .24s ease-in-out; }
+.do-nod .nod { animation: nod 1.5s ease-in-out; }
+.do-ear .el, .do-ear .er { animation: ear-once .8s ease-in-out; } .do-ear .er { animation-direction: reverse; } .do-ear .flop { animation: flop-once .8s ease-in-out; }
+.do-tail .tail-swing, .do-tail:is(.puppy, .seal) .trail { animation: wag .4s ease-in-out 3; }
+.do-look .open { animation: glance-once 1.6s ease-in-out; }
+.do-look .tool { animation: peer 1.6s ease-in-out; }
+.do-flap .wing { animation: flap .3s ease-in-out 2; }
+
+/* 바람 */
+.gust :is(.tree, .sign) { animation: gust 1.6s var(--gd, 0s) ease-in-out; } .gust :is(.flower, .grass) { animation: gust 1.2s var(--gd, 0s) ease-in-out; }
+@media (max-width: 640px) { .gust :is(.flower, .grass) { animation: none; } }
+
+/* 누르기 */
+.actor, .stage .nut, .b3 { pointer-events: auto; cursor: pointer; } :is(.duo-art, .last-art, .ask-me-art) [data-animal], .tell-nut { cursor: pointer; } .actor, .nut, .tell-nut { -webkit-tap-highlight-color: transparent; }
+.say { pointer-events: none; } .poke .say { animation: bubble 1.9s both; z-index: 2; } .actor.poke { z-index: 1; } .nut:not(.poke) .say { display: none; }
+.a-hamster .say, .a-panda .say { left: auto; right: 52%; border-radius: 18px 18px 5px 18px; transform-origin: 100% 100%; }
+@media (max-width: 640px) { .a-seal .say { left: auto; right: 45%; border-radius: 18px 18px 5px 18px; transform-origin: 100% 100%; } .a-puppy .say, .a-capybara .say { left: 40%; } }
+.act .open { opacity: 0; } .act .glad { opacity: 1; }
+.act .blush { transform-box: fill-box; transform-origin: center; animation: glow .5s ease-in-out 3 alternate both; }
+/* 강아지: 꼬리를 빠르게 흔들며 폴짝 */
+.puppy.act { animation: hop .42s var(--boing) 2; } .puppy.act .trail { animation: wag .16s ease-in-out 10; } .puppy.act .flop { animation: flop-up .42s ease-in-out 2; }
+/* 고양이: 모자를 들어 인사 */
+.cat.act .hat { animation: tip 1.5s var(--ease) both; } .cat.act .pr { animation: tip-hand 1.5s var(--ease) both; } .cat.act .tail-swing { animation: wag .5s ease-in-out 3; }
+/* 카피바라: 머리 위 귤이 통통 */
+.capybara.act .mikan { animation: toss .62s cubic-bezier(.3, 0, .4, 1) 2 both; } .capybara.act .nod { animation: squash .62s ease-in-out 2; }
+/* 햄스터: 볼을 부풀리며 수첩에 쓱쓱 */
+.hamster.act .pr { animation: scribble .2s linear 8; } .hamster.act .hold { animation: tilt .5s ease-in-out 3 alternate both; } .hamster.act .nod { animation: puffed .8s ease-in-out 2; }
+/* 판다: 대나무를 아삭아삭 */
+.panda.act :is(.hold, .pr) { animation: munch .3s ease-in-out 5 alternate both; } .panda.act .nod { animation: chew .3s ease-in-out 5; }
+/* 물범: 앞발로 짝짝짝 */
+.seal.act .pl { animation: clap-l .3s ease-in-out 5; } .seal.act .pr { animation: clap-r .3s ease-in-out 5; } .seal.act .trail { animation: wag .3s ease-in-out 5; }
+/* 꾀꼬리: 수풀 위로 튀어나왔다 쏙 */
+.nut.poke { animation: peekaboo 1.9s var(--ease) both; } .kko.act .wing { animation: flap .22s ease-in-out 7; } .kko.act .acorn { transform-origin: 80px 70px; animation: hat-off .6s var(--boing) 2; }
+.party .leaves i { animation: fall 3.4s var(--d) linear both; }
+
+/* 몸에서 퐁퐁 나오는 하트, 별, 잎, 물방울 */
+.puffs { position: absolute; left: 50%; top: 34%; width: 0; height: 0; pointer-events: none; }
+.puffs i { position: absolute; width: 22px; margin: -11px; animation: puff .95s calc(var(--a) / 900deg * 1s + .18s) ease-out both; } .puffs svg { display: block; width: 100%; }
+.is-heart { fill: var(--c-action); } .is-star { fill: color-mix(in oklab, var(--c-accent) 72%, var(--c-action)); } .is-leaf { fill: var(--leafy); } .is-dot { fill: color-mix(in oklab, var(--c-action) 80%, var(--c-accent)); } .is-drop { fill: color-mix(in oklab, #607b8f 46%, var(--c-surface)); }
+
+@keyframes blink-once { 50% { transform: scaleY(.08); } }
+@keyframes ear-once { 30% { transform: rotate(-11deg); } 65% { transform: rotate(6deg); } }
+@keyframes flop-once { 30% { transform: rotate(6deg); } 70% { transform: rotate(-6deg); } }
+@keyframes flop-up { 50% { transform: rotate(-18deg) translateY(-5px); } }
+@keyframes wag { 25% { transform: rotate(-11deg); } 75% { transform: rotate(11deg); } }
+@keyframes glance-once { 25%, 45% { transform: translateX(-3.2px); } 65%, 85% { transform: translateX(3.2px); } }
+@keyframes peer { 35% { transform: rotate(-7deg); } 70% { transform: rotate(7deg); } }
+@keyframes gust { 35% { transform: rotate(7deg) skewX(-3deg); } 65% { transform: rotate(-3deg); } 85% { transform: rotate(1.5deg); } }
+@keyframes glow { to { transform: scale(1.3); } }
+@keyframes tip { 25%, 65% { transform: translate(7px, -25px) rotate(13deg); } }
+@keyframes tip-hand { 25%, 65% { transform: translate(6px, -86px); } }
+@keyframes toss { 45% { transform: translateY(-46px) rotate(180deg); } 90% { transform: translateY(2px) rotate(360deg) scale(1.08, .9); } 100% { transform: rotate(360deg); } }
+@keyframes squash { 0%, 80%, 100% { transform: none; } 92% { transform: scale(1.03, .96); } }
+@keyframes scribble { 25% { transform: translate(-13px, -3px); } 75% { transform: translate(-6px, 4px); } }
+@keyframes tilt { to { transform: rotate(-4deg) translateY(-2px); } }
+@keyframes puffed { 50% { transform: scale(1.07, 1.01); } }
+@keyframes munch { from { transform: translate(-12px, -12px); } to { transform: translate(-17px, -15px) rotate(-5deg); } }
+@keyframes chew { 50% { transform: translateY(2px) scale(1.012, .985); } }
+@keyframes clap-l { 50% { transform: translate(17px, -14px) rotate(16deg); } }
+@keyframes clap-r { 50% { transform: translate(-17px, -14px) rotate(-16deg); } }
+@keyframes peekaboo { 0%, 100% { transform: translateY(-14px); } 18% { transform: translateY(-96px) scale(.97, 1.05); } 30%, 72% { transform: translateY(-82px); } }
+@keyframes puff { 0% { opacity: 0; transform: rotate(var(--a)) translateX(14px) rotate(calc(var(--a) * -1)) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(104px) rotate(calc(var(--a) * -1)) scale(1.1); } }
+
+/* 움직임을 줄인 사람에게는 말풍선만 보인다 */
+@media (prefers-reduced-motion: reduce) { .poke .say { opacity: 1; animation: none; transform: none; } .nut.poke { animation: none; } }

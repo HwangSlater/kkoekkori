@@ -1,0 +1,62 @@
+/* 안 들킴 증서 */
+/* 물결 테두리는 마스크와 그림자 필터 없이 바탕 그림 세 겹으로 그린다. 효과를 쓰면 처음 뜰 때 화면이 멈춘다 */
+.cert { position: relative; transition: transform .25s var(--ease); } .cert::before { content: ""; position: absolute; inset: 11px; box-shadow: 0 10px 22px color-mix(in oklab, var(--c-text) 17%, transparent); }
+.paper { --m: 11px; position: relative; border: var(--m) solid #0000; padding: 35px 37px 29px; overflow: hidden; text-align: center;
+  background: radial-gradient(color-mix(in oklab, var(--c-accent) 58%, var(--c-bg)) 1.7px, #0000 2.2px) 50% 0 / 22px 22px padding-box, linear-gradient(var(--c-bg) 0 0) padding-box, radial-gradient(farthest-side, var(--c-bg) 96%, #0000) 0 0 / calc(2 * var(--m)) calc(2 * var(--m)) round border-box; }
+.paper::before { content: ""; position: absolute; inset: 13px; border-radius: 20px; background: linear-gradient(var(--c-bg), color-mix(in oklab, var(--c-accent) 16%, var(--c-bg))); box-shadow: 0 0 0 2px var(--c-accent), 0 0 0 6px var(--c-bg), 0 0 0 7.5px color-mix(in oklab, var(--c-accent) 70%, var(--c-bg)); }
+.paper > * { position: relative; }
+.paper .corner { position: absolute; width: 62px; } .corner svg { display: block; } .corner.tl { left: 14px; top: 14px; } .corner.tr { right: 14px; top: 14px; rotate: 90deg; } .corner.br { right: 14px; bottom: 14px; rotate: 180deg; } .corner.bl { left: 14px; bottom: 14px; rotate: 270deg; }
+.lf { fill: var(--leafy); } .lf.two { fill: var(--bush); } .sp-stem { fill: none; stroke: var(--leafy); stroke-width: 2.4; stroke-linecap: round; }
+.knot { fill: var(--c-action); stroke: var(--c-action); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.crest { position: relative; width: 218px; margin: 6px auto 0; } .crest > svg { display: block; width: 100%; overflow: visible; } .crest .crest-kko { position: absolute; left: 50%; bottom: 20px; width: 126px; margin-left: -63px; }
+.wreath-l, .wreath-r { transform-origin: 110px 198px; animation: open-l .8s .35s var(--boing) both; }
+.cert-kind { width: min(100%, 330px); margin: -22px auto 0; padding: 0 0 6px; font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-shout); line-height: 1; color: var(--c-on-action); }
+.cert-kind svg { position: absolute; inset: -14px 0 auto; width: 100%; height: 72px; } .cert-kind span { position: relative; display: block; margin-top: -3px; }
+.rb-main { fill: var(--c-action); } .rb-tail { fill: color-mix(in oklab, var(--c-action) 82%, var(--c-text)); } .rb-fold { fill: color-mix(in oklab, var(--c-action) 58%, var(--c-text)); } .rb-stitch { fill: none; stroke: color-mix(in oklab, var(--c-bg) 60%, var(--c-action)); stroke-width: 1.8; stroke-dasharray: 5 5; stroke-linecap: round; }
+.cert-name { margin: 40px 0 12px; font-size: var(--fs-name); overflow-wrap: anywhere; }
+.acorns { display: inline-flex; justify-content: center; flex-wrap: wrap; gap: .1em; } .cert-name .acorns { font-size: var(--fs-name); min-height: 1.24em; align-items: center; }
+.cert-name.long { font-size: var(--fs-h3); }
+.cert-body { max-width: 23em; margin: 0 auto; }
+.seekers { display: flex; justify-content: center; gap: 2px; margin-top: 22px; } .seekers > span { width: 50px; aspect-ratio: 1 / .86; overflow: hidden; } .seekers .say { display: none; }
+.seekers .beast .sweat { opacity: 1; } .seekers .beast { animation: none; }
+.cert-foot { display: flex; align-items: center; justify-content: space-between; min-height: 118px; margin-top: 4px; text-align: left; }
+.cert-foot p { font-size: var(--fs-small); } .cert-foot b { display: block; font-size: var(--fs-body); }
+.stamp { flex: none; width: 122px; margin: 0 -8px -4px 0; rotate: -12deg; overflow: visible; animation: stamp .5s .95s cubic-bezier(.2, .9, .3, 1.2) both; }
+.stamp-edge { fill: color-mix(in oklab, var(--c-action) 13%, transparent); stroke: var(--c-action); stroke-width: 3.4; } .stamp-ring { fill: none; stroke: var(--c-action); stroke-width: 2.4; } .stamp-ring.thin { stroke-width: 1.4; }
+.stamp text { font-family: var(--f-heading); font-weight: 900; text-anchor: middle; fill: var(--c-action); } .stamp-word { font-size: var(--fs-stamp); } .stamp-round { font-size: var(--fs-stamp-ring); } .stamp-star { fill: var(--c-action); }
+/* 한 번 지나가는 빛 */
+.paper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(108deg, #0000 42%, color-mix(in oklab, var(--c-bg) 78%, transparent) 50%, #0000 58%); transform: translateX(-100%); animation: shine 1.1s 1.5s var(--ease) both; pointer-events: none; }
+.card-wrap .cert { animation: rise .55s .1s var(--ease) both; }
+
+/* 찾은 문장이 적힌 쪽지 */
+.found { position: relative; padding: 46px 40px 30px; border-radius: 6px 6px var(--r-card) 6px; background: var(--c-bg); box-shadow: var(--shade); text-align: center; }
+.found::before { content: ""; position: absolute; top: -15px; left: 50%; width: 132px; height: 32px; margin-left: -66px; rotate: -2.5deg; background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--c-action) 62%, var(--c-bg)) 0 9px, color-mix(in oklab, var(--c-action) 48%, var(--c-bg)) 9px 18px); clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0); }
+.faces { display: flex; justify-content: center; gap: 2px; }
+.faces > span { width: 70px; opacity: .16; } .faces .on { opacity: 1; animation: hop .5s calc(.4s + var(--i) * .1s) var(--boing) both; } .faces .say { display: none; } .faces .beast { animation: none; }
+.found-count { margin-top: 12px; font-size: var(--fs-count); }
+blockquote { margin: 18px 0 0; padding: 0 8px; background: repeating-linear-gradient(#0000 0 33px, color-mix(in oklab, var(--c-accent) 72%, var(--c-bg)) 33px 35px); font-size: var(--fs-lead); line-height: 35px; text-align: left; }
+mark { padding: 0 3px; background: linear-gradient(#0000 38%, color-mix(in oklab, var(--c-action) 46%, var(--c-bg)) 38% 88%, #0000 88%) no-repeat 0 / 100%; color: inherit; font-weight: 700; animation: marker .6s 1s var(--ease) both; }
+.found-from { margin-top: 14px; font-size: var(--fs-small); }
+.found-next { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: color-mix(in oklab, var(--c-accent) 34%, var(--c-bg)); font-weight: 700; }
+
+/* 나눌 그림 고르기 */
+.share h2 { margin: 0; font-size: var(--fs-shout); } .share-pic { display: block; width: min(100%, 268px); aspect-ratio: 4 / 5; margin: 16px auto 0; border-radius: 18px; background: var(--c-surface); object-fit: cover; } .share-pic:not([src]) { animation: waiting .7s ease-in-out infinite alternate; }
+@keyframes waiting { to { opacity: .45; } }
+.share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; } .share-row .solid { grid-column: 1 / -1; } .share .plain { background: var(--c-surface); }
+.share-check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; font-weight: 700; cursor: pointer; } .share-check input { width: 22px; height: 22px; accent-color: var(--c-action); }
+
+@keyframes open-l { from { opacity: 0; transform: rotate(38deg) scale(.7); } }
+@keyframes shine { to { transform: translateX(100%); } }
+@keyframes marker { from { background-size: 0 100%; } }
+
+@media (max-width: 640px) {
+  .paper { padding: 29px 23px 19px; } .paper::before { inset: 8px; } .paper .corner { width: 48px; } .corner.tl { left: 9px; top: 9px; } .corner.tr { right: 9px; top: 9px; } .corner.br { right: 9px; bottom: 9px; } .corner.bl { left: 9px; bottom: 9px; }
+  .crest { width: 184px; } .crest .crest-kko { width: 106px; margin-left: -53px; bottom: 17px; } .cert-name { margin-top: 34px; }
+  .seekers > span { width: 42px; } .stamp { width: 104px; margin-right: -4px; } .cert-foot { min-height: 104px; }
+  .found { padding: 40px 20px 24px; } .faces > span { width: 50px; }
+}
+
+@media (max-width: 640px) {
+  .share-pic { width: min(62vw, 34svh); }
+}
+@media (max-width: 359px) { .paper { padding-inline: 17px; } .crest { width: 160px; } .crest .crest-kko { width: 92px; margin-left: -46px; } .seekers > span { width: 36px; } .faces > span { width: 42px; } .stamp { width: 90px; } }
