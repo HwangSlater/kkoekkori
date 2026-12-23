@@ -40,7 +40,7 @@ AI 6곳의 이번 주 추천 답변에서 찾아보고, 아직 안 나왔으면 
 <th width="33%">많이 들킴</th>
 </tr>
 <tr>
-<td valign="top"><img src="docs/images/result-safe.jpg" alt="굴업도 결과. 못 찾겠다 꾀꼬리, 아직 안 들켰어요. 안 들킴 증서" width="100%"></td>
+<td valign="top"><img src="docs/images/result-safe.jpg" alt="굴업도 결과. 6곳 모두 못 찾았고 안 들킴 증서와 자랑하기 단추가 보인다" width="100%"></td>
 <td valign="top"><img src="docs/images/result-one.jpg" alt="쇼코의 미소 결과. AI 6곳 중 1곳에서 나왔고 그 문장을 보여 준다" width="100%"></td>
 <td valign="top"><img src="docs/images/result-caught.jpg" alt="벌새 결과. AI 6곳 모두에서 나왔고 그 문장을 보여 준다" width="100%"></td>
 </tr>
@@ -69,7 +69,7 @@ GenRank API            매주 AI 6곳에 같은 질문을 하고 모은 답변
 → site/                증서나 찾은 문장 보여 주기
 ```
 
-AI 6곳은 ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI 브리핑, 네이버 AI탭이에요. 찾을 때마다 AI에게 새로 묻지 않고 그 주에 모인 답변에서 찾기 때문에 결과가 금방 나와요.
+AI 6곳은 ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI 브리핑, 네이버 AI탭이에요. 2026년 12월 20일 주에는 질문 478개의 답변에서 찾아요. 카페와 맛집은 75개 지역에서 물어본 질문이에요. 찾을 때마다 AI에게 새로 묻지 않고 그 주에 모인 답변에서 찾기 때문에 결과가 금방 나와요.
 
 쓰는 GenRank API([문서](https://www.genrank.com/api/v2/docs.md))는 네 가지예요.
 

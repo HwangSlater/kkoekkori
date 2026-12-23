@@ -69,7 +69,7 @@ GenRank API            answers from six AI services asked the same questions eve
 → site/                show the certificate, or the sentence
 ```
 
-The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. Nothing is sent to an AI when you search. We look through answers already collected that week, so results come back quickly.
+The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. For the week of December 20, 2026 we search the answers to 478 questions, with cafés and restaurants covering 75 areas of Korea. Nothing is sent to an AI when you search. We look through answers already collected that week, so results come back quickly.
 
 We use four [GenRank API](https://www.genrank.com/api/v2/docs.md) routes.
 
