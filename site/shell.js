@@ -1,7 +1,7 @@
 // 모든 쪽이 함께 쓰는 것: 그림 채우기, 단추, 알림 한 줄
 window.Shell = (() => {
   const { make, paint, icon, fill } = window.Art;
-  const TOAST_MS = 2600, UNDO_MS = 6000;
+  const TOAST_MS = 2600, READ_MS = 110; // 알림이 떠 있는 시간. 긴 글은 글자 수만큼 더 둔다
   const page = document.querySelector('.page');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,13 +14,15 @@ window.Shell = (() => {
     b.append(text); return b;
   };
 
-  // 되돌릴 일이 있으면 단추를 붙이고 조금 더 오래 둔다
+  // 자음이나 모음만 적은 것은 이름이 아니다. 찾아보지 않고 알려 준다
+  const PHONE = /^[\s().+-]*(\d[\s().+-]*){8,}$/; // 숫자 여덟 자리부터. 영화 「1917」이나 「2046」은 찾을 수 있다
+  const wrong = (name) => (!name ? '이름을 입력해 주세요' : /^[\sㄱ-ㅎㅏ-ㅣ]+$/.test(name) ? '자음이나 모음만으로는 찾을 수 없어요' : PHONE.test(name) ? '전화번호 대신 이름을 입력해 주세요' : '');
+  const to = (path) => new URL(path, $('.brand').href).href; // 지역별 쪽은 폴더 안에 있어서 첫 페이지를 기준으로 주소를 만든다
+
   let timer;
-  const toast = (text, undo) => {
+  const toast = (text) => {
     const t = $('.toast'); ($('dialog[open]') ?? page).append(t); t.replaceChildren(make('span', text));
-    const hide = () => t.classList.remove('on');
-    if (undo) { const b = button('되돌리기', 'toast-undo', 'undo', 'undo'); b.addEventListener('click', (e) => { e.stopPropagation(); hide(); undo(); }); t.append(b); }
-    t.classList.add('on'); clearTimeout(timer); timer = setTimeout(hide, undo ? UNDO_MS : TOAST_MS);
+    t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), Math.max(TOAST_MS, text.length * READ_MS));
   };
 
   fill();
@@ -38,5 +40,5 @@ window.Shell = (() => {
     };
     setTimeout(() => requestAnimationFrame(see), WAIT_MS);
   }
-  return { page, $, $$, calm, toast, again, button };
+  return { page, $, $$, calm, toast, again, button, to, wrong };
 })();

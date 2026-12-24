@@ -1,6 +1,8 @@
-/* 이용 방법, 없는 쪽 */
+/* 이용 방법, 종류별 쪽, 없는 쪽 */
 .sheet-top { position: relative; padding: 128px 20px 56px; background: linear-gradient(var(--sky), var(--c-bg)); text-align: center; overflow: clip; }
 .sheet-top h1 { font-size: var(--fs-verdict); } .sheet-top .cloud:nth-of-type(1) { top: 96px; left: 12%; } .sheet-top .cloud:nth-of-type(2) { top: 132px; right: 10%; scale: .8; }
+/* 긴 제목에 겹치지 않게 제목 아래로 내린다 */
+.p-kind .sheet-top .cloud:nth-of-type(1) { top: 204px; left: 9%; } .p-kind .sheet-top .cloud:nth-of-type(2) { top: 238px; right: 8%; }
 .top nav [aria-current] { background: color-mix(in oklab, var(--c-bg) 72%, transparent); } .scrolled .top nav [aria-current] { background: var(--c-surface); }
 
 /* 들킨 정도: 언덕 하나에서 꾀꼬리가 점점 드러난다 */
@@ -13,8 +15,35 @@
 
 .ask-me { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: start; max-width: 1080px; margin: 0 auto; padding: 32px 32px 40px; }
 .ask-me-art { position: sticky; top: 110px; display: flex; align-items: end; } .ask-me-art span { flex: 1; } .ask-me-art .say { display: none; }
-.ask-me dl { margin: 12px 0 0; } .ask-me dt { margin-top: 30px; font-family: var(--f-heading); font-weight: 700; font-size: var(--fs-count); } .ask-me dd { max-width: 40em; margin: 6px 0 0; line-height: 1.75; text-wrap: pretty; }
+.ask-me h2 { margin-bottom: 14px; }
+/* 물음만 늘어놓고 누르면 답이 펼쳐진다. 이름(name)이 같아서 하나를 열면 다른 것은 접힌다 */
+.qa { scroll-margin-top: 84px; border-bottom: 2px dotted color-mix(in oklab, var(--c-text) 22%, var(--c-bg)); } .qa summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 10px 6px 10px 2px; font-family: var(--f-heading); font-weight: 700; font-size: var(--fs-count); line-height: 1.35; cursor: pointer; list-style: none; } .qa summary::-webkit-details-marker { display: none; }
+.qa p { max-width: 40em; padding: 2px 2px 22px; line-height: 1.75; text-wrap: pretty; }
 .how-end { padding: 28px 20px 88px; text-align: center; }
+
+/* 종류별 쪽: 언덕 위에 그 물건과 탐정 둘이 서 있고, 아래에 센 결과와 질문 목록이 온다 */
+.p-kind .sheet-top { padding-bottom: 0; } .p-kind h1 span { white-space: nowrap; } .p-kind h1.long { font-size: min(var(--fs-verdict), 8vw); } .p-kind .ask { margin-top: 26px; }
+.kind-art { position: relative; display: flex; justify-content: center; align-items: end; gap: 22px; margin-top: 34px; } .kind-art::before { content: ""; position: absolute; left: 50%; bottom: 0; width: max(100vw, 720px); height: 74px; translate: -50% 0; background: var(--hill-front); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.kind-art > span { position: relative; flex: none; padding-bottom: 14px; } .kind-art svg { display: block; width: 100%; overflow: visible; } .pal { width: 104px; } .pal .say { display: none; } .kind-thing { width: 118px; } .kind-thing .shrub { display: none; }
+.kind-facts { padding: 18px 20px 54px; background: var(--hill-front); border-radius: 0 0 50% 50% / 0 0 48px 48px; text-align: center; } .kind-facts p { margin-top: 8px; text-wrap: balance; } .p-kind h2 { font-size: var(--fs-h3); }
+/* 종류별 쪽의 이름 몇 개와 들킨 정도, 이름별 쪽 */
+.kind-names { max-width: 860px; margin: 0 auto; padding: 56px 20px 0; text-align: center; } .kind-names ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.kind-names a { display: grid; justify-items: center; min-width: 118px; padding: 10px 20px 11px; border-radius: var(--r-tile); background: var(--c-surface); transition: translate .2s var(--ease); } .kind-names a:hover { translate: 0 -3px; } .kind-names b { font-family: var(--f-heading); font-size: var(--fs-count); line-height: 1.35; } .kind-names span { font-size: var(--fs-tiny); color: var(--quiet); }
+.name-go { margin-top: 24px; } .name-days { display: grid; gap: 6px; width: fit-content; max-width: 100%; margin: 16px auto 6px; text-align: left; } .name-days > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); } .name-days dt { font-weight: 700; } .name-days dd { margin: 0; text-wrap: pretty; }
+.name-say, .name-ask { max-width: 720px; margin: 0 auto; padding: 56px 20px 0; text-align: center; } .name-say blockquote { margin: 18px 0 0; padding: 20px 24px; border-radius: var(--r-tile); background: var(--c-surface); text-align: left; } .name-say > p { margin-top: 12px; font-size: var(--fs-small); } .name-say > p span { display: inline-block; } .name-ask .ask { margin-top: 20px; } .p-name .kind-more { padding-top: 24px; }
+/* 아직 안 들킨 이름: 이름마다 수풀 하나. 종류별 쪽과 꾀꼬리 소식이 함께 쓴다 */
+.unseen { max-width: 860px; margin: 0 auto; padding: 60px 20px 0; text-align: center; } .unseen h2 { font-size: var(--fs-h3); } .unseen p { margin-top: 8px; text-wrap: balance; }
+.unseen ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; margin: 26px 0 0; padding: 0; list-style: none; } .unseen a { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: var(--r-tile); } .unseen b { font-family: var(--f-heading); font-size: var(--fs-count); line-height: 1.3; word-break: keep-all; }
+.unseen [data-prop] { width: 108px; transform-origin: 50% 100%; } .unseen [data-prop] svg { display: block; width: 100%; overflow: visible; } .unseen a:hover b { text-decoration: underline; text-underline-offset: 5px; } .unseen a:hover [data-prop] { animation: rustle .35s ease-in-out 4 alternate; }
+.kind-asked { max-width: 1000px; margin: 0 auto; padding: 60px 32px 20px; text-align: center; } .kind-asked p { margin-top: 8px; text-wrap: balance; } .kind-asked .question-go { margin-top: 18px; } .question-go .plain { display: inline-flex; align-items: center; background: var(--c-surface); }
+.asked-list { margin: 26px 0 0; padding: 0; list-style: none; text-align: left; } .asked-list a { display: inline-flex; align-items: center; min-height: 44px; } .asked-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.asked-list:not(.is-places) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; } .asked-list:not(.is-places) > li { border-bottom: 2px dotted color-mix(in oklab, var(--c-text) 22%, var(--c-bg)); } .asked-list:not(.is-places, .is-regions) a { display: flex; padding: 6px 0; } .asked-list:not(.is-places, .is-regions) span { display: block; margin-top: -8px; padding-bottom: 10px; font-size: var(--fs-tiny); }
+.is-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); } .is-places a { justify-content: center; width: 100%; }
+.is-regions > li { display: flex; align-items: center; } .is-regions b { flex: none; width: 5.4em; } .is-regions b a { justify-content: flex-start; min-width: 0; padding: 0; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--c-text) 30%, transparent); text-underline-offset: 4px; }
+.town-tops { display: grid; gap: 4px; width: fit-content; margin: 18px auto; padding: 0; list-style: none; text-align: left; } .town-tops a { display: flex; align-items: baseline; gap: 14px; min-height: 44px; padding: 8px 0; } .town-tops b { flex: none; min-width: 3.2em; font-family: var(--f-heading); font-size: var(--fs-shout); } .town-tops a:hover b { text-decoration: underline; text-underline-offset: 5px; } .is-regions a { justify-content: center; min-width: 52px; padding: 0 8px; }
+/* 질문이 많은 쪽은 나머지를 접어 둔다 */
+.p-kind .asked-more summary { display: inline-flex; margin-top: 22px; background: var(--c-surface); cursor: pointer; list-style: none; } .asked-more summary::-webkit-details-marker { display: none; } .p-kind .asked-more[open] summary { display: none; } .asked-list + .asked-more[open] .asked-list { margin-top: 0; }
+.kind-more { padding: 48px 20px 80px; text-align: center; } .kind-more p { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; } .kind-more .plain { display: inline-flex; align-items: center; background: var(--c-surface); }
 
 .lost { display: grid; justify-items: center; padding: 150px 20px 110px; background: linear-gradient(var(--sky), var(--c-bg)); text-align: center; } .lost h1 { margin-top: 18px; font-size: var(--fs-verdict); } .lost .solid { margin-top: 26px; } .lost-sign { width: 210px; transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite alternate; } .lost-sign svg { display: block; width: 100%; overflow: visible; } .lost-sign text { font-family: var(--f-heading); font-weight: 700; font-size: var(--fs-count); text-anchor: middle; fill: var(--c-on-action); }
 
@@ -25,5 +54,8 @@
   .ask-me { grid-template-columns: 1fr; gap: 10px; padding-inline: 20px; } .ask-me-art { position: static; width: 210px; }
 }
 @media (max-width: 640px) {
+  .kind-names, .name-say, .name-ask { padding-top: 44px; } .kind-names a { min-width: 0; padding-inline: 16px; }
+  .unseen { padding-top: 44px; } .unseen ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; margin-top: 16px; } .unseen a { grid-auto-flow: column; align-items: center; gap: 8px; min-height: var(--tap); padding: 4px 0; } .unseen [data-prop] { width: 46px; }
   .sheet-top { padding: calc(98px + env(safe-area-inset-top)) 20px 36px; } .sheet-top .cloud { display: none; } .meadow { padding: 20px 20px 48px; }
+  .kind-art { gap: 14px; margin-top: 26px; } .pal { width: 84px; } .kind-thing { width: 96px; } .kind-asked { padding: 44px 20px 12px; } .asked-list:not(.is-places) { grid-template-columns: 1fr; } .is-regions b { width: 4.6em; } .is-regions a { min-width: 48px; padding: 0 4px; } .kind-more { padding: 36px 16px 56px; }
 }

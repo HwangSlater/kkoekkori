@@ -25,14 +25,16 @@
 
 /* 자랑하기 */
 .boast { margin-top: 26px; text-align: center; } .boast-title { font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-shout); } .boast-note { margin-top: 4px; font-size: var(--fs-small); overflow-wrap: anywhere; text-wrap: balance; } .boast .acts { margin-top: 14px; }
-.boast.pop-in { animation: pop-in .45s var(--boing); } [data-act=brag]:hover .ico { transform: rotate(-12deg) scale(1.1); }
+.boast .friend { margin-top: 10px; }
+.people { margin-top: 26px; text-align: center; } .people-title { font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-count); } .people-note { margin-top: 4px; font-size: var(--fs-small); text-wrap: balance; } .people .acts { margin-top: 12px; } .kept { margin-top: 22px; font-size: var(--fs-small); text-align: center; } .kept span { display: inline-block; } .people.pop-in { animation: pop-in .45s var(--boing); } .people-page { margin-top: 8px; font-size: var(--fs-small); } .people-page .link { display: inline-block; padding: 10px 0 4px; font-weight: 700; } .people-page span { display: block; color: var(--quiet); text-wrap: balance; }
+ .boast.pop-in { animation: pop-in .45s var(--boing); } [data-act=brag]:hover .ico { transform: rotate(-12deg) scale(1.1); }
 
 /* 이어 찾기: 적는 칸이 아래에 따라다닌다. 위 여백만큼은 올라가지 않으므로 제목 높이를 여백으로 두고, 그만큼 목록 쪽에서 당겨 온다 */
 .next { --title: 118px; } .next-list { margin-bottom: calc(26px - var(--title)); }
 .next-list .whos { max-width: 520px; margin: 18px auto 0; } .ground .whos li + li { border-color: color-mix(in oklab, var(--c-bg) 46%, transparent); } .ground .who:hover { background: color-mix(in oklab, var(--c-bg) 42%, transparent); } .ground .whos.chat .who-text { background: var(--c-bg); } .ground .whos.chat .who:hover { background: none; } .ground .whos.chat .face { background: var(--c-surface); }
-.next-list > .plain { margin-top: 14px; }
-.next .ask { position: sticky; z-index: 3; bottom: calc(14px + env(safe-area-inset-bottom)); margin-top: var(--title); } .next .ask > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .next .field { animation: rise-in .5s 1.6s var(--boing) both; }
-.next .ask::before { content: ""; position: absolute; z-index: -1; inset: -20px -20px -20px; background: linear-gradient(#0000, var(--hill-front) 60%); pointer-events: none; animation: rise-in .5s 1.6s both; }
+.next-list .acts { margin-top: 14px; } .next-list a.plain { display: inline-flex; align-items: center; justify-content: center; }
+.next .ask { position: sticky; z-index: 3; bottom: calc(14px + env(safe-area-inset-bottom)); margin-top: var(--title); } .next .ask > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .next .field { animation: rise-in .5s .4s var(--boing) both; }
+.next .ask::before { content: ""; position: absolute; z-index: -1; inset: -4px -20px -20px; background: var(--hill-front); box-shadow: 0 0 10px 8px var(--hill-front); pointer-events: none; animation: rise-in .5s .4s both; }
 
 @keyframes roll-in { from { transform: translateY(100%); opacity: 0; } } @keyframes roll-out { to { transform: translateY(-100%); opacity: 0; } }
 @keyframes rise-in { from { transform: translateY(40px); opacity: 0; } } @keyframes pop-in { from { transform: scale(.92); opacity: 0; } }

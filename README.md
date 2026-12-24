@@ -2,10 +2,10 @@
 
 # 못 찾겠다 꾀꼬리!
 
-### 나만 아는 카페나 책, AI도 벌써 알고 있을까요?
+### 내가 좋아하는 것, AI에게도 들켰을까요?
 
-아끼는 책, 영화, 음악, 섬, 카페, 맛집의 이름을 하나 적어 보세요.<br>
-AI 6곳의 이번 주 추천 답변에서 찾아보고, 아직 안 나왔으면 「안 들킴 증서」를 드려요.
+좋아하는 책, 카페, 가수, 게임, 브랜드의 이름을 입력해 보세요.<br>
+AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, 안 나왔으면 「안 들킴 증서」를 드려요.
 
 [![바로 해 보기](https://img.shields.io/badge/바로_해_보기-kkoekkori.vercel.app-e97f4a.svg)](https://kkoekkori.vercel.app)
 [![Data: GenRank.com](https://img.shields.io/badge/data-GenRank.com-607b8f.svg)](https://www.genrank.com)
@@ -14,9 +14,9 @@ AI 6곳의 이번 주 추천 답변에서 찾아보고, 아직 안 나왔으면 
 
 **한국어** · [English](README.en.md)
 
-<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="「굴업도」를 적는 동안 동물 탐정들이 눈을 질끈 감고, 돋보기를 들고 찾아다니다가 못 찾자 꾀꼬리가 나오며 안 들킴 증서를 주는 화면" width="820"></a>
+<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="「승봉도」를 적는 동안 동물 탐정들이 눈을 질끈 감고, 돋보기를 들고 찾아다니다가 못 찾자 꾀꼬리가 나오며 안 들킴 증서를 주는 화면" width="820"></a>
 
-<sub>「굴업도」를 찾아본 화면이에요. 2026년 12월 20일 주에는 여섯 곳 모두 말하지 않았어요.</sub>
+<sub>「승봉도」를 찾아본 화면이에요. 2026년 12월 20일까지 4주 동안 AI 6곳의 추천에 한 번도 나오지 않았어요.</sub>
 
 </div>
 
@@ -31,88 +31,130 @@ AI 6곳의 이번 주 추천 답변에서 찾아보고, 아직 안 나왔으면 
 
 **못 찾겠다 꾀꼬리!** 는 이름 하나를 숨겨 두고 찾아보는 서비스예요. 수풀에 숨은 꾀꼬리가 내 취향이고, 탐정 옷을 입은 동물 여섯이 AI예요. 유명해지려고 확인하는 게 아니라 **안 들켜서 기뻐하려고** 확인해요.
 
+이럴 때 열어 보세요.
+
+- 단골 카페를 SNS에 올리기 전에, 벌써 AI가 추천하고 있는지 궁금할 때
+- 요즘 듣는 밴드가 다들 아는 이름이 됐는지 궁금할 때
+- 남들이 잘 모르는 여행지를 찾을 때. 위키백과에 문서가 있는 한국의 섬 이름 510개 중 AI 6곳이 추천한 이름은 61개뿐이에요. [아직 안 들킨 섬과 산](https://kkoekkori.vercel.app/islands)을 볼 수 있어요
+- 친구와 누가 더 꼭꼭 숨은 이름을 아는지 겨룰 때
+
 ## 결과는 이렇게 나와요
 
 <table>
 <tr>
 <th width="33%">안 들킴</th>
-<th width="33%">살짝 들킴</th>
+<th width="33%">들켰다가 다시 숨음</th>
 <th width="33%">많이 들킴</th>
 </tr>
 <tr>
-<td valign="top"><img src="docs/images/result-safe.jpg" alt="굴업도 결과. 6곳 모두 못 찾았고 안 들킴 증서와 자랑하기 단추가 보인다" width="100%"></td>
-<td valign="top"><img src="docs/images/result-one.jpg" alt="쇼코의 미소 결과. AI 6곳 중 1곳에서 나왔고 그 문장을 보여 준다" width="100%"></td>
-<td valign="top"><img src="docs/images/result-caught.jpg" alt="벌새 결과. AI 6곳 모두에서 나왔고 그 문장을 보여 준다" width="100%"></td>
+<td valign="top"><img src="docs/images/result-safe.jpg" alt="승봉도 결과. AI 6곳 모두 못 찾았고 안 들킴 증서가 보인다" width="100%"></td>
+<td valign="top"><img src="docs/images/result-one.jpg" alt="굴업도 결과. Gemini가 한 말을 보여 주고, 12월 13일까지 추천했다가 12월 20일에는 나오지 않았다고 알려 준다" width="100%"></td>
+<td valign="top"><img src="docs/images/result-caught.jpg" alt="벌새 결과. AI 6곳 모두 추천했고, 같은 질문에 AI 세 곳이 뭐라고 했는지 보여 준다" width="100%"></td>
 </tr>
 </table>
 
-| 나온 곳 | 결과 | 다음 주에도 나온 비율 |
+| 나온 곳 | 결과 | 4주 중 한 주에만 나온 비율 |
 | --- | --- | --- |
 | 0곳 | 안 들킴. 증서를 받아요 | |
-| 1곳 | 살짝 들킴 | 38% |
-| 2곳 | 꽤 들킴 | 78% |
-| 3곳 이상 | 많이 들킴 | 96% 이상 |
+| 1곳 | 살짝 들킴 | 74% |
+| 2곳 | 꽤 들킴 | 13% |
+| 3곳 이상 | 많이 들킴 | 2% |
 
-비율은 GenRank의 전국 단위 질문 8주 치 답변에서 직접 센 값이에요. 한 곳에서만 나온 이름은 다음 주에 다시 숨을 수도 있으니, 새 주가 되면 한 번 더 찾아보세요.
+전에는 나왔는데 가장 최근 답변에 없는 이름은 「들켰다가 다시 숨었어요」라고 알려 줘요.
 
-- 나왔으면 어떤 질문에 어떤 문장으로 나왔는지 보여 줘요. 이름만 같고 다른 것이면 「아니에요」를 누르면 돼요.
-- 증서는 그림으로 저장하거나 링크로 보낼 수 있어요. 안 들킨 이름은 가린 채로 나가요.
-- 「자랑하기」를 누르면 실시간 현황에 올라가요. 이번 주에 사람들이 많이 올린 이름을 순서대로 보고, 누르면 나도 바로 찾아봐요.
-- 동물들을 눌러 보세요. 저마다 다르게 반응해요.
+비율은 4주 치 답변이 모두 모인 책, 영화, 음악, 섬과 산, 카페 질문 249개에 나온 이름 11,986개를 직접 세어 본 결과예요. 같은 질문을 해도 AI의 답은 매주 달라져서, 한 주만 보면 지난주에 추천한 이름도 안 들킨 것처럼 보여요. 그래서 최대 4주를 함께 봐요.
+
+- 나왔으면 같은 질문에 AI마다 뭐라고 추천했는지를 대화로 보여 주고, GenRank의 그 질문으로 바로 갈 수 있어요. 다른 질문에서도 나왔으면 그 질문들도 함께 알려 줘요. 추천한 것이 아니라 문장에서 이름만 말한 AI가 섞여 있으면 「추천했어요」 대신 「답변에 나왔어요」라고 적어요.
+- 날짜마다 어느 AI가 추천했는지도 보여 줘요. 빠졌던 AI가 다시 추천했거나 최근에는 안 나온 이름이면 그것도 알려 줘요. 같은 질문에 두 날 모두 답한 AI끼리만 비교해요.
+- 「하루」라는 가수와 맛집처럼 이름이 같은 것은 따로 세요. 더 많은 AI가 추천한 쪽을 먼저 보여 주고, 다른 쪽 결과로 가는 링크를 달아요. 제목이 같은 두 영화처럼 종류까지 같은 것은 나누지 못해요. 서울 건대와 진주에 있는 「하루」처럼 지역이 다른 가게도 나눠서 세요.
+- 「타이거 JK」와 「Tiger JK」처럼 한글과 영문 표기가 달라도 같은 이름으로 찾아요. 답변에 없는 표기로 적으면 비슷하게 읽히는 이름을 찾아 맞는지 물어봐요.
+- 짧거나 흔한 말은 다른 뜻으로 나온 답변일 수 있어서 「혹시 이건가요?」라고 먼저 물어봐요. 「아니에요」를 누르면 안 들킨 것으로 바꿔 드려요. 적은 말이 다른 뜻으로 나온 이름은 실시간 현황에 올릴 수 없어요.
+- 결과는 이미지로 저장하거나 링크로 보낼 수 있어요. 안 들킨 이름은 처음부터 가려져 있어요.
+- 「오늘의 문제」에서는 AI가 한 말을 힌트로 숨은 이름을 맞혀요. 날마다 새 문제가 나오고, 며칠 연속으로 맞혔는지도 알려 줘요.
+- 「친구에게 문제 내기」로 이름을 가린 링크를 보내면 친구가 맞혀 볼 수 있어요. 들킨 이름은 AI가 한 말에서 이름만 가린 것이 힌트가 되고, 초성을 볼수록 꾀꼬리가 수풀 밖으로 나와요.
+- 「위키백과에서 찾아보기」를 누르면 같은 이름의 문서가 있는지, 언제부터 있었는지 보여 줘요. 승봉도처럼 위키백과에는 2006년부터 있는데 AI 6곳은 추천하지 않은 이름을 알아볼 수 있어요.
+- 「자랑하기」를 누르면 실시간 현황에 올라가요. 최근 7일 동안 올린 사람이 많은 순서로 보이고, 이름을 누르면 바로 찾아봐요.
+- 동물마다 맡은 AI가 있어요. 고양이는 ChatGPT, 물범은 Claude, 카피바라는 Gemini, 햄스터는 구글 AI 개요, 강아지는 네이버 AI 브리핑, 판다는 네이버 AI탭이에요. 이름이 나온 AI의 동물이 돋보기를 들고 꾀꼬리 곁으로 와요. 눌러 보면 저마다 다르게 반응해요.
+- [책](https://kkoekkori.vercel.app/books), [영화](https://kkoekkori.vercel.app/movies), [음악](https://kkoekkori.vercel.app/music), [섬과 산](https://kkoekkori.vercel.app/islands), [카페](https://kkoekkori.vercel.app/cafes), [맛집](https://kkoekkori.vercel.app/restaurants), [게임과 만화](https://kkoekkori.vercel.app/games), [방송과 유튜브](https://kkoekkori.vercel.app/shows), [여행지와 축제](https://kkoekkori.vercel.app/travel), [브랜드와 물건](https://kkoekkori.vercel.app/brands), [앱](https://kkoekkori.vercel.app/apps), [가게와 서비스](https://kkoekkori.vercel.app/services) 페이지에서는 AI에게 물어본 질문을 모두 볼 수 있어요. 책, 영화, 음악, 섬처럼 종류마다 이름 몇 개가 들켰는지도 바로 보이고, [승봉도](https://kkoekkori.vercel.app/name/승봉도)처럼 이름마다 따로 페이지가 있어요.
+- [지역별 페이지](https://kkoekkori.vercel.app/town)에서는 75개 지역에서 카페와 맛집이 얼마나 숨어 있는지 볼 수 있어요. 마포와 제주는 AI마다 다른 카페를 추천하고, 상무지구와 아산은 여러 AI가 같은 카페를 자주 추천해요.
+- 질문별 페이지에서는 「[휴양하기 가장 좋은 섬은?](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko)」 같은 질문 하나에 어떤 이름이 들켰는지 볼 수 있어요.
+- [꾀꼬리 소식](https://kkoekkori.vercel.app/news)에서는 새로 들킨 이름과 다시 숨은 이름을 전해 드려요. 두 주에 똑같이 물어본 질문에 두 번 다 답한 AI끼리만 비교하고, 이름마다 GenRank의 그 질문으로 가는 링크를 달아요.
 
 ## 어떻게 찾나요
 
 ```text
 GenRank API            매주 AI 6곳에 같은 질문을 하고 모은 답변
-→ scripts/             책·영화·음악·섬·카페·맛집 질문만 골라 받기
-→ Supabase             답변 속에서 이름 찾기(띄어쓰기가 달라도, 조사가 붙어도)
+→ scripts/             질문을 종류별로 나누고 답변 받기
+→ Supabase             답변 속에서 이름 찾기(띄어쓰기나 대소문자가 달라도, 조사가 붙어도)
 → site/                증서나 찾은 문장 보여 주기
 ```
 
-AI 6곳은 ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI 브리핑, 네이버 AI탭이에요. 2026년 12월 20일 주에는 질문 478개의 답변에서 찾아요. 카페와 맛집은 75개 지역에서 물어본 질문이에요. 찾을 때마다 AI에게 새로 묻지 않고 그 주에 모인 답변에서 찾기 때문에 결과가 금방 나와요.
+AI 6곳은 ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI 브리핑, 네이버 AI탭이에요. GenRank가 전국에 묻는 질문(책, 영화, 음악, 섬, 게임, 방송, 인물, 여행지, 물건, 앱, 업체 등)과 75개 지역의 카페·맛집 질문에서 찾아요. 종류마다 질문이 몇 개이고 몇 주 치 답변이 모였는지는 [이용 방법](https://kkoekkori.vercel.app/how#where)에 적어 두고, 새 답변을 넣을 때마다 고쳐요. 찾을 때마다 AI에게 새로 묻지 않고 모아 둔 답변에서 찾기 때문에 결과가 금방 나와요.
 
-쓰는 GenRank API([문서](https://www.genrank.com/api/v2/docs.md))는 네 가지예요.
+쓰는 GenRank API([문서](https://www.genrank.com/api/v2/docs.md))는 다섯 가지예요.
 
 | 경로 | 쓰는 곳 |
 | --- | --- |
 | `/runs` | 측정이 끝난 가장 최근 주 확인 |
-| `/categories/{key}/questions` | 책·영화·음악·섬 질문 고르기 |
+| `/categories/{key}/questions` | 분류마다 어떤 질문이 있는지 보고 종류 나누기 |
 | `/regions` | 카페·맛집을 물어본 지역 고르기 |
-| `/questions/results` | 질문마다 AI 6곳의 답변 받기 |
+| `/questions/results` | 가장 최근 주에 AI 6곳이 한 답변 받기 |
+| `/questions/{slug}/results` | 지난 주들의 답변 받기 |
 
 ## 이름은 이렇게 다뤄요
 
 나만 알고 싶어서 적은 이름이니까, 보일지 말지는 적은 사람이 정해요.
 
-- **찾기만 하면 이름을 저장하지 않아요.** 「자랑하기」를 눌렀을 때만 그 이름과 결과가 다른 사람들에게 그대로 보여요.
-- 올린 이름은 그 기기에서 언제든 내릴 수 있고, 7일이 지나면 저절로 지워져요.
+- **찾기만 하면 이름을 서버에 저장하지 않아요.** 최근에 찾은 이름 5개만 쓰던 기기에 적어 두고, 다시 오면 그사이 들켰는지 꾀꼬리가 알려 줘요. 말풍선을 닫으면 그 이름은 지워져요. 「자랑하기」나 「결과 올리기」를 누른 이름만 결과와 함께 저장되고, 다른 사람들에게 그대로 보여요.
+- 올린 이름은 그 기기에서 언제든 내릴 수 있고, 7일이 지나면 사라져요.
 - 전화번호, 인터넷 주소, 욕설이 든 이름은 올릴 수 없어요.
-- 접속 주소는 한 사람이 여러 번 올리거나 너무 자주 찾는 것을 막는 데만 쓰고, 알아볼 수 없게 바꾼 값으로만 남겨요.
-- 이름은 서버로 가는 주소에 넣지 않아요. 공유 링크에도 종류, 글자 수, 나온 곳 수만 들어가요.
-- 답변 원문은 공개하지 않고, 찾은 문장 하나만 보여 줘요.
+- 접속 주소는 여러 번 올리거나 너무 자주 찾는 것을 막는 데만 쓰고, 알아볼 수 없게 바꾼 값으로만 남겨요.
+- 공유 링크에 담는 이름은 `#` 뒤에 두어 페이지를 받는 주소에는 실리지 않아요. 문제를 낼 때는 바로 읽을 수 없게 바꿔 넣어요. 암호는 아니라서 마음먹고 풀면 알 수 있고, 「정답 보기」를 누르면 보여요.
+- 「위키백과에서 찾아보기」는 누를 때만 그 이름을 위키백과에 물어봐요.
+- 답변 원문은 공개하지 않고, 같은 질문에 AI마다 한 말을 한 문장씩 세 곳까지만 보여 줘요.
 
 ## 직접 돌려 보기
 
-화면은 빌드 과정이 없어요. `site/config.js`의 `url`과 `key`를 빈 글자로 바꾸면 이름 7개를 찾아볼 수 있는 체험판으로 열려요.
+화면은 빌드 과정이 없고, 띄워 보는 데는 Node 18 이상만 있으면 돼요. `site/config.js`의 `url`과 `key`를 빈 글자로 바꾸면 이름 7개를 찾아볼 수 있는 체험판으로 열려요.
 
 ```bash
 git clone https://github.com/HwangSlater/kkoekkori.git
 cd kkoekkori
-python -m http.server 8000 -d site    # http://localhost:8000
+node scripts/serve.mjs    # http://localhost:8000
 ```
 
-내 답변 자료로 돌리려면 [GenRank API 키](https://www.genrank.com/api-key)와 [Supabase](https://supabase.com) 프로젝트, Node 18 이상이 필요해요.
+내 답변 자료로 돌리려면 [GenRank API 키](https://www.genrank.com/api-key)와 [Supabase](https://supabase.com) 프로젝트가 필요해요.
 
-1. `supabase/migrations/`의 SQL을 이름 순서대로 Supabase SQL Editor에서 실행해요. 올리지 못하게 할 말은 `select private.block('정규식')`으로 더해요.
-2. 이번 주 답변을 받아요. 질문마다 저장해서, 끊기거나 하루 한도가 차면 같은 명령으로 이어 받아요.
+1. `supabase/migrations/`의 SQL을 이름 순서대로 Supabase SQL Editor에서 실행해요. 올리지 못하게 할 말은 `select private.block('정규식')`으로 더해요. `site/config.js`에 내 프로젝트 주소와 공개 키(publishable key)를, `site/vercel.json`의 `connect-src`에 같은 주소를 적어요.
+2. 답변을 받아요. 질문마다 저장해서, 끊기거나 하루 한도가 차면 같은 명령으로 이어 받아요. 종류를 적으면 그것만, `--weeks=4`를 붙이면 지난 주들까지 받아요.
    ```bash
+   node scripts/fetch_answers.mjs <API 키 파일> <저장할 폴더> --weeks=4 책 영화 음악 섬 카페 맛집
    node scripts/fetch_answers.mjs <API 키 파일> <저장할 폴더>
    ```
-3. 종류마다 나온 파일을 넣어요. 키 파일에는 `URL=`과 `SECRET_KEY=` 두 줄이 있어야 해요.
+   모든 종류를 한 주 치 받으려면 API를 3,300번쯤 불러요. 하루 한도가 1,000번이면 나흘에 나눠 받게 돼요.
+3. 받은 답변을 넣어요. 4주보다 오래된 답변은 저절로 지워지고, 새 주를 덜 받았으면 켜지 않고 알려 줘요. 키 파일에는 `URL=`과 `SECRET_KEY=` 두 줄이 있어야 해요.
    ```bash
-   node scripts/load_answers.mjs <저장할 폴더>/<주>-책.json <키 파일>
+   node scripts/load_answers.mjs <저장할 폴더> <키 파일>
    ```
-4. `site/config.js`에 내 프로젝트 주소와 공개 키(publishable key)를, `site/vercel.json`의 `connect-src`에 같은 주소를 적어요.
+4. 위키백과의 섬, 산, 밴드, 영화 이름과 비교해 「아직 안 들킨 이름」을 골라요. 처음 한 번은 위키백과에 천천히 물어보느라 10분쯤 걸리고, 다음부터는 받아 둔 목록을 써요.
+   ```bash
+   node scripts/fetch_wiki.mjs <저장할 폴더>
+   ```
+5. 종류별·지역별·이름별·질문별 페이지와 꾀꼬리 소식을 새 답변으로 다시 만들어요. 이름별 페이지는 `site/config.js`의 Supabase에서 찾아 만들기 때문에, 답변을 넣은 다음에 돌려야 해요. 소식에 먼저 싣거나 뺄 이름은 `scripts/news.json`에 적어요. 사이트 주소는 `site/index.html`의 `canonical`에서 가져와요.
+   ```bash
+   node scripts/build_pages.mjs <저장할 폴더>
+   ```
+   사이트를 띄운 채로 첫 화면 게시판에 붙는 소식 그림을 다시 찍고, 새로 생긴 이름별·지역별·질문별 페이지의 링크 미리보기 그림도 만들어요. Edge나 Chrome이 필요해요.
+   ```bash
+   node scripts/news_front.mjs http://localhost:8000/news site/news-front.webp
+   node scripts/og_pages.mjs http://localhost:8000
+   ```
+
+다음 주부터는 2번부터 5번까지를 명령 하나로 할 수 있어요. 하루 한도가 차면 거기서 멈추고, 다음 날 같은 명령으로 이어서 해요.
+
+```bash
+node scripts/update.mjs <API 키 파일> <저장할 폴더> <키 파일>
+```
 
 키 파일과 받은 답변은 저장소 밖에 두세요. 질문을 종류로 나누는 규칙은 `supabase/kinds.json`에 있어요.
 
@@ -121,19 +163,20 @@ python -m http.server 8000 -d site    # http://localhost:8000
 ```text
 .
 ├── site/        화면(HTML·CSS·JavaScript). 캐릭터와 풍경은 cast.js, art.js 에서 SVG 로 그려요
-├── scripts/     답변 받기(fetch_answers.mjs), 넣기(load_answers.mjs)
+├── scripts/     답변 받기(fetch_answers.mjs), 넣기(load_answers.mjs), 한글·영문 표기 묶기(spellings.mjs), 위키백과의 이름과 비교하기(fetch_wiki.mjs), 종류별·지역별·이름별·질문별 페이지와 꾀꼬리 소식 만들기(build_pages.mjs), 게시판 그림(news_front.mjs)과 링크 미리보기 그림(og_pages.mjs) 찍기, 내 컴퓨터에서 띄우기(serve.mjs), 새 주 갱신을 한 번에(update.mjs)
 └── supabase/    표와 함수(migrations/), 질문을 종류로 나누는 규칙(kinds.json)
 ```
 
 ## 알아 둘 점
 
-- 「안 들킴」은 그 주에 물어본 질문의 답변에 나오지 않았다는 뜻이에요. AI가 그 이름을 모른다는 뜻은 아니에요.
+- 「안 들킴」은 모아 둔 최근 답변에 나오지 않았다는 뜻이에요. AI가 그 이름을 모른다는 뜻은 아니에요.
 - AI가 많이 말했다고 더 좋은 곳이라는 뜻도 아니에요.
-- 줄임말이나 다른 표기로 불리는 이름은 못 찾을 수 있어요.
+- 노래 제목처럼 물어보지 않은 것은 확인할 수 없고, 줄임말이나 별명으로 불리는 이름은 못 찾을 수 있어요.
 
 ## 출처와 라이선스
 
 - AI 답변 자료: [GenRank.com](https://www.genrank.com)
+- 이름별 페이지의 한 줄 소개: 한국어 [위키백과](https://ko.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)
 - 글꼴: 데브시스터즈의 [쿠키런 글꼴](https://www.cookierunfont.com). MIT가 아니라 [글꼴 라이선스](site/fonts/CookieRun-License.pdf)를 따라요.
 - 아이콘: [Lucide](https://lucide.dev), [ISC](site/icons-license.txt)
 - 코드와 캐릭터 그림: [MIT](LICENSE) © [HwangSlater](https://github.com/HwangSlater)

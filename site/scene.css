@@ -39,9 +39,10 @@
 .furrow { fill: none; stroke: color-mix(in oklab, var(--c-bg) 46%, transparent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: .1 19; vector-effect: non-scaling-stroke; }
 
 /* 언덕에 핀 꽃 */
-.flower { --p: var(--c-bg); position: absolute; left: var(--x); bottom: calc(var(--b) * var(--k)); width: 24px; aspect-ratio: 1; transform-origin: 50% 100%;
-  background: radial-gradient(circle, var(--c-action) 0 17%, #0000 18%), radial-gradient(circle at 50% 21%, var(--p) 0 20%, #0000 21%), radial-gradient(circle at 78% 41%, var(--p) 0 20%, #0000 21%), radial-gradient(circle at 67% 74%, var(--p) 0 20%, #0000 21%), radial-gradient(circle at 33% 74%, var(--p) 0 20%, #0000 21%), radial-gradient(circle at 22% 41%, var(--p) 0 20%, #0000 21%); }
-.flower:nth-of-type(3n) { --p: color-mix(in oklab, var(--c-action) 46%, var(--c-bg)); } .flower:nth-of-type(3n + 1) { width: 18px; }
+.flower { --p: var(--c-bg); position: absolute; left: var(--x); bottom: calc(var(--b) * var(--k)); width: 1em; aspect-ratio: 1; font-size: 24px; transform-origin: 50% 100%; }
+/* 가운데 점과 꽃잎 다섯. 둥근 그라데이션으로 그리면 처음 찾을 때 화면이 1초쯤 멈춘다(그래픽 카드가 셰이더를 새로 만든다) */
+.flower::before { content: ""; position: absolute; inset: 0; margin: auto; width: .24em; height: .24em; border-radius: 50%; background: var(--c-action); box-shadow: 0 -.29em 0 .07em var(--p), .28em -.09em 0 .07em var(--p), .17em .24em 0 .08em var(--p), -.17em .24em 0 .08em var(--p), -.28em -.09em 0 .07em var(--p); }
+.flower:nth-of-type(3n) { --p: color-mix(in oklab, var(--c-action) 46%, var(--c-bg)); } .flower:nth-of-type(3n + 1) { font-size: 18px; }
 
 /* 여섯 친구 */
 .actor { position: absolute; width: 150px; margin-left: -75px; left: var(--x); bottom: calc(var(--b) * var(--k)); }
@@ -65,7 +66,9 @@
 [data-state=seek] .bush { animation: rustle .5s ease-in-out infinite alternate; } [data-state=seek] .b2 { animation-delay: -.2s; } [data-state=seek] .b3 { animation-delay: -.35s; }
 [data-state=seek] .say { animation: bubble 1.3s .5s both; } [data-state=seek] .a-cat .say { animation-delay: 1.2s; } [data-state=seek] .a-puppy .say { animation-delay: 1.9s; }
 [data-state=seek] .nut { animation: hide .4s var(--ease) both; }
-[data-state=safe] .nut { width: 146px; margin-left: -73px; bottom: 96px; animation: pop .9s .1s both, bounce 2.4s 1s ease-in-out infinite; }
+[data-state=safe] .nut { width: 146px; margin-left: -73px; bottom: 96px; animation: pop .9s .1s backwards; }
+/* 한 요소에 움직임 둘을 걸면 브라우저가 통째로 옮기지 못하고 매 장면 다시 계산한다. 계속 뛰는 것은 안쪽에 따로 건다 */
+[data-state=safe] .nut > [data-nut] { transform-origin: 50% 100%; animation: bounce 2.4s 1s ease-in-out infinite; }
 [data-state=caught] .nut { width: 134px; margin-left: -67px; bottom: 98px; animation: pop .7s both, shiver .3s .7s 5 linear; }
 :is([data-state=safe], [data-state=caught]) .b3 { --b: 30px; }
 .leaves { overflow: hidden; }
@@ -120,14 +123,14 @@
   .nut { width: 90px; margin-left: -45px; bottom: 82px; }
   [data-state=safe] .nut { width: 116px; margin-left: -58px; bottom: 92px; } [data-state=caught] .nut { width: 104px; margin-left: -52px; bottom: 94px; }
   .sun { width: 66px; top: 432px; right: 40%; } .page[data-state=seek] .sun { top: 84px; right: 4%; } .page:is([data-state=safe], [data-state=caught]) .sun { top: 196px; right: 33%; width: 54px; } .cloud { scale: .5; } .c1 { left: -21%; top: 34px; } .c4, .sign { display: none; } .c2 { right: -16%; top: 440px; } .c3 { left: -4%; top: 428px; }
-  /* 첫 화면은 단추까지 담고, 해는 두 언덕 사이로 내려온다 */
-  [data-state=home] .stage { min-height: max(816px, 100svh); } [data-state=home] .sun { top: auto; bottom: 246px; right: 37%; }
+  /* 첫 화면은 단추까지 담고, 해는 게시판 왼쪽으로 내려온다 */
+  [data-state=home] .stage { min-height: max(816px + var(--room) + var(--pill), 100svh); } [data-state=home] .sun { top: auto; bottom: 330px; right: auto; left: 3%; }
   .stage .tree { scale: .72; } .butterfly { width: 24px; }
   .say { padding: 5px 11px; } .a-panda .say { left: auto; right: 45%; border-radius: 18px 18px 5px 18px; }
-  .flower { width: 17px; } .flower:nth-of-type(3n + 1) { width: 14px; }
+  .flower { font-size: 17px; } .flower:nth-of-type(3n + 1) { font-size: 14px; }
   [data-state=caught] .n0 { --x: 30%; } [data-state=caught] .n1 { --x: 70%; } [data-state=caught] .n2 { --x: 14%; } [data-state=caught] .n3 { --x: 87%; }
 }
 
 @media (prefers-reduced-motion: reduce) { .stage .nut { transform: translateY(-10px); } }
 
-@media (max-width: 359px) { [data-state=home] .stage { min-height: 852px; } :is([data-state=safe], [data-state=caught]) .on-far:nth-of-type(7) { --b: 196px; --w: 66px; } }
+@media (max-width: 359px) { :is([data-state=safe], [data-state=caught]) .on-far:nth-of-type(7) { --b: 196px; --w: 66px; } }

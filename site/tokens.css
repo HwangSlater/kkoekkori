@@ -1,7 +1,7 @@
 /* 쿠키런 글꼴: 데브시스터즈. 공식 사이트에서 받은 파일을 고치지 않고 라이선스 글과 함께 올린다(fonts/) */
 @font-face { font-family: CookieRun; src: url(fonts/CookieRun-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: CookieRun; src: url(fonts/CookieRun-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: CookieRun; src: url(fonts/CookieRun-Black.otf) format("opentype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: CookieRun; src: url(fonts/CookieRun-Black.otf) format("opentype"); font-weight: 900; font-display: block; } /* 제목 글씨만 글꼴이 올 때까지 비워 둔다. 다른 글꼴로 먼저 보이면 제목이 튄다 */
 
 :root {
   /* 색: colorhunt.co/palette/434e78607b8ff7e396e97f4a */
@@ -32,6 +32,7 @@
   --fs-h3: 34px;
   --fs-shout: 26px;
   --fs-count: 21px;
+  --fs-tagline: 22px;
   --fs-lead: 19px;
   --fs-body: 17px;
   --fs-small: 16px;
@@ -43,15 +44,18 @@
   --r-tile: 22px;
   --r-pill: 999px;
   --tap: 54px;
-  --gap-section: 132px;
   --shade: 0 4px 16px color-mix(in oklab, var(--c-text) 10%, transparent); --shade-ink: color-mix(in oklab, var(--c-text) 18%, transparent);
+  /* 물결 테두리, 테이프, 형광펜. 그라데이션으로 그리면 처음 온 기기에서 셰이더를 만드느라 결과가 나올 때 멈춰서 그림으로 둔다. 색은 위의 --c-bg, --c-action(62%, 48%, 46%)과 같게 맞춘다 */
+  --scallop: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='%23fff'><circle cx='11' cy='11' r='10.6'/><circle cx='11' cy='33' r='10.6'/><circle cx='33' cy='11' r='10.6'/><circle cx='33' cy='33' r='10.6'/></g></svg>");
+  --tape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='132' height='32' viewBox='0 0 132 32'><path fill='%23f5b191' d='M0 0L4 6.4 0 12.8 4 19.2 0 25.6 4 32H128L132 25.6 128 19.2 132 12.8 128 6.4 132 0z'/><path fill='%23f9c3aa' d='M5.0 32l14.9-32h9.9l-14.9 32zM24.9 32l14.9-32h9.9l-14.9 32zM44.7 32l14.9-32h9.9l-14.9 32zM64.6 32l14.9-32h9.9l-14.9 32zM84.4 32l14.9-32h9.9l-14.9 32zM104.3 32l14.9-32h9.9l-14.9 32z'/></svg>");
+  --marker: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4' preserveAspectRatio='none'><path fill='%23f9c5ae' d='M0 0h4v4H0z'/></svg>");
   --ease: cubic-bezier(.4, 0, .2, 1);
   --wash: color-mix(in oklab, var(--c-surface) 55%, var(--c-bg));
   --boing: cubic-bezier(.34, 1.56, .64, 1);
 }
 
 @media (max-width: 640px) {
-  :root { --fs-hero: min(43px, 11.4vw); --fs-verdict: 37px; --fs-name: min(39px, 10.4vw); --fs-seek: 33px; --fs-h2: 30px; --fs-h3: min(27px, 7.2vw); --fs-shout: 21px; --fs-count: 20px; --fs-lead: 17px; --tap: 50px; --gap-section: 84px; }
+  :root { --fs-hero: min(43px, 11.4vw); --fs-verdict: min(37px, 9.2vw); --fs-name: min(39px, 10.4vw); --fs-seek: 33px; --fs-h2: 30px; --fs-h3: min(27px, 7.2vw); --fs-shout: 21px; --fs-count: 20px; --fs-tagline: min(19px, 5vw); --fs-lead: 17px; --tap: 50px; }
 }
 /* 눕힌 휴대폰 */
 @media (min-width: 641px) and (max-height: 520px) { :root { --fs-hero: 46px; --fs-name: 40px; --fs-h3: 27px; --tap: 48px; } }

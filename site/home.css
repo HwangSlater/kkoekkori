@@ -1,22 +1,64 @@
-/* 첫 페이지의 자리 잡기와, 아래 구역 그림이 보일 때 한 번 움직이는 것 */
-.home-only h2 { font-size: var(--fs-h2); }
-.home-only > p, .duo-text p { font-size: var(--fs-lead); }
-
-/* 도토리와 한 마디 */
-.tell { position: relative; padding: 0 20px var(--gap-section); text-align: center; }
-.edge { display: block; width: calc(100% + 40px); height: 90px; margin: -1px -20px 0; fill: var(--hill-front); }
-.tell-nut { position: relative; clip-path: inset(-70px -70px 0); width: 230px; height: 206px; margin: 26px auto 22px; }
-.tell-nut .hop-in { width: 132px; margin: 0 auto; }
-.tell-nut .bush { --x: 50%; --b: 0px; --w: 214px; }
-.tell p { margin-top: 12px; }
+/* 첫 페이지의 소식 게시판, 찾아볼 만한 이름, 서비스 소개 창의 그림 */
+/* 꾀꼬리 소식 게시판: 소식 쪽 첫 면을 찍은 그림(news-front.webp)이 그대로 붙어 있다. 안쪽은 260px 폭으로 그리고 --z 만큼 키운다 */
+.bulletin { --z: 1; --wide: calc(260px * var(--z)); position: absolute; isolation: isolate; left: min(24%, calc(50% - 264px - var(--wide) / 2)); bottom: calc(206px * var(--k)); width: var(--wide); margin-left: calc(var(--wide) / -2); pointer-events: auto; transform-origin: 50% 100%; animation: put-up .7s .5s var(--boing) backwards; transition: opacity .25s var(--ease), transform .35s var(--ease), visibility 0s; }
+.bulletin-in { position: relative; display: block; height: 270px; width: 260px; zoom: var(--z); transform-origin: 50% 100%; transition: transform .35s var(--boing); } .bulletin:is(:hover, :focus-visible) .bulletin-in { transform: rotate(-1deg); } .bulletin:active .bulletin-in { transform: scale(.97); }
+.bulletin-in > * { position: absolute; } .bulletin-in > [data-prop] { inset: 0; } .cork { fill: color-mix(in oklab, var(--c-accent) 58%, color-mix(in oklab, var(--c-action) 30%, var(--c-bg))); } .bloom { fill: var(--c-bg); } .bloom.two { fill: var(--rosy); }
+.bulletin-name { top: 8px; left: 0; right: 0; font-family: var(--f-heading); font-weight: 900; font-size: 19px; line-height: 1.2; text-align: center; color: var(--c-on-action); rotate: -.8deg; }
+.bulletin img, .bulletin-in::after { left: 33px; top: 53px; width: 192px; height: auto; aspect-ratio: 900 / 762; border-radius: 2px; background: var(--c-bg); box-shadow: 0 2px 6px var(--shade-ink); } .bulletin img { rotate: 1.2deg; transition: rotate .3s var(--boing), translate .3s var(--boing); } .bulletin:is(:hover, :focus-visible) img { rotate: 0deg; translate: 0 -2px; }
+.bulletin-in::after { content: ""; position: absolute; z-index: 0; rotate: -3deg; background: color-mix(in oklab, var(--c-surface) 60%, var(--c-bg)); } .bulletin-in > :not([data-prop]) { z-index: 1; }
+.bulletin b { top: 52px; left: 40px; width: 11px; height: 11px; border-radius: 50%; background: var(--c-action); box-shadow: inset -2px -2px 0 color-mix(in oklab, var(--c-action) 74%, var(--c-text)), 0 2px 2px var(--shade-ink); } .bulletin b + b { top: 56px; left: 208px; }
+.bulletin-memo { left: 212px; top: 178px; display: grid; place-items: center; width: 46px; height: 50px; border-radius: 3px; background: color-mix(in oklab, var(--c-accent) 60%, var(--c-bg)); box-shadow: 0 2px 5px var(--shade-ink); rotate: 7deg; } .bulletin-memo svg { width: 34px; } .bulletin-memo .shrub { display: none; }
+.bulletin-memo::before { content: ""; position: absolute; top: -6px; left: 10px; width: 26px; height: 11px; background: color-mix(in oklab, var(--rosy) 82%, transparent); rotate: 5deg; }
+.page:not([data-state=home]) .bulletin { opacity: 0; visibility: hidden; transform: translateY(40px); transition-delay: 0s, 0s, .35s; }
+@keyframes put-up { from { opacity: 0; transform: translateY(40px) scale(.92); } }
+/* 게시판이 선 자리의 외딴 나무는 첫 화면에서만 비킨다. 게시판과 강아지가 다 들어가지 않는 폭에서만 강아지가 오른쪽 언덕으로 간다 */
+.lone { transition: opacity .3s var(--ease); } [data-state=home] .lone { opacity: 0; }
+/* 제목과 검색칸을 담은 투명한 칸이 화면 폭만큼 넓어 게시판 윗부분을 덮는다. 글과 누를 것만 마우스를 받고 나머지는 지나가게 한다 */
+[data-state=home] .center { pointer-events: none; } [data-state=home] .p-home :is(h1, .lead span, label, .field, a, button) { pointer-events: auto; }
+/* 친구들이 게시판을 조금 가리므로, 네모 칸이 아니라 그려진 몸만 눌리게 한다 */
+[data-state=home] .actor { pointer-events: none; } [data-state=home] .actor svg * { pointer-events: visiblePainted; }
+/* 지난번에 찾은 이름: 꾀꼬리가 수풀 위로 나와 말해 준다. 꾀꼬리와 함께 흔들리면 읽고 누르기 어려워 말풍선은 따로 둔다 */
+.page { --room: 0px; --pill: 0px; --bird: 128px; --rise: 54px; } .has-recall[data-state=home] .nut:not(.poke) { animation: tell 2.6s ease-in-out infinite alternate; }
+@keyframes tell { from { transform: translateY(calc(var(--rise) * -1)); } to { transform: translateY(calc(var(--rise) * -1 - 4px)) rotate(3deg); } }
+.recall { position: absolute; left: 50%; bottom: calc(92px * var(--k) + var(--bird) + var(--rise) + 14px); max-width: min(300px, 74vw); translate: -50% 0; border-radius: 22px; background: var(--c-bg); box-shadow: var(--shade); pointer-events: auto; transform-origin: 50% 100%; transition: opacity .2s var(--ease), visibility .2s; animation: recall-in .6s .9s var(--boing) both; }
+@keyframes recall-in { from { opacity: 0; transform: scale(.6); } }
+.recall::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 20px; height: 20px; margin-left: -10px; border-radius: 0 0 5px; background: inherit; rotate: 45deg; }
+.recall-go { position: relative; z-index: 1; display: block; width: 100%; padding: 9px 22px 11px; border-radius: inherit; background: none; font-size: var(--fs-small); line-height: 1.4; text-align: center; } .recall-go :is(span, b) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .recall-go b { font-family: var(--f-heading); font-size: var(--fs-count); } .recall-go:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.recall-no { position: absolute; z-index: 2; top: -11px; right: -11px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: var(--c-surface); box-shadow: var(--shade); } .recall-no::before { content: ""; position: absolute; inset: -8px; } .recall-no svg { width: 15px; height: 15px; }
+.page:not([data-state=home]) .recall, .stage:has(.nut.poke) .recall { opacity: 0; visibility: hidden; animation: none; }
+@media (min-width: 1400px) and (min-height: 860px) { .bulletin { --z: 1.1; } }
+@media (min-width: 1001px) and (max-width: 1180px) { [data-state=home] .a-puppy { --x: 74.5%; --b: 214px; } }
+@media (min-width: 641px) and (max-width: 1100px) { .bulletin { --z: .82; } }
+@media (min-width: 641px) and (max-width: 1000px) { .bulletin { --z: .9; left: 30%; } [data-state=home] .stage { min-height: max(890px, 100svh); } }
+@media (max-width: 640px) { .bulletin { --z: .9; left: 50%; bottom: calc(176px + var(--room) * .9); } .bulletin-memo { display: none; } [data-state=home] .a-puppy { --x: 13%; } [data-state=home] .a-panda { --x: 88%; } [data-state=home] .c3 { display: none; } }
+@media (min-width: 641px) and (max-width: 1000px) { .recall { translate: -26% 0; } .recall::after { left: 26%; } }
+@media (max-width: 640px) { .page:has(.from:not([hidden])) { --pill: 58px; } .page { --bird: 99px; --rise: 46px; } .has-recall { --room: 110px; } .recall { bottom: calc(82px + var(--bird) + var(--rise) + 12px); } }
+@media (max-width: 429px) { .bulletin { --z: .86; } [data-state=home] .stage { min-height: max(840px + var(--room) + var(--pill), 100svh); } }
+@media (max-width: 380px) { .bulletin { --z: .84; } [data-state=home] .stage { min-height: max(836px + var(--room) + var(--pill), 100svh); } }
+@media (max-width: 359px) { .bulletin { --z: .8; } [data-state=home] .stage { min-height: calc(868px + var(--room) + var(--pill)); } }
 
 /* 제목 글자가 하나씩 톡톡 앉는다 */
-.can-watch h1 span { display: inline-block; animation: land .6s calc(.1s + var(--i) * .05s) var(--boing) both; } .can-watch h1:hover span { animation: ripple .5s calc(var(--i) * .04s) var(--ease); }
+.can-watch h1 span { display: inline-block; } .can-watch h1.landing span { animation: land .6s calc(.1s + var(--i) * .05s) var(--boing) both; }
 
-/* 그림과 글 두 단 */
-.duo { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 72px; max-width: 1080px; margin: 0 auto; padding: 0 32px var(--gap-section); }
-.duo.flip { grid-template-columns: 1fr 1.1fr; }
-.duo-text p { text-wrap: balance; margin-top: 16px; max-width: 25em; line-height: 1.75; }
+/* 컴퓨터에서 이어지는 소개. 그림과 글 두 단 */
+.edge { display: block; width: 100%; height: 90px; margin-top: -1px; fill: var(--hill-front); }
+.duo { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 72px; max-width: 1080px; margin: 0 auto; padding: 0 32px 104px; } .duo.flip { grid-template-columns: 1fr 1.1fr; }
+.duo-text h2 { font-size: var(--fs-h2); } .duo-text p { max-width: 25em; margin-top: 16px; font-size: var(--fs-lead); line-height: 1.75; text-wrap: balance; }
+
+/* 찾아볼 만한 이름: 한 줄에 다 보이게 */
+.hide { padding: 0 32px 60px; text-align: center; } .hide h2 { font-size: var(--fs-h3); }
+.rail { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; max-width: 1080px; margin: 22px auto 0; }
+.rail .spot-name { margin-top: 10px; font-size: var(--fs-body); text-align: center; } .rail .spot-kind { font-size: var(--fs-tiny); text-align: center; }
+.can-watch .rail:not(.seen) .thing { transform: translateY(58%); }
+.rail .spot:nth-child(2) .thing { transition-delay: .08s; } .rail .spot:nth-child(3) .thing { transition-delay: .16s; } .rail .spot:nth-child(4) .thing { transition-delay: .24s; } .rail .spot:nth-child(n + 5) .thing { transition-delay: .32s; }
+.rail .spot:is(:hover, :focus-visible) .thing { transition-delay: 0s; }
+@media (max-width: 1000px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); } .rail .spot:nth-child(n + 5) { display: none; } }
+@media (max-width: 860px) { .duo, .duo.flip { grid-template-columns: minmax(0, 1fr); gap: 26px; } .duo.flip .duo-art { order: -1; } }
+@media (max-width: 640px) { .page :is(.edge, .duo, .hide) { display: none; } } /* 휴대폰은 서비스 소개 창으로 */
+
+/* 소개 그림. 휴대폰의 서비스 소개 창에서도 쓴다 */
+.tell-nut { position: relative; clip-path: inset(-70px -70px 0); width: 230px; height: 206px; }
+.tell-nut .hop-in { width: 132px; margin: 0 auto; } .tell-nut .bush { --x: 50%; --b: 0px; --w: 214px; }
 .crowd { position: relative; aspect-ratio: 1.36; }
 .crowd::before { content: ""; position: absolute; inset: 40% 0 0; border-radius: 48% 52% 46% 54% / 62% 56% 44% 38%; background: var(--hill-front); }
 .crowd span { position: absolute; left: var(--l); bottom: var(--u); width: var(--w); }
@@ -24,42 +66,17 @@
 .crowd span .say { display: none; }
 .crowd span:nth-of-type(1) { --l: 34%; --u: 42%; --w: 32%; } .crowd span:nth-of-type(2) { --l: 8%; --u: 32%; --w: 27%; } .crowd span:nth-of-type(3) { --l: 65%; --u: 31%; --w: 27%; }
 .crowd span:nth-of-type(4) { --l: 22%; --u: 10%; --w: 27%; } .crowd span:nth-of-type(5) { --l: 45%; --u: 4%; --w: 23%; } .crowd span:nth-of-type(6) { --l: 65%; --u: 7%; --w: 25%; }
-
-.proof { position: relative; padding: 40px 10px 20px; }
-.proof-cert { max-width: 460px; margin: 0 auto; position: relative; z-index: 1; rotate: -3deg; transition: rotate .5s var(--boing); } .proof:hover .proof-cert { rotate: 1deg; }
+.proof { position: relative; padding: 40px 10px 20px; } .proof-cert { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; rotate: -3deg; transition: rotate .5s var(--boing); } .proof:hover .proof-cert { rotate: 1deg; }
 .proof-nut { position: absolute; right: calc(50% - 172px); top: -52px; width: 112px; transform-origin: 50% 100%; animation: bounce 2.6s ease-in-out infinite; }
-
-/* 숨어 있는 것들 */
-.hide { --side: max(32px, (100vw - 1080px) / 2); padding-bottom: 60px; }
-.hide-head { display: flex; justify-content: space-between; align-items: end; padding: 0 var(--side); }
-.turn { display: flex; gap: 8px; }
-.turn button { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--c-surface); transition: transform .2s var(--boing), opacity .15s; }
-.turn button:hover { transform: translateY(-2px); } .turn button:active { transform: scale(.92); } .turn button:disabled { opacity: .4; cursor: default; transform: none; }
-.turn .ico { width: 24px; height: 24px; }
-.rail { display: flex; gap: 22px; overflow-x: auto; margin-top: 18px; padding: 14px var(--side) 20px; scroll-padding: 0 var(--side); scroll-snap-type: x mandatory; scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-.rail .spot { flex: none; width: 286px; scroll-snap-align: start; }
-
-/* 마지막 권유. 친구들은 바닥 언덕에 서 있다 */
-.last { position: relative; padding: 104px 20px 0; background: linear-gradient(var(--c-bg), var(--sky)); text-align: center; overflow: clip; }
-.last .solid { position: relative; z-index: 2; margin-top: 26px; padding: 0 34px; }
-.last-art { position: relative; display: flex; justify-content: center; align-items: end; gap: 18px; max-width: 760px; margin: 46px auto 0; padding-bottom: 34px; z-index: 1; }
-.last-art span { width: 150px; } .last-art [data-nut] { width: 104px; } .last-art .say { display: none; }
-.last::after { content: ""; position: absolute; left: -8%; right: -8%; bottom: -130px; height: 200px; border-radius: 50%; background: var(--hill-front); }
-.last-art svg { display: block; width: 100%; overflow: visible; }
-
-/* 마지막 풍경의 구름과 꽃 */
-.last .cloud { z-index: 0; } .last .cloud:nth-of-type(1) { top: 90px; left: 12%; } .last .cloud:nth-of-type(2) { top: 210px; right: 10%; scale: .7; animation-duration: 34s; } .last .puff { fill: var(--c-bg); } .last .flower, .last .grass { z-index: 2; } .last .tree { z-index: 0; }
-
+/* 아직 안 들킨 섬: 섬 셋이 바다 위로 떠오른다. 섬 그림에 딸린 물결은 뺀다 */
+.isles { --water: color-mix(in oklab, var(--c-text) 9%, var(--c-surface)); position: relative; aspect-ratio: 1.36; } .isles::before { content: ""; position: absolute; inset: 30% 0 0; border-radius: 48% 52% 46% 54% / 62% 56% 44% 38%; background: var(--water); }
+.isles > span { position: absolute; left: var(--l); top: var(--u); display: grid; justify-items: center; width: var(--w); } .isles [data-thing] { display: block; overflow: hidden; width: 100%; } .isles [data-thing] > svg + svg { display: none; } .isles b { position: relative; margin-top: -4px; font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-count); white-space: nowrap; } .isles svg { display: block; width: 100%; }
+.isles > span:nth-of-type(1) { --l: 9%; --u: 17%; --w: 25%; } .isles > span:nth-of-type(2) { --l: 63%; --u: 13%; --w: 25%; } .isles > span:nth-of-type(3) { --l: 35%; --u: 40%; --w: 29%; } .isles .cloud { top: 0; left: 40%; scale: .6; } .isles .puff { fill: var(--c-surface); } .isles .puff-low { fill: color-mix(in oklab, var(--c-surface) 82%, var(--c-text)); opacity: .5; }
 /* 보일 때 한 번 */
-.can-watch .watch:not(.seen) .stamp { opacity: 0; animation: none; }
-.can-watch .watch:not(.seen) .hop-in { transform: translateY(92px); animation: none; } .can-watch .watch:not(.seen) .proof-nut { transform: translateY(70px); animation: none; }
-.can-watch .hop-in { animation: pop .9s .1s both, bounce 2.6s 1.1s ease-in-out infinite; }
-.can-watch .seen .move { animation: hop .55s calc(var(--i, 0) * .11s) ease-in-out 2; }
-.seen span:nth-child(2) { --i: 1; } .seen span:nth-child(3) { --i: 2; } .seen span:nth-child(4) { --i: 3; } .seen span:nth-child(5) { --i: 4; } .seen span:nth-child(6) { --i: 5; }
-.can-watch .rail:not(.seen) .thing { transform: translateY(58%); }
-.rail .spot:nth-child(2) .thing { transition-delay: .08s; } .rail .spot:nth-child(3) .thing { transition-delay: .16s; } .rail .spot:nth-child(4) .thing { transition-delay: .24s; }
-.rail .spot:is(:hover, :focus-visible) .thing { transition-delay: 0s; }
+.isles .thing { transition: transform .7s calc(.15s + var(--i, 0) * .15s) var(--boing); } .can-watch .isles:not(.seen) .thing { transform: translateY(58%); }
+.can-watch .watch:not(.seen) .stamp { opacity: 0; animation: none; } .can-watch .watch:not(.seen) .proof-nut { transform: translateY(70px); animation: none; }
+.can-watch .seen .move { animation: hop .55s calc(var(--i, 0) * .11s) ease-in-out 2; } .seen span:nth-child(2) { --i: 1; } .seen span:nth-child(3) { --i: 2; } .seen span:nth-child(4) { --i: 3; } .seen span:nth-child(5) { --i: 4; } .seen span:nth-child(6) { --i: 5; }
+.can-watch .hop-in { animation: pop .9s .1s backwards; } .can-watch .hop-in > svg { transform-origin: 50% 100%; animation: bounce 2.6s 1.1s ease-in-out infinite; }
 
 /* 숨은 것들의 색과 작은 움직임 */
 .t-main { fill: color-mix(in oklab, var(--c-action) 72%, var(--c-bg)); } .t-deep { fill: color-mix(in oklab, var(--c-action) 78%, var(--c-text)); }
@@ -75,19 +92,6 @@
 .t-clap { transform-box: fill-box; transform-origin: 0 100%; rotate: -9deg; transition: rotate .25s var(--boing) .2s; } .spot:is(:hover, :focus-visible) .t-clap { rotate: 0deg; }
 
 @keyframes land { from { opacity: 0; transform: translateY(-34px) rotate(-8deg); } }
-@keyframes ripple { 40% { transform: translateY(-10px); } }
 @keyframes steam { 50% { opacity: .55; transform: translateY(-3px); } }
 @keyframes reel { to { transform: rotate(1turn); } }
-
-@media (max-width: 860px) {
-  .duo, .duo.flip { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-inline: 20px; } .duo.flip .duo-art { order: -1; }
-  .duo-text p { margin-top: 12px; }
-}
-@media (max-width: 640px) {
-  .edge { height: 46px; }
-  .proof { padding: 44px 6px 14px; } .proof-nut { width: 86px; right: 46px; top: -26px; }
-  .hide { --side: 20px; padding-bottom: 20px; } .turn { display: none; }
-  .rail { gap: 14px; margin-top: 8px; } .rail .spot { width: 62vw; }
-  .last { padding-top: 60px; } .last-art { gap: 8px; } .last-art span { width: 112px; } .last-art span:is(:first-child, :last-child), .last .cloud { display: none; } .last-art [data-nut] { width: 80px; }
-}
-.last-art span:nth-child(3) svg, .proof-nut svg { --t: -1.5s; } .last-art span:nth-child(4) .beast { --t: -2.7s; }
+@media (prefers-reduced-motion: reduce) { .has-recall[data-state=home] .stage .nut:not(.poke) { animation: none; transform: translateY(calc(var(--rise) * -1)); } .recall { animation: none; } }

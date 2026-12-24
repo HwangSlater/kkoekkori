@@ -1,7 +1,7 @@
 /* 살아 있는 모습: 숨쉬기, 돌아가며 하는 몸짓, 바람, 누르면 하는 반응. 언제 할지는 life.js 가 정한다 */
 /* 늘 도는 것은 통째로 움직이는 것뿐이다. 그림 속 조각을 늘 움직이면 매 장면 다시 칠하느라 화면이 끊긴다 */
 :where(.stage .move) { transform-origin: 50% 97%; animation: breathe 3.4s ease-in-out var(--t, 0s) infinite; }
-.stage.off :is(.move, .nut, .cloud, .sun, .rays, .butterfly, .butterfly svg), .off :is(.hop-in, .proof-nut, .cloud, .tags) { animation-play-state: paused; }
+.stage.off :is(.move, .nut, .nut > [data-nut], .cloud, .sun, .rays, .butterfly, .butterfly svg), .off :is(.proof-nut, .cloud) { animation-play-state: paused; }
 .can-follow .depth { transition: transform .4s ease-out; will-change: transform; } .can-follow .eyes { transition: translate .2s ease-out; }
 .easy .stage :is(.cloud, .sun, .rays, .butterfly svg) { animation: none; }
 
@@ -28,7 +28,7 @@
 @media (max-width: 640px) { .gust :is(.flower, .grass) { animation: none; } }
 
 /* 누르기 */
-.actor, .stage .nut, .b3 { pointer-events: auto; cursor: pointer; } :is(.duo-art, .last-art, .ask-me-art) [data-animal], .tell-nut { cursor: pointer; } .actor, .nut, .tell-nut { -webkit-tap-highlight-color: transparent; }
+.actor, .stage .nut, .b3 { pointer-events: auto; cursor: pointer; } :is(.crowd, .ask-me-art) [data-animal], .tell-nut { cursor: pointer; } .actor, .nut, .tell-nut { -webkit-tap-highlight-color: transparent; }
 .say { pointer-events: none; } .poke .say { animation: bubble 1.9s both; z-index: 2; } .actor.poke { z-index: 1; } .nut:not(.poke) .say { display: none; }
 .a-hamster .say, .a-panda .say { left: auto; right: 52%; border-radius: 18px 18px 5px 18px; transform-origin: 100% 100%; }
 @media (max-width: 640px) { .a-seal .say { left: auto; right: 45%; border-radius: 18px 18px 5px 18px; transform-origin: 100% 100%; } .a-puppy .say, .a-capybara .say { left: 40%; } }
@@ -78,5 +78,11 @@
 @keyframes peekaboo { 0%, 100% { transform: translateY(-14px); } 18% { transform: translateY(-96px) scale(.97, 1.05); } 30%, 72% { transform: translateY(-82px); } }
 @keyframes puff { 0% { opacity: 0; transform: rotate(var(--a)) translateX(14px) rotate(calc(var(--a) * -1)) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(104px) rotate(calc(var(--a) * -1)) scale(1.1); } }
 
-/* 움직임을 줄인 사람에게는 말풍선만 보인다 */
-@media (prefers-reduced-motion: reduce) { .poke .say { opacity: 1; animation: none; transform: none; } .nut.poke { animation: none; } }
+/* 움직임을 줄인 사람(원격 접속 중인 Windows 도 그렇게 알려 온다): 저절로 움직이는 것은 멈추고, 누른 반응만 제자리에서 작게 */
+@media (prefers-reduced-motion: reduce) {
+  .poke .say { opacity: 1; animation: none; transform: none; } .puppy.act { animation: none; } .nut.poke { animation: peek-low 1.9s ease-in-out both; }
+  .capybara.act .mikan { animation: toss-low .62s ease-in-out 2; } .kko.act .acorn { animation: none; } .puffs i { animation: puff-low 1.2s ease-out both; }
+}
+@keyframes peek-low { 0%, 100% { transform: translateY(-10px); } 25%, 75% { transform: translateY(-50px); } }
+@keyframes toss-low { 50% { transform: translateY(-9px); } }
+@keyframes puff-low { 0%, 100% { opacity: 0; } 30%, 60% { opacity: 1; } 0% { transform: rotate(var(--a)) translateX(66px) rotate(calc(var(--a) * -1)); } 100% { transform: rotate(var(--a)) translateX(78px) rotate(calc(var(--a) * -1)); } }

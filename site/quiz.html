@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- scripts/build_pages.mjs 가 만든 쪽이다. 고치려면 그 스크립트를 고치고 다시 돌린다 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dfe9f0">
+<title>오늘의 문제, 수풀에 숨은 이름을 맞혀 보세요 | 못 찾겠다 꾀꼬리!</title>
+<meta name="description" content="AI가 추천하면서 한 말에서 이름만 가렸어요. 힌트를 보고 어떤 이름인지 맞혀 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수풀에 숨은 이름을 맞혀 보세요">
+<meta property="og:description" content="AI가 추천하면서 한 말에서 이름만 가렸어요. 힌트를 보고 어떤 이름인지 맞혀 보세요.">
+<meta property="og:image" content="https://kkoekkori.vercel.app/og-quiz.png">
+<meta property="og:url" content="https://kkoekkori.vercel.app/quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kkoekkori.vercel.app/quiz">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="friends.css">
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="life.css">
+<link rel="stylesheet" href="cert.css">
+<link rel="stylesheet" href="trend.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="sheets.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<div class="page p-quiz" data-state="home">
+  <header class="top" data-base="1">
+    <a class="brand" href="./"><span class="brand-nut" data-nut></span>못 찾겠다 꾀꼬리!</a>
+    <nav aria-label="메뉴"><a href="how" class="how"><i data-icon="help"></i><span>이용 방법</span></a></nav>
+  </header>
+
+  <main>
+    <section class="stage" data-base="2">
+      <div class="scene">
+        <i class="sun" aria-hidden="true" data-prop="sun"></i>
+        <i class="cloud c1" aria-hidden="true" data-prop="sleepy"></i><i class="cloud c2" aria-hidden="true" data-prop="cloud"></i><i class="cloud c3" aria-hidden="true" data-prop="cloud"></i><i class="cloud c4" aria-hidden="true" data-prop="cloud"></i>
+        <div class="hills">
+          <div class="depth" data-move="5" aria-hidden="true">
+          <i class="tree on-far" data-prop="pine" style="--x:5.5%;--b:252px;--w:62px;--t:-1s"></i><i class="tree on-far" data-prop="pine" style="--x:3%;--b:240px;--w:46px;--t:-2s"></i><i class="tree on-far lone" data-prop="tree" style="--x:24.5%;--b:282px;--w:84px;--t:-2.4s"></i><i class="tree on-far" data-prop="pine" style="--x:45%;--b:222px;--w:44px;--t:-0.4s"></i><i class="tree on-far" data-prop="pine" style="--x:47.5%;--b:214px;--w:34px;--t:-3s"></i><i class="tree on-far" data-prop="pine" style="--x:62%;--b:184px;--w:38px;--t:-1.6s"></i><i class="tree on-far" data-prop="tree" style="--x:93%;--b:266px;--w:112px;--t:-3.3s"></i>
+          <svg class="hill far" viewBox="0 0 1440 380" preserveAspectRatio="none"><path d="M0 130C190 40 430 40 660 120S1130 190 1440 70V380H0Z"/><path class="furrow" d="M0 156C190 66 430 66 660 146S1130 216 1440 96M0 184C190 94 430 94 660 174S1130 244 1440 124"/></svg>
+          </div><div class="depth" data-move="10">
+          <div class="actor a-puppy" aria-hidden="true" data-animal="puppy"></div>
+          <div class="actor a-panda" aria-hidden="true" data-animal="panda"></div>
+          <svg class="hill mid" aria-hidden="true" viewBox="0 0 1440 380" preserveAspectRatio="none"><path d="M0 230C250 120 520 150 770 215S1210 260 1440 165V380H0Z"/><path class="furrow" d="M0 256C250 146 520 176 770 241S1210 286 1440 191M0 284C250 174 520 204 770 269S1210 314 1440 219"/></svg>
+          <i class="bush b1" aria-hidden="true" data-prop="shrub"></i><i class="bush b2" aria-hidden="true" data-prop="shrub"></i>
+          <i class="sign on-mid" aria-hidden="true" data-prop="sign"></i>
+          </div><div class="depth" data-move="14" aria-hidden="true">
+          <div class="actor a-cat" data-animal="cat"></div>
+          <div class="actor a-seal" data-animal="seal"></div>
+          <div class="nut"><div data-nut></div><span class="say"></span></div>
+          </div><div class="depth" data-move="20" aria-hidden="true">
+          <svg class="hill front" viewBox="0 0 1440 380" preserveAspectRatio="none"><path d="M0 312C300 238 640 232 960 286S1320 322 1440 278V380H0Z"/></svg>
+          <i class="stump" data-prop="stump"></i>
+          <i class="grass" data-prop="grass" style="--x:18%;--b:58px;--t:-0.0s"></i><i class="grass" data-prop="grass" style="--x:39%;--b:84px;--t:-0.7s"></i><i class="grass" data-prop="grass" style="--x:60.5%;--b:60px;--t:-1.4s"></i><i class="grass" data-prop="grass" style="--x:70%;--b:44px;--t:-2.1s"></i><i class="grass" data-prop="grass" style="--x:82%;--b:36px;--t:-2.8s"></i><i class="grass" data-prop="grass" style="--x:2%;--b:40px;--t:-3.5s"></i><i class="grass" data-prop="grass" style="--x:46%;--b:14px;--t:-4.2s"></i><i class="grass" data-prop="grass" style="--x:97%;--b:30px;--t:-4.9s"></i>
+          <i class="flower" style="--x:21%;--b:46px"></i><i class="flower" style="--x:38%;--b:22px"></i><i class="flower" style="--x:35%;--b:66px"></i><i class="flower" style="--x:42.5%;--b:40px"></i><i class="flower" style="--x:58.5%;--b:26px"></i><i class="flower" style="--x:65%;--b:54px"></i><i class="flower" style="--x:72.5%;--b:18px"></i><i class="flower" style="--x:79%;--b:40px"></i><i class="flower" style="--x:3.5%;--b:62px"></i><i class="flower" style="--x:96.5%;--b:66px"></i><i class="flower" style="--x:68%;--b:30px"></i>
+          <i class="bush b3" data-prop="bush"></i>
+          <div class="actor a-capybara" data-animal="capybara"></div>
+          <div class="actor a-hamster" data-animal="hamster"></div>
+          <i class="butterfly" data-prop="butterfly" style="--x:38%;--y:52%"></i><i class="butterfly" data-prop="butterfly" style="--x:70%;--y:74%;--t:-5s"></i>
+          </div>
+        </div>
+        <div class="leaves" aria-hidden="true"></div>
+      </div>
+      <div class="center">
+        <div class="panel p-home quiz-box"><h1 class="quiz-title">수풀에 숨은 이름을 맞혀 보세요</h1><p class="quiz-lead">AI가 추천하면서 한 말에서 이름만 가렸어요. 다른 AI의 말과 초성을 힌트로 볼 수 있고, 문제는 날마다 바뀌어요.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot" data-base="13">
+    <p class="foot-name">못 찾겠다 꾀꼬리!</p>
+    <nav aria-label="아래 메뉴"><a href="news">꾀꼬리 소식</a><a href="how">이용 방법</a><a href="town">지역별로 보기</a><details><summary>종류별로 보기</summary><span><a href="books">책</a><a href="movies">영화</a><a href="music">음악</a><a href="islands">섬과 산</a><a href="cafes">카페</a><a href="restaurants">맛집</a><a href="games">게임</a><a href="shows">방송</a><a href="travel">여행지</a><a href="brands">브랜드</a><a href="apps">앱</a><a href="services">서비스</a></span></details></nav>
+    <p>출처: <a class="link" href="https://www.genrank.com" rel="noopener">GenRank.com</a> <span data-until>2026년 12월 20일까지의 AI 답변</span></p>
+    <p>이 페이지에는 데브시스터즈에서 제작한 ‘<a class="link" href="fonts/CookieRun-License.pdf">쿠키런 글꼴</a>’이 적용되어 있습니다.</p>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="icons.js"></script>
+<script src="cast.js"></script>
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="kinds.js"></script>
+<script src="config.js"></script>
+<script src="sound.js"></script>
+<script src="db.js"></script>
+<script src="secret.js"></script>
+<script src="cards.js"></script>
+<script src="shell.js"></script>
+<script src="life.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

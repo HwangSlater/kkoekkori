@@ -1,0 +1,26 @@
+/* 친구가 숨긴 이름 맞히기(quiz.html). 풍경은 첫 화면과 같고, 힌트를 볼수록 꾀꼬리가 수풀 밖으로 나온다 */
+.p-quiz .stage { min-height: 100svh; } .p-quiz .center { padding: 104px 20px 380px; } .p-quiz :is(.lone, .sign) { opacity: 0; }
+.quiz-box { width: min(100%, 520px); } .p-quiz .quiz-title { font-size: var(--fs-h3); line-height: 1.3; text-wrap: balance; } .quiz-title:focus { outline: none; }
+.quiz-lead { margin-top: 10px; font-weight: 700; font-size: var(--fs-lead); text-wrap: balance; overflow-wrap: anywhere; }
+.quiz-tip { width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 10px 20px 12px; border-radius: 22px; background: var(--c-bg); box-shadow: var(--shade); line-height: 1.5; overflow-wrap: anywhere; animation: pop-in .45s .2s var(--boing) backwards; } .quiz-tip b { display: block; font-size: var(--fs-tiny); color: var(--quiet); }
+.p-quiz .answers { margin-top: 16px; } .p-quiz .answers li { grid-template-columns: 54px minmax(0, 1fr); animation-delay: .1s; } .p-quiz .answers li > div { background: var(--c-bg); box-shadow: var(--shade); } .p-quiz .answers mark { animation: none; letter-spacing: .04em; }
+.quiz-after { margin-top: 14px; font-size: var(--fs-small); } .quiz-after span { display: block; } .quiz-after .link { display: flex; align-items: center; justify-content: center; min-height: var(--tap); } .quiz-more { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; margin-top: 10px; } .quiz-more .link { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-small); }
+
+/* 글자 칸 */
+.tiles { --tile: 62px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 20px; } .tile-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .tile-word i { align-self: center; font: 900 calc(var(--tile) * .5) var(--f-heading); }
+.tile { display: grid; place-items: center; width: var(--tile); height: calc(var(--tile) * 1.1); border-radius: 16px; background: var(--c-bg); box-shadow: var(--shade); font: 900 calc(var(--tile) * .56) / 1 var(--f-heading); color: color-mix(in oklab, var(--c-text) 34%, var(--c-bg)); }
+.tile.is-cho { color: color-mix(in oklab, var(--c-text) 72%, var(--c-bg)); animation: rise .4s calc(var(--i) * .07s) var(--ease) both; } .tile.is-open { background: var(--c-action); color: var(--c-on-action); animation: hop .5s calc(var(--i) * .08s) var(--boing) both; }
+.tiles.is-many { --tile: 42px; gap: 6px 14px; } .is-many .tile-word { gap: 5px; } .is-many .tile { border-radius: 12px; }
+
+/* 적는 칸과 단추 */
+.p-quiz .ask { width: min(100%, 460px); margin: 20px auto 0; } .p-quiz .ask .hint { margin: 10px 0 0; min-height: 0; text-align: center; font-weight: 700; overflow-wrap: anywhere; } .aid { display: flex; justify-content: center; gap: 8px; margin-top: 14px; } .p-quiz .plain { box-shadow: var(--shade); } .p-quiz .acts > * { flex: 0 1 auto; } .p-quiz .acts i { flex: none; }
+
+/* 꾀꼬리: 힌트 하나에 한 걸음씩, 끝나면 다 나온다 */
+.p-quiz .nut:not(.poke) { transition: transform .5s var(--boing); } .p-quiz:is([data-hints="1"], [data-hints="2"]) .nut:not(.poke) { animation: none; transform: translateY(-28px); } .p-quiz[data-hints="2"] .nut:not(.poke) { transform: translateY(-50px); } .p-quiz:is([data-play=right], [data-play=give]) .nut:not(.poke) { animation: none; transform: translateY(-74px); }
+.p-quiz .stage .depth:has(> .bush) { pointer-events: none; }
+
+@media (max-width: 640px) {
+  .p-quiz .center { padding: calc(92px + env(safe-area-inset-top)) 18px 380px; } .tiles { --tile: 54px; } .tiles.is-many { --tile: 36px; }
+  .p-quiz .acts > * { padding: 0 18px; } .p-quiz .aid .plain { padding: 0 18px; font-size: var(--fs-small); } .p-quiz [data-prop=sun] { opacity: .9; }
+}
+@media (max-width: 359px) { .p-quiz .acts { flex-direction: column; } .tiles { --tile: 48px; } .tiles.is-many { --tile: 32px; } }

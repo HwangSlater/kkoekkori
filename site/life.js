@@ -10,7 +10,7 @@ window.Life = (() => {
   const GAP_MS = 480, SMALL_PX = 60, BLINK = ['do-blink', 260], BLINK_RATE = 0.55;
   const EAR = ['do-ear', 900], TAIL = ['do-tail', 1300], NOD = ['do-nod', 1600], LOOK = ['do-look', 1700];
   const HABITS = { puppy: [EAR, TAIL, NOD, LOOK], cat: [EAR, TAIL, LOOK], capybara: [EAR, NOD], hamster: [EAR, NOD, LOOK], panda: [EAR, NOD, LOOK], seal: [TAIL, NOD, LOOK], kko: [['do-flap', 700], LOOK] };
-  const LIVE = ':is(.beast, .kko):not(.cert *, .faces *, .brand *)';
+  const LIVE = ':is(.beast, .kko):not(.cert *, .found *, .brand *)';
   const nameOf = (svg) => Object.keys(HABITS).find((k) => svg.classList.contains(k));
   const mix = (list) => { for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; };
   const inView = (el) => { const r = el.getBoundingClientRect(); return r.width > SMALL_PX && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
@@ -29,16 +29,17 @@ window.Life = (() => {
   };
 
   // ── 장면이 바뀔 때 자리를 옮기는 것들 ──────────────────
-  // 먼저 새 자리에 놓고 옛 자리에서 미끄러져 오게 그린다. 자리 계산은 앞뒤로 한 번씩만 한다
-  const MOVERS = '.hills, .sun, .b3, .actor', SHIFT = { duration: 500, easing: 'cubic-bezier(.3, .8, .3, 1)', composite: 'add' };
+  // 먼저 새 자리에 놓고 옛 자리에서 미끄러져 오게 그린다. 자리 계산은 앞뒤로 한 번씩만 한다.
+  // transform 이 아니라 translate 로 옮긴다. 늘 도는 움직임(transform)과 겹치면 그 뒤로 매 장면 다시 계산하게 된다
+  const MOVERS = '.hills, .sun, .b3, .actor', SHIFT = { duration: 500, easing: 'cubic-bezier(.3, .8, .3, 1)' };
   const shift = (change) => {
     if (calm || !stage) { change(); return; }
     const els = $$(MOVERS, stage), at = (el) => [el.offsetLeft, el.offsetTop], from = els.map(at); change();
     const to = els.map(at);
-    els.forEach((el, i) => { const x = from[i][0] - to[i][0], y = from[i][1] - to[i][1]; if (x || y) el.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], SHIFT); });
+    els.forEach((el, i) => { const x = from[i][0] - to[i][0], y = from[i][1] - to[i][1]; if (x || y) el.animate([{ translate: `${x}px ${y}px` }, { translate: '0px 0px' }], SHIFT); });
     // 무대가 낮아질 때 아래 바닥이 먼저 올라와 친구들의 발치를 덮지 않게, 바닥도 언덕을 따라 옮긴다
     const h = els.indexOf(hills), drop = h < 0 ? 0 : from[h][1] - to[h][1], ground = $('.ground');
-    if (drop > 0 && ground) { stage.classList.add('moving'); ground.animate([{ transform: `translateY(${drop}px)` }, { transform: 'none' }], SHIFT).onfinish = () => stage.classList.remove('moving'); }
+    if (drop > 0 && ground) { stage.classList.add('moving'); ground.animate([{ translate: `0px ${drop}px` }, { translate: '0px 0px' }], SHIFT).onfinish = () => stage.classList.remove('moving'); }
   };
 
   // ── 누르면 하는 반응. 할 말은 누를 때마다 바뀐다 ───────
@@ -67,7 +68,8 @@ window.Life = (() => {
   const act = (box, words) => {
     const svg = $('.beast, .kko', box), name = nameOf(svg), say = $('.say', box);
     if (words !== null && say) { say.textContent = words ?? SAY[name][(turnOf[name] = (turnOf[name] ?? -1) + 1) % SAY[name].length]; again(box, 'poke'); }
-    if (!calm) { again(svg, 'act'); $$('.puffs', box).forEach((x) => x.remove()); puff(box, PUFF[name]); }
+    // 움직임을 줄인 사람에게도 직접 누른 반응은 보여 준다. 얼마나 작게 할지는 life.css 가 정한다
+    again(svg, 'act'); $$('.puffs', box).forEach((x) => x.remove()); puff(box, PUFF[name]);
     clearTimeout(box.acting); box.acting = setTimeout(() => { box.classList.remove('poke'); svg.classList.remove('act'); }, ACT_MS);
     return name;
   };
@@ -112,5 +114,5 @@ window.Life = (() => {
       if (matchMedia('(pointer: fine)').matches) follow();
     }
   }
-  return { shift, act };
+  return { shift, act, party };
 })();

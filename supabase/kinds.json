@@ -1,8 +1,17 @@
 {
-  "책": { "from": ["content", "products"], "match": "^books?-" },
-  "영화": { "from": ["content"], "match": "(^|-)(film|films|movie|movies)(-|$)" },
-  "음악": { "from": ["people", "services", "products", "software", "places"], "match": "(^|-)(music|songs?|bands?)(-|$)", "skip": "^education-|academies|^ai-tools|streaming" },
+  "책": { "from": ["content", "products"], "match": "^books?-|(^|-)(books|novels|biographies|memoirs)-|^fantasy-series", "skip": "graphic-novels|light-novels|^books-best-general-[45]$", "also": ["recipes-best-general-2"] },
+  "영화": { "from": ["content"], "match": "(^|-)(film|films|movie|movies|blockbusters)(-|$)", "also": ["books-best-general-4"] },
+  "음악": { "from": ["people", "services", "products", "software", "places"], "match": "(^|-)(music|songs?|bands?|musicians|composers|singers|rappers|performers)(-|$)|(pop|jazz|blues|country|hip-hop|african|indian|alternative|electronic)-artists", "skip": "^education-|academies|^ai-tools|streaming|^music-best-general-[3-6]$", "also": ["books-best-general-5"] },
   "섬": { "from": ["places"], "match": "(island|mountain|hiking|national-parks)", "skip": "(gear|brand)" },
-  "카페": { "regions": ["places-cafes"] },
-  "맛집": { "regions": ["places-dining", "places-dining-korean", "places-dining-western", "places-dining-chinese", "places-dining-japanese"] }
+  "카페": { "regions": ["places-cafes"], "also": ["cafes-best-general-2"] },
+  "맛집": { "regions": ["places-dining", "places-dining-korean", "places-dining-western", "places-dining-chinese", "places-dining-japanese"], "also": ["korean-dining-gukbap", "casual-restaurants-everyday-dining-ko", "dining-best-family-gathering", "dining-best-company-dinner"] },
+  "게임": { "from": ["content"], "match": "games?-|gaming|esports|console-" },
+  "만화": { "from": ["content"], "match": "manga|webtoons|webnovels|anime|graphic-novels|light-novels" },
+  "방송": { "from": ["content"], "match": "" },
+  "인물": { "from": ["people"], "match": "" },
+  "여행지": { "from": ["places", "events"], "match": "", "skip": "^(neighborhoods-live|areas-offer|realestate|awards)-|^cities-best-general-3$" },
+  "물건": { "from": ["products"], "match": "" },
+  "앱": { "from": ["software"], "match": "" },
+  "그 밖": { "from": ["organizations", "animals", "concepts", "digital-assets", "activities"], "match": "", "also": ["neighborhoods-live-ko", "areas-offer-value-homebuyers-ko", "realestate-best-general-3", "cities-best-general-3", "awards-best-general-2"] },
+  "서비스": { "from": ["services"], "match": "" }
 }

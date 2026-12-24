@@ -1,14 +1,12 @@
-// 휴대폰에서 아래 구역 대신 여는 창. 글과 그림은 컴퓨터용 구역의 것을 그대로 옮겨 담아 한 곳에서만 고친다
+// 휴대폰의 「서비스 소개」 창. 첫 장은 틀(template)에서, 나머지는 컴퓨터용 구역의 글과 그림을 그대로 옮겨 담아 한 곳에서만 고친다
 (() => {
-  const { make } = window.Art, { page, $, $$, calm } = window.Shell;
+  const { make, fill } = window.Art, { page, $, $$, calm } = window.Shell;
   const talk = $('.talk'), pages = $('.talk-pages'), dots = $('.talk-dots'), next = $('.talk-next');
-  const copy = (el) => { const c = el.cloneNode(true); [c, ...$$('.watch, .off', c)].forEach((x) => { x.classList.remove('off'); x.classList.add('seen'); }); return c; };
 
-  // 설명 한 장: 구역의 그림과 제목, 글
-  const leaf = (art, text) => { const p = make('div', '', 'talk-page'), top = make('div', '', 'talk-art'), say = make('div', '', 'talk-say'); top.append(copy(art)); say.append(...text.map(copy)); p.append(top, say); return p; };
+  const leaf = (from) => { const p = make('div', '', 'talk-page'), top = make('div', '', 'talk-art'), say = make('div', '', 'talk-say'), art = $('.duo-art', from).cloneNode(true); art.classList.remove('off'); art.classList.add('seen'); top.append(art); say.append(...$$('h2, p', $('.duo-text', from)).map((x) => x.cloneNode(true))); p.append(top, say); return p; };
   const fillTalk = () => {
-    const list = ['.tell', '.duo:not(.flip)', '.duo.flip'].map((s) => { const from = $(`main > ${s}`); return leaf($('.tell-nut, .duo-art', from), $$('h2, p', $('.duo-text', from) ?? from)); });
-    pages.replaceChildren(...list); dots.replaceChildren(...list.map(() => make('i')));
+    const first = $('template', talk).content.cloneNode(true); fill(first);
+    pages.replaceChildren(first, ...$$('main > .duo').map(leaf)); dots.replaceChildren(...$$('.talk-page', pages).map(() => make('i')));
   };
   const at = () => Math.round(pages.scrollLeft / Math.max(pages.clientWidth, 1));
   const MOVE_MS = 700; let want = 0, moved = -MOVE_MS;   // 넘어가는 중에 또 누르면 보이는 장이 아니라 가던 장에서 센다
