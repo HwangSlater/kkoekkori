@@ -11,18 +11,19 @@ const hid = (d) => { const [now, ...past] = d.weeks ?? []; return Boolean(d.spot
 const levelOf = (d) => (hid(d) ? '다시 숨음' : LEVELS[Math.min(d.spots, LEVELS.length - 1)]), stateOf = (d) => (hid(d) ? '들켰다가 다시 숨었어요' : d.spots ? `${levelOf(d).split(' ')[0]} 들켰어요` : '아직 안 들켰어요');
 export const slugOf = (name) => name.normalize('NFC').toLowerCase().replace(/[^가-힣a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const ask = async (fn, body, { url, key }) => { const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(WAIT_MS) }); if (!res.ok) throw new Error(`찾기 ${res.status} ${body.p_name ?? ''}`); return res.json(); };
-// 한 곳도 안 나왔으면 화면(site/app.js 의 find)처럼 다르게 적힌 같은 이름이 있는지 본다(셀레스테 = Celeste). 있으면 안 들킨 이름이 아니다
-const twinOf = async (name, at) => { const q = globalThis.Sound.ask(name), other = q && globalThis.Sound.nearest(name, await ask('alike', { p_keys: q.keys, p_hangul: q.hangul, p_length: q.length }, at)); return other && (await ask('look', { p_name: other, p_kind: null }, at)).spots ? other : undefined; };
+// 실제 찾기에 물을 때는 부를 때마다 쉰다. 안 들킨 이름은 두세 번 부르게 되어, 이름마다 쉬면 한도를 넘는다
+const ask = async (fn, body, { url, key }) => { if (new URL(url).hostname !== 'localhost') await new Promise((r) => { setTimeout(r, GAP_MS); }); const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(WAIT_MS) }); if (!res.ok) throw new Error(`찾기 ${res.status} ${body.p_name ?? ''}`); return res.json(); };
+// 한 곳도 안 나왔으면 화면(site/app.js 의 find)처럼 원래 이름(aka)이나 다르게 적힌 같은 이름이 있는지 본다(셀레스테 = Celeste). 있으면 안 들킨 이름이 아니다
+const twinOf = async (name, aka, at) => { if (aka && (await ask('look', { p_name: aka, p_kind: null }, at)).spots) return aka; const q = globalThis.Sound.ask(name), other = q && globalThis.Sound.nearest(name, await ask('alike', { p_keys: q.keys, p_hangul: q.hangul, p_length: q.length }, at)); return other && (await ask('look', { p_name: other, p_kind: null }, at)).spots ? other : undefined; };
 
 /** 이름들을 찾아본다. wanted: Map(이름 → 종류), file: 받아 둔 결과. 새 주가 아니면 이미 찾은 이름은 다시 묻지 않는다 */
 export const lookUp = async (wanted, { url, key, file, week, again }) => {
-  const kept = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { names: {} }, done = kept.week === week && !again ? kept.names : {}, near = new URL(url).hostname === 'localhost';
+  const kept = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { names: {} }, done = kept.week === week && !again ? kept.names : {};
   const all = new Map([...Object.entries(kept.names).map(([n, d]) => [n, d.kind]), ...wanted]); // 한 번 만든 쪽은 소식에서 빠져도 주소가 남게 계속 만든다
   for (const [name, kind] of all) {
     if (done[name]) continue;
     const d = await ask('look', { p_name: name, p_kind: null }, { url, key }); if (d.week !== week) throw new Error(`찾기에는 아직 ${d.week} 답이 들어 있어요`);
-    done[name] = { ...d, kind: d.kind ?? kind, twin: d.spots ? undefined : await twinOf(name, { url, key }) }; writeFileSync(file, JSON.stringify({ week, names: done })); if (!near) await new Promise((r) => { setTimeout(r, GAP_MS); });
+    done[name] = { ...d, kind: d.kind ?? kind, twin: d.spots ? undefined : await twinOf(name, d.aka, { url, key }) }; writeFileSync(file, JSON.stringify({ week, names: done }));
   }
   const twins = [...all.keys()].filter((n) => done[n].twin); if (twins.length) console.warn(`다른 표기로 나온 이름이라 쪽을 만들지 않아요: ${twins.map((n) => `${n}(${done[n].twin})`).join(', ')}`);
   // 다른 뜻이거나 다른 표기일 수 있어 화면에서 되묻는 이름은 쪽으로 만들지 않는다
@@ -39,8 +40,8 @@ export const chips = (list, title) => (list.length ? `<section class="kind-names
 
 /** 쪽 하나. kin: 같은 종류의 다른 이름, intro: 위키백과의 첫 문장 { title, text, url }(없으면 뺀다), questions: 그 종류에 물어본 질문, page: 그 종류의 쪽 { file, menu }, link: 질문 링크를 그리는 함수, others: 질문별 쪽으로 가는 링크를 그리는 함수, korean: 날짜를 적는 함수 */
 export const namePage = (d, { kin, intro, questions, others, page, link, korean, crew }) => {
-  // 안 나온 이름은 그 쪽에 모은 종류의 질문 수로, 나온 이름은 함께 센 종류 가운데 가장 오래 물어본 주 수로 적는다. 종류마다 모인 주 수가 다르다
-  const checked = (d.spots ? d.kinds : page.kinds).map((k) => d.checked[k]).filter(Boolean), own = checked.reduce((n, [asked]) => n + asked, 0), weeks = Math.max(...checked.map(([, w]) => w)), span = weeks > 1 ? `최근 ${weeks}주` : '최근 한 주', until = `${korean(d.week)}${weeks > 1 ? `까지 ${weeks}주 동안` : ''}`, n = html(d.name), go = `index.html#${encodeURIComponent(d.name)}`;
+  // 안 나온 이름은 그 쪽에 모은 종류의 질문 수로, 나온 이름은 화면의 결과와 같은 주 수(span)로 적는다. 종류마다 모인 주 수가 다르다
+  const checked = page.kinds.map((k) => d.checked[k]).filter(Boolean), own = checked.reduce((n, [asked]) => n + asked, 0), weeks = d.spots ? d.span : Math.max(...checked.map(([, w]) => w)), span = weeks > 1 ? `최근 ${weeks}주` : '최근 한 주', until = `${korean(d.week)}${weeks > 1 ? `까지 ${weeks}주 동안` : ''}`, n = html(d.name), go = `index.html#${encodeURIComponent(d.name)}`;
   const asked = d.spots ? [{ slug: d.slug, question: d.question, ais: [...new Set(d.weeks.flatMap((w) => w.ais))], on: d.weeks.find((w) => w.ais.length)?.on }, ...d.also] : questions.slice(0, QUESTIONS).map((q) => ({ slug: q.slug, question: q.text }));
   const say = d.says?.find((s) => PALS[s.ai] && /[가-힣]/.test(s.line.join('')));
   const pals = d.spots ? crew.filter((a) => d.ais.includes(a)).slice(0, 2).map((a) => PALS[a][0]) : [];

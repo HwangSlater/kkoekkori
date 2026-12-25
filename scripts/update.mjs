@@ -16,6 +16,7 @@ const step = (say, script, ...args) => new Promise((done, stop) => {
 let site;
 try {
   await step('답 받기', 'fetch_answers.mjs', apiKey, folder); // 한도가 차서 덜 받았으면 여기서 멈춘다. 덜 받은 주는 넣지 않는다
+  await step('줄임말과 영어 제목 받기', 'fetch_nicknames.mjs', folder);
   await step('답 넣기', 'load_answers.mjs', folder, dbKey);
   await step('위키백과의 이름과 비교하기', 'fetch_wiki.mjs', folder);
   await step('쪽 만들기', 'build_pages.mjs', folder, '--again');

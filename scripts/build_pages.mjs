@@ -6,6 +6,7 @@ import { readAnswers, trimmed } from './answers.mjs';
 import { changes } from './changes.mjs';
 import { chips, lookUp, namePage } from './name_pages.mjs';
 import { PALS, about, html, newsMain, pick } from './news_page.mjs';
+import { words } from './nicknames.mjs';
 import { HOME, count, frame, korean, landing, moreLinks, read, site, write } from './page_frame.mjs';
 import { KINDS, KKO_DB, PAGES, menuOf, tabOf } from './page_table.mjs';
 import { questionPage, questionsOf } from './question_pages.mjs';
@@ -20,7 +21,7 @@ const QUESTION = 'https://www.genrank.com/ko-kr/q/'; // lint:allow url GenRank �
 const AI_COUNT = 6, LISTED = 12, REGIONS = 10; // 질문과 지역이 이보다 많으면 나머지는 접어 둔다
 
 // ── 답 세기 ─────────────────────────────────────────────
-const raw = readAnswers(source), groups = spellings(raw.flatMap((w) => w.rows)), weeks = raw.map((w) => ({ ...w, rows: enrich(w.rows, groups) })), latest = weeks[0].week;
+const raw = readAnswers(source), every = raw.flatMap((w) => w.rows), groups = spellings(every, words(every, source).same), weeks = raw.map((w) => ({ ...w, rows: enrich(w.rows, groups) })), latest = weeks[0].week;
 const one = new Map(groups.flatMap((g) => g.names.map((n) => [g.kind + tidy(n), tidy(g.names[0])]))); // 여러 표기는 이름 하나로 센다
 const seen = new Map(), namesIn = (r) => { // 답 하나에 나온 이름들. 쪽마다 다시 세므로 한 번 정리한 것은 적어 둔다
   if (!seen.has(r)) seen.set(r, new Set(r.names.map((x) => tidy(trimmed(x, r.kind).core)).filter((x) => x.length > 1).map((x) => one.get((r.kind === '맛집' ? '카페' : r.kind) + x) ?? x)));
@@ -41,14 +42,14 @@ const factsOf = ({ kinds, first, only = () => true }) => {
 };
 
 // 위키백과와 견준 결과(fetch_wiki.mjs). 옛 주의 것이면 그사이 들킨 이름이 섞일 수 있어 쓰지 않는다
-const wikiFile = join(source, 'wiki.json'), wiki = existsSync(wikiFile) ? JSON.parse(readFileSync(wikiFile, 'utf8')) : { groups: {} }, hiding = (kind) => (wiki.week === latest ? unseen(kind, wiki.groups[kind], toName) : '');
+const wikiFile = join(source, 'wiki.json'), wiki = existsSync(wikiFile) ? JSON.parse(readFileSync(wikiFile, 'utf8')) : { groups: {} }, still = (g) => g && named ? { ...g, hidden: g.hidden.filter((n) => named.some((d) => d.name === n && !d.spots)) } : g, hiding = (kind) => (wiki.week === latest ? unseen(kind, still(wiki.groups[kind]), toName) : ''); // still: 찾으면 다른 이름으로 되묻는 것(파이란 → Pylon)은 뺀다
 if (wiki.week !== latest) console.warn('wiki.json 이 없거나 옛 주의 것이라 「아직 안 들킨」 구역을 빼요. node scripts/fetch_wiki.mjs 를 먼저 돌려 주세요');
 
 // scripts/news.json: lead 는 머리기사로 쓸 이름, first 는 먼저 실을 이름, skip 은 싣지 않을 이름(작가 이름, 다른 표기로 이미 나온 이름). 이번 주에 해당하지 않는 이름은 저절로 빠진다
 const wishes = JSON.parse(readFileSync(new URL('news.json', import.meta.url), 'utf8')), news = pick(changes(weeks, groups, wishes), wishes);
 // 이름별 쪽에 쓸 이름과 결과. 찾기에 물어보지 못하면 이름별 쪽은 그대로 둔다
 const wanted = new Map([...Object.entries(KINDS).filter(([, v]) => v.page).flatMap(([k, v]) => [...v.names, ...v.quiet].map((n) => [n, k])), ...(news ? [news.lead, ...news.briefs, ...news.posters].map((d) => [d.name, d.kind]) : []), ...(wiki.week === latest ? Object.entries(wiki.groups).flatMap(([k, g]) => g.hidden.map((n) => [n, k === '산' ? '섬' : k])) : [])].filter(([, k]) => KINDS[k]?.page));
-const named = await lookUp(wanted, { url: lookAt ?? KKO_DB.url, key: KKO_DB.key, file: join(source, 'names.json'), week: latest, again }).catch((e) => { console.warn(`이름별 쪽은 그대로 두어요. ${e.message}`); return null; }).then((list) => list?.filter((d) => KINDS[d.kind]?.page));
+const named = await lookUp(wanted, { url: lookAt ?? KKO_DB.url, key: KKO_DB.key, file: join(source, 'names.json'), week: latest, again }).catch((e) => { console.error(`이름별 쪽은 그대로 두어요. ${e.message}`); process.exitCode = 1; return null; }) /* 다른 쪽은 끝까지 만들되, 잘 끝난 것으로 넘어가지는 않는다 */.then((list) => list?.filter((d) => KINDS[d.kind]?.page));
 const shown = (named ?? []).filter((d) => d.spots && KINDS[d.kind].quiet.includes(d.name)).map((d) => `${d.name}(${d.spots}곳)`); if (shown.length) console.warn(`이제 들킨 이름이에요. site/kinds.js 의 quiet 에서 바꿔 주세요: ${shown.join(', ')}`);
 const toName = (name) => { const d = named?.find((x) => x.name === name); return d ? `${d.file}.html` : `index.html#${encodeURIComponent(name)}`; }; // 이름별 쪽이 있으면 그 쪽으로
 // 이름별 쪽에 넣을 위키백과의 첫 문장. 못 받으면 빼고 만든다
@@ -74,10 +75,10 @@ const regionList = (all) => {
 };
 
 // ── 쪽 ──────────────────────────────────────────────────
-const every = (f) => (f.every ? `여섯 곳 모두에서 나온 이름은 <b>${count(f.every)}개</b>예요` : '여섯 곳 모두에서 나온 이름은 아직 없어요');
+const everyText = (f) => (f.every ? `여섯 곳 모두에서 나온 이름은 <b>${count(f.every)}개</b>예요` : '여섯 곳 모두에서 나온 이름은 아직 없어요');
 const until = (f) => `${korean(latest)}${f.span > 1 ? `까지 ${f.span}주 동안의` : ''} 답변 기준이에요.`, OPEN = '누르면 GenRank.com에서 AI마다 어떻게 답했는지 볼 수 있어요.';
 const countOf = (f) => `<h2>AI 답변에 나온 이름 ${count(f.all)}개</h2>
-      <p>그중 <b>${count(f.lone)}개</b>는 AI 한 곳에서만 나왔고, ${every(f)}.</p>
+      <p>그중 <b>${count(f.lone)}개</b>는 AI 한 곳에서만 나왔고, ${everyText(f)}.</p>
       <p>${until(f)}</p>`;
 const pageOf = (p, f) => landing({ file: p.file, title: `나만 아는 ${p.word}, 들켰을까요? | 못 찾겠다 꾀꼬리!`,
   about: `AI 6곳에 ${menuOf(p)} 추천을 물어본 질문 ${count(f.questions.length)}개의 답변에서, 나만 아는 ${p.word}${p.eul === '을' ? '이' : '가'} 나왔는지 찾아보세요.`,

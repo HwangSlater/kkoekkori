@@ -1,11 +1,12 @@
 // 같은 이름의 여러 표기를 묶어 각 답의 이름 목록(names)에 채운다: 타이거 JK = Tiger JK, 비욘세 = Beyoncé, 컨택트 = Arrival.
-// 그러면 어느 표기로 찾아도 들킨 곳 수가 같다. 묶는 근거는 여섯이다
+// 그러면 어느 표기로 찾아도 들킨 곳 수가 같다. 묶는 근거는 일곱이다
 //   1. 답에 「비욘세(Beyoncé)」처럼 나란히 적혀 있고 읽는 소리가 가깝다
 //   2. 나란히 적혀 있고 소리는 다르지만, 둘 다 서로를 가장 자주 함께 적힌 짝으로 둔다(방탄소년단 = BTS)
 //   3. GenRank 는 Tiger JK 로 뽑았는데 본문에는 타이거 JK 라고만 적혀 있다
 //   4. 따로 적혀 있어도 자음의 차례가 같고 소리가 거의 똑같다(긴 이름은 조금 넉넉하게)
 //   5. 지역 이름에 도, 시, 군이 붙었다(제주 = 제주도)
 //   6. 책, 영화, 게임 이름에 「시리즈」가 붙었다(해리 포터 = 해리 포터 시리즈)
+//   7. 위키백과에서 한 문서를 가리킨다(리그 오브 레전드 = League of Legends). nicknames.mjs 의 same
 import '../site/sound.js';
 
 const { Sound } = globalThis;
@@ -48,8 +49,8 @@ const written = (name, words, keysOf) => {
   return near && near[0] <= WRITTEN ? near[1] : null;
 };
 
-/** 답 묶음을 받아 표기 묶음을 만든다. rows: [{ kind, body, names }] */
-export const spellings = (rows) => {
+/** 답 묶음을 받아 표기 묶음을 만든다. rows: [{ kind, body, names }], same: 이미 아는 짝 [{ kind, names: [이름, 다른 표기] }] */
+export const spellings = (rows, same = []) => {
   const up = new Map(), look = new Map(); // look: 다듬은 표기 → 답에 적힌 표기
   const find = (x) => { let r = x; while (up.get(r) !== r) r = up.get(r); while (up.get(x) !== r) { const n = up.get(x); up.set(x, r); x = n; } return r; };
   const id = (kind, raw) => { const name = raw.replace(/^[^가-힣A-Za-zÀ-ž0-9]+/, ''), k = `${kind}|${tidy(name)}`; if (!up.has(k)) up.set(k, k); if (!look.has(k)) look.set(k, name); return k; };
@@ -96,6 +97,8 @@ export const spellings = (rows) => {
 
   // 「문명」처럼 짧은 말은 보통 말과 겹쳐서 넘어간다
   for (const kind of STORIES) for (const n of [...(names.get(kind)?.values() ?? [])]) { const root = n.replace(SERIES, ''); if (root !== n && tidy(root).length >= LONG) join(kind, root, n); }
+
+  for (const { kind, names: [a, b] } of same) join(kindOf(kind), a, b);
 
   const groups = new Map(); for (const k of up.keys()) { const g = find(k); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(k); }
   // GenRank 가 이름으로 뽑은 적이 없는 묶음은 힙합, 피아노 같은 보통 말이다

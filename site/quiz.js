@@ -99,14 +99,14 @@
   const lists = Object.values(KINDS).map((k) => k.names), POOL = lists.flatMap((l, i) => l.map((n, j) => [j * lists.length + i, n])).sort((a, b) => a[0] - b[0]).map(([, n]) => n), used = new Set();
   let turn = 0; // 링크를 바꾸거나 다른 문제로 넘어가면 앞서 물어본 답이 늦게 와도 그리지 않는다
   const ask = async (nth = 0) => {
-    const mine = ++turn, day = today(); page.dataset.play = 'wait'; box.setAttribute('aria-busy', 'true');
+    const mine = ++turn, day = today(); page.dataset.play = 'wait'; box.setAttribute('aria-busy', 'true'); let cut = false; // cut: 못 받아서 그만둔 것인지, 낼 문제를 다 낸 것인지
     for (let i = 0; i < POOL.length; i++) {
       const name = POOL[(day * STRIDE + nth + i) % POOL.length]; if (used.has(name)) continue; used.add(name);
-      let d; try { d = await Db.look(name); } catch { break; } if (mine !== turn) return;
+      let d; try { d = await Db.look(name); } catch { cut = true; break; } if (mine !== turn) return;
       if (d?.spots && d.sure !== false && saysOf(d).some((s) => isKo(s.line.join('')))) { box.removeAttribute('aria-busy'); play({ name, tip: '' }, d, nth, day); if (nth) { focus(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } return; }
     }
-    if (mine !== turn) return; box.removeAttribute('aria-busy'); used.clear(); page.dataset.play = 'lost'; const row = make('div', '', 'acts'), b = button('다시 가져오기', 'solid', 'retry', 'undo'); b.onclick = () => ask(nth); row.append(b, go('친구에게 문제 내기', 'plain', './?hide'));
-    put(...head('문제를 가져오지 못했어요', '인터넷을 확인하고 다시 눌러 주세요.'), row);
+    if (mine !== turn) return; box.removeAttribute('aria-busy'); used.clear(); page.dataset.play = 'lost'; const row = make('div', '', 'acts'), b = button(cut ? '다시 가져오기' : '처음부터 다시 풀기', 'solid', 'retry', 'undo'); b.onclick = () => ask(nth); row.append(b, go('친구에게 문제 내기', 'plain', './?hide'));
+    put(...(cut ? head('문제를 가져오지 못했어요', '인터넷을 확인하고 다시 눌러 주세요.') : head('준비한 문제를 모두 풀었어요', '이번에는 친구에게 문제를 내 볼까요?')), row);
   };
 
   // 찾은 결과가 늦거나 못 받으면 글자 수만으로 맞힌다

@@ -18,7 +18,7 @@ window.Db = (() => {
 
   // 글자가 같은 것이 여럿일 때 어느 것인지: 종류(음악), 카페와 맛집은 지역도(맛집@seoul-jongno). 주소나 링크로 받은 값은 이 모양일 때만 쓴다
   const senseOf = (s = '') => { const [kind, town = ''] = s.split('@'); return Object.hasOwn(window.KINDS, kind) && /^[a-z0-9-]{0,40}$/.test(town) ? { kind, town, city: town.startsWith('gg-') ? town : town.split('-')[0] } : null; };
-  // 찾기만 한다. 결과: { name, kind, week, spots, asked, question, slug(GenRank 질문 주소), line, sure, ais(추천한 AI), said_by(문장을 말한 AI), seen(나온 주), span(물어본 주 수), said_on(문장이 나온 주), last(어느 질문에서든 마지막으로 나온 주), city·place(카페와 맛집의 도시와 그 이름), checked(종류마다 확인한 질문 수와 주 수) }
+  // 찾기만 한다. 결과: { name, kind, week, spots, asked, question, slug(GenRank 질문 주소), line, sure, ais(추천한 AI), said_by(문장을 말한 AI), seen(나온 주), span(물어본 주 수), said_on(문장이 나온 주), last(어느 질문에서든 마지막으로 나온 주), aka(줄임말로 찾았을 때 원래 이름), city·place(카페와 맛집의 도시와 그 이름), checked(종류마다 확인한 질문 수와 주 수) }
   // 오래 쉰 DB 는 첫 찾기가 느려서 서버가 끊을 때가 있다. 그사이 읽어 둔 것이 남아 다시 물으면 빨라지므로 TRIES 번까지 묻는다
   const ask = async (name, sense, left = TRIES) => {
     const at = senseOf(sense);
@@ -50,7 +50,7 @@ window.Db = (() => {
   const upOf = (d) => { const u = read()[tidy(d.name)]; return u && Date.now() - u.at < FRESH_MS ? u : undefined; };
   const sampleBrag = (d) => {
     const old = S.trend.find((x) => x.name === d.name), it = { name: d.name, spots: d.spots, people: (old?.people ?? 0) + 1, ago: 0 };
-    S.trend = [it, ...S.trend.filter((x) => x !== old)].sort((a, b) => b.people - a.people); return { no: d.spots ? null : S.trend.length, people: it.people };
+    S.trend = [it, ...S.trend.filter((x) => x !== old)].sort((a, b) => b.people - a.people); return { no: d.spots ? null : S.trend.length, people: it.people, pass: 'sample' };
   };
   const brag = async (d) => {
     const got = live ? await rpc('brag', { p_name: d.name }) : sampleBrag(d);

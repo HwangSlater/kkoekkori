@@ -5,7 +5,7 @@ import { PALS, html } from './news_page.mjs';
 const ENOUGH = 3, HIDDEN = 4, ALIKE = 8; // ENOUGH: 보여 줄 이름이 이만큼은 있어야 쪽을 만든다. HIDDEN: 안 들킨 이름 수. ALIKE: 이어서 볼 질문 수
 // 안 들킨 이름은 질문과 맞는 것만 권한다. 일본 영화 질문에 한국 영화를, 산을 묻는 질문에 섬을 권하지 않게 한다. 적지 않은 종류에는 권하지 않는다
 const SUITS = {
-  책: (q) => /소설/.test(q) && !/판타지|SF|추리|미스터리/.test(q), 영화: (q) => /한국|독립영화/.test(q) && !/해외|일본|다큐/.test(q), 음악: (q, d, about) => /밴드/.test(q) && /밴드/.test(about), 게임: (q) => /게임/.test(q), 만화: (q) => /만화|웹툰/.test(q),
+  책: (q) => /소설/.test(q) && !/판타지|SF|추리|미스터리/.test(q), 영화: (q) => /한국|독립영화/.test(q) && !/해외|일본|다큐/.test(q), 음악: (q, d, about) => /밴드/.test(q) && /밴드/.test(about), 게임: (q) => /게임/.test(q), 만화: (q, d, about) => (/웹툰/.test(q) ? /웹툰/.test(about) : /만화/.test(q)),
   섬: (q, d) => (/[도섬]$/.test(d.name) ? /섬/.test(q) : /산(?:은|을|이|행)? |등산|트레킹/.test(q) && /산$|봉$|령$/.test(d.name)), 여행지: (q) => /명소|가볼 만한 곳|핫플/.test(q), 앱: (q) => /일정|할 일/.test(q),
 };
 const PLAIN = /^[a-z0-9-]+$/; // 질문 주소는 파일 이름이 되므로 영문, 숫자, 줄표만 받는다

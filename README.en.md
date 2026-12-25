@@ -4,7 +4,7 @@
 
 ### The things you love: has AI caught on too?
 
-Type the name of a book, café, musician, game or brand you like.<br>
+Type the name of a book, café, musician, game or island you like.<br>
 We look for it in what six AI services recommended recently and show you what they said. If none of them said it, you get a certificate.
 
 [![Try it](https://img.shields.io/badge/try_it-kkoekkori.vercel.app-e97f4a.svg)](https://kkoekkori.vercel.app)
@@ -62,12 +62,12 @@ Open it when
 
 If a name turned up before but not in the latest answers, we say it has gone back into hiding.
 
-We counted these rates ourselves from the 11,986 names in the 249 book, film, music, island and café questions that have all four weeks of answers. AI gives a different answer to the same question each week. Look at one week alone and a name recommended last week can seem undiscovered, so we search up to four.
+We counted these rates ourselves from the 11,973 names in the 249 book, film, music, island and café questions that have all four weeks of answers. AI gives a different answer to the same question each week. Look at one week alone and a name recommended last week can seem undiscovered, so we search up to four.
 
 - If your name was found, you see what each AI said to the same question, laid out as a chat, with a link to that question on GenRank. If other questions turned it up too, those are listed as well. When some of the AIs only mention the name in passing, the page says it "appeared in the answers" rather than that they recommended it.
 - You also see which AI recommended it on each date. If one that had dropped it recommends it again, or it has since dropped out of the answers, we say so. We only compare AI services that answered that question on both dates.
-- Different things that share a name, such as the singer 하루 and a restaurant called 하루, are counted separately. You see the one more AI services recommended first, with a link to the other. Two films with the same title fall in one category, so those can't be told apart. Shops in different cities, such as 하루 in Seoul and 하루 in Jinju, are counted separately too.
-- Korean and Latin spellings count as the same name, so 타이거 JK and Tiger JK give the same result. If your spelling never appears in the answers, we look for a name that sounds like it and ask if that is the one.
+- Different things that share a name, such as the singer 하루 and a restaurant called 하루, are counted separately. You see the one more AI services recommended first, with a link to the other. A novel and its film, or a singer and their song, count together, while works that only share a title, such as the manga 킹덤 and the TV series 킹덤, are counted separately. Two films with the same title fall in one category, so those can't be told apart. Shops in different cities, such as 하루 in Seoul and 하루 in Jinju, are counted separately too.
+- Korean and Latin spellings count as the same name, so 타이거 JK and Tiger JK give the same result. If your spelling never appears in the answers, we look for a name that sounds like it and ask if that is the one. The same goes for Korean abbreviations such as 나혼렙 and English titles such as Solo Leveling.
 - Short or common words may appear with another meaning, so we ask "Is this the one?" first. Answer no and it counts as still hidden. If the word you typed did appear with another meaning, you can't post it to the live board.
 - Save the result as an image or share a link. Names that are still hidden start out masked.
 - Today's puzzle (오늘의 문제) hides a new name every day. Guess it from what an AI said about it, and it keeps track of how many days in a row you got it.
@@ -89,7 +89,7 @@ GenRank API            answers from six AI services asked the same questions eve
 → site/                show the certificate, or the sentence
 ```
 
-The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. We search the questions GenRank asks nationwide (books, films, music, islands, games, shows, people, travel, products, apps, services and more) and the café and restaurant questions for 75 areas of Korea. The [how-to page](https://kkoekkori.vercel.app/how#where) lists how many questions each category has and how many weeks of answers we hold, and it is updated whenever new answers go in. Nothing is sent to an AI when you search. We look through answers already collected, so results come back quickly.
+The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. We search the questions GenRank asks nationwide (books, films, music, islands, games, shows, people, travel, brands, apps, services and more) and the café and restaurant questions for 75 areas of Korea. The [how-to page](https://kkoekkori.vercel.app/how#where) lists how many questions each category has and how many weeks of answers we hold, and it is updated whenever new answers go in. Nothing is sent to an AI when you search. We look through answers already collected, so results come back quickly.
 
 We use five [GenRank API](https://www.genrank.com/api/v2/docs.md) routes.
 
@@ -132,8 +132,9 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    node scripts/fetch_answers.mjs <API key file> <output folder>
    ```
    One week of every category takes about 3,300 API calls, so with a daily limit of 1,000 it takes four days.
-3. Load the answers. Anything older than four weeks is deleted, and a new week that isn't fully fetched is not switched on. The key file needs two lines, `URL=` and `SECRET_KEY=`.
+3. Fetch abbreviations and English titles from Korean Wikipedia, then load the answers. The first run asks Wikipedia slowly and takes about 30 minutes. Add your own abbreviations in `supabase/names.json`. Anything older than four weeks is deleted, and a new week that isn't fully fetched is not switched on. The key file needs two lines, `URL=` and `SECRET_KEY=`.
    ```bash
+   node scripts/fetch_nicknames.mjs <output folder>
    node scripts/load_answers.mjs <output folder> <key file>
    ```
 4. Compare the answers with the islands, mountains, bands and films on Korean Wikipedia to pick the names still in hiding. The first run asks Wikipedia slowly and takes about ten minutes. Later runs reuse the saved list.
@@ -163,15 +164,15 @@ Keep the key file and the answers outside the repository. The rules that sort qu
 ```text
 .
 ├── site/        the pages (HTML, CSS, JavaScript). cast.js and art.js draw the characters and scenery in SVG
-├── scripts/     fetch answers (fetch_answers.mjs) and load them (load_answers.mjs), match Korean and Latin spellings (spellings.mjs), compare with names on Wikipedia (fetch_wiki.mjs), build the category, neighborhood, name, question and news pages (build_pages.mjs), take the bulletin board picture (news_front.mjs) and the link preview pictures (og_pages.mjs), run the site locally (serve.mjs), do the whole weekly update in one go (update.mjs)
-└── supabase/    tables and functions (migrations/), category rules (kinds.json)
+├── scripts/     fetch answers (fetch_answers.mjs) and load them (load_answers.mjs), match Korean and Latin spellings (spellings.mjs), fetch abbreviations and English titles (fetch_nicknames.mjs), compare with names on Wikipedia (fetch_wiki.mjs), build the category, neighborhood, name, question and news pages (build_pages.mjs), take the bulletin board picture (news_front.mjs) and the link preview pictures (og_pages.mjs), run the site locally (serve.mjs), do the whole weekly update in one go (update.mjs)
+└── supabase/    tables and functions (migrations/), category rules (kinds.json), hand-written abbreviations and works that only share a title (names.json)
 ```
 
 ## Good to know
 
 - "Still hidden" means the name didn't appear in the recent answers we hold. It doesn't mean AI has never heard of it.
 - Being mentioned often doesn't mean a place is better.
-- Things that weren't asked about, such as song titles, can't be checked. Nicknames and alternative spellings may be missed.
+- Things that weren't asked about, such as song titles, can't be checked. Less common nicknames and abbreviations may be missed.
 
 ## Credits and license
 

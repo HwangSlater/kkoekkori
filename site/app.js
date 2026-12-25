@@ -1,6 +1,6 @@
 // 첫 페이지의 흐름: 적기 → 찾기 → 결과 → 다른 것 찾기
 (() => {
-  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, kindName: nameOf } = window.Cards, { Db, Share, SAMPLE, Trend, Life, Recall, Wiki, KINDS } = window;
+  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, tagOf, kindName: nameOf } = window.Cards, { Db, Share, SAMPLE, Trend, Life, Recall, Wiki, KINDS } = window;
   const LONG = 12, CLIP = 20; // 제목 글씨를 줄이는 글자 수, 이름 뒤를 자르는 글자 수
   const DOCS = 4; // 이름이 같은 위키백과 문서를 보여 줄 만큼
   const { page, $, $$, calm, toast, again, button, wrong } = window.Shell;
@@ -17,7 +17,7 @@
   { const h = $('h1'), text = h.textContent; h.setAttribute('aria-label', text); h.replaceChildren(...text.split(' ').flatMap((word, w, all) => { const at = all.slice(0, w).join('').length; return [...[...word].map((c, i) => { const s = make('span', c); s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', at + i); return s; }), ' ']; })); }
 
   // ── 흐름 ───────────────────────────────────────────────
-  let turn = 0, now = null, last = null, own = false; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지
+  let turn = 0, now = null, last = null, own = false, half = null; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지, 찾다가 뒤로 간 이름
   const NEAR = ['near', ...ORDER.map((_, j) => `n${j}`)], away = () => ORDER.forEach((k) => $(`.a-${k}`).classList.remove(...NEAR)); // 꾀꼬리 곁에 돋보기를 들고 온 친구를 제자리로
   const HERE = 'kko-result'; // 결과를 볼 때 방문 기록에 남기는 표시. 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
   const landed = () => $('h1').classList.remove('landing');
@@ -33,11 +33,11 @@
   const boast = (d) => {
     // 다른 뜻으로 나온 이름은 모두가 보는 현황에 「안 들킴」으로 올리지 않는다
     if (d.notMine || d.sense) { const box = make('div', '', 'boast'); box.append(make('p', '결과를 공유해 볼까요?', 'boast-title'), make('p', d.sense ? '이름이 같은 것이 여럿이면 실시간 현황에는 가장 많이 들킨 쪽만 올릴 수 있어요' : '다른 뜻으로 나온 이름이라 실시간 현황에는 올릴 수 없어요', 'boast-note'), acts(button('공유하기', 'solid', 'share', 'share')), askFriend()); return box; }
-    const safe = d.spots === 0, box = make('div', '', 'boast'), up = d.up;
-    const title = up ? '실시간 현황에 올렸어요' : safe ? '자랑해 볼까요?' : '이 결과도 올려 볼까요?';
-    const note = up ? (up.people > 1 ? `나까지 ${up.people}명이 올린 이름이에요` : '아직 나만 올린 이름이에요') : `실시간 현황에 ‘${d.name}’ 이름이 그대로 보이고, 7일 뒤 사라져요`;
+    const safe = d.spots === 0, box = make('div', '', 'boast'), up = d.up, other = up && !up.pass; // other: 접속 주소가 같은 다른 사람이 먼저 올려서 내릴 열쇠를 못 받았다
+    const title = other ? '이미 실시간 현황에 있는 이름이에요' : up ? '실시간 현황에 올렸어요' : safe ? '자랑해 볼까요?' : '이 결과도 올려 볼까요?';
+    const note = other ? '같은 인터넷을 쓰는 분이 먼저 올렸어요. 올린 지 7일이 지나면 사라져요' : up ? (up.people > 1 ? `나까지 ${up.people}명이 올린 이름이에요` : '아직 나만 올린 이름이에요') : `실시간 현황에 ‘${d.name}’ 이름이 그대로 보이고, 7일 뒤 사라져요`;
     const row = make('div', '', 'acts');
-    row.append(up ? button('내리기', 'plain', 'unbrag', 'undo') : button(safe ? '자랑하기' : '결과 올리기', 'solid', 'brag', 'horn'), button('공유하기', up ? 'solid' : 'plain', 'share', 'share'));
+    row.append(...(other ? [] : [up ? button('내리기', 'plain', 'unbrag', 'undo') : button(safe ? '자랑하기' : '결과 올리기', 'solid', 'brag', 'horn')]), button('공유하기', up ? 'solid' : 'plain', 'share', 'share'));
     box.append(make('p', title, 'boast-title'), make('p', note, 'boast-note'), row, askFriend()); return box;
   };
   // 위키백과의 한 줄 설명(대한민국의 섬)으로 종류를 짐작해, 그 종류의 질문 몇 개에 안 나왔는지 적는다
@@ -75,9 +75,9 @@
 
   const show = (d) => {
     const safe = d.spots === 0, unsure = !safe && d.sure === false, box = $('.card-wrap');
-    now = d; last = d; d.up = Db.upOf(d); const kept = !unsure && !d.sense && Recall.keep(d, own); // 되묻는 이름은 「맞아요」를 누른 뒤에 적어 둔다
+    now = d; last = d; half = null; d.up = Db.upOf(d); const kept = !unsure && !d.sense && Recall.keep(d, own); // 되묻는 이름은 「맞아요」를 누른 뒤에 적어 둔다
     $('.shout').textContent = unsure ? '혹시 이건가요?' : hid(d) ? SLIPPED : SHOUT[Math.min(d.spots, SHOUT.length - 1)];
-    const chars = [...d.name], called = chars.length > CLIP ? `${chars.slice(0, CLIP).join('').replace(/\s+\S*$/, '')}…` : d.name; $('.verdict').classList.toggle('is-long', chars.length > LONG); // 긴 이름은 제목에서 줄인다. 전체 이름은 아래 카드에 있다
+    const chars = [...d.name], tag = tagOf(d), called = chars.length > CLIP ? `${chars.slice(0, CLIP).join('').replace(/\s+\S*$/, '')}…` : tag && !unsure ? `${tag} ${d.name}` : d.name; $('.verdict').classList.toggle('is-long', [...called].length > LONG); // 긴 이름은 제목에서 줄인다. 전체 이름은 아래 카드에 있다
     $('.verdict').replaceChildren(...(d.typed ? [make('span', eul(called)), ' ', make('span', '찾고 있었나요?')] : unsure ? [make('span', '찾던 이름이 맞는지'), ' ', make('span', '봐 주세요')] : d.notMine ? [make('span', eun(called)), ' ', make('span', '다른 뜻으로만 나왔어요')] : safe ? [make('span', `${eul(called)} 찾아봤지만`), ' ', make('span', `AI ${ORDER.length}곳 모두 못 찾았어요`)] : [make('span', eun(called)), ' ', make('span', stateText(d))]));
     (safe ? certificate : caught)(box, d);
     if (unsure) box.append(acts(button('맞아요', 'solid', 'yes', 'check'), button('아니에요', 'plain', 'no', 'close')));
@@ -100,6 +100,9 @@
     // 글자가 같은 다른 것이 있고 찾던 종류나 지역이 그쪽이면 그 결과를 본다. 처음 결과로도 돌아갈 수 있게 kin 에 넣는다
     const at = Db.senseOf(sense), fits = (k) => (k.kinds ?? [k.kind]).includes(at.kind) && (!at.city || k.city === at.city), kin = at && !fits(d) && d.kin?.find(fits);
     if (kin) { const which = whichOf(kin), one = await Db.look(name, which); if (one?.spots) return { ...one, sense: which, kin: [{ kind: d.kind, kinds: d.kinds, city: d.city, place: d.place, ais: d.ais }, ...d.kin.filter((k) => k !== kin)] }; }
+    // 줄임말이나 영어 제목이면 원래 이름으로 찾아 되묻는다(나혼렙 → 나 혼자만 레벨업). 그대로 찾아 이름으로 나온 것은 그 결과를 보이되, 영어로 적었는데 원래 이름으로 더 많이 나왔으면 되묻는다(League of Legends 2곳, 리그 오브 레전드 6곳)
+    const weak = !d.spots || d.sure === false;
+    if (d.aka && (weak || (!/[가-힣]/.test(name) && d.spots < ORDER.length))) { const whole = await Db.look(d.aka).catch(() => undefined); if (whole?.spots > (weak ? 0 : d.spots)) return { ...whole, sure: false, typed: d }; if (whole === undefined && !d.spots) return { ...d, unchecked: true }; }
     if (d.spots) return d;
     const other = await Db.alike(name); if (!other) return { ...d, unchecked: other === undefined };
     const twin = await Db.look(other).catch(() => undefined); return twin?.spots ? { ...twin, sure: false, typed: d } : { ...d, unchecked: twin === undefined };
@@ -107,7 +110,7 @@
   // 「아니에요」를 누른 결과: 글자는 나왔지만 찾던 뜻은 아니다
   const notMine = (d) => d.typed ?? { ...d, spots: 0, kind: null, sure: true, notMine: true };
   const seek = async (name, typed = false, sense = '', near = false, not = false) => {
-    if (leaving) await leaving; const mine = ++turn; now = null; own = typed;
+    if (leaving) await leaving; const mine = ++turn; now = null; own = typed; half = [name, typed, sense, true, not];
     if (history.state !== HERE && !near) history.pushState(HERE, '');
     $('.seek-name').textContent = `${name} 찾는 중`;
     Object.entries(SEEK_SAY).forEach(([k, t]) => { $(`.a-${k} .say`).textContent = t; });
@@ -116,14 +119,14 @@
       const [d] = await Promise.all([find(name, sense), wait(SEEK_MS)]); if (mine !== turn) return;
       if (!d) throw Object.assign(new Error('sample'), { say: TRIAL }); show(not && d.spots && d.sure === false ? notMine(d) : d);
     }
-    catch (e) { if (mine === turn) { leave(); fail(name, why(e)); } }
+    catch (e) { if (mine === turn) { half = null; leave(); fail(name, why(e)); } }
   };
   const home = () => { turn++; now = null; $$('dialog[open]').forEach((d) => d.close()); if (page.dataset.state !== 'home') { Life.shift(() => { go('home'); if (document.activeElement !== $('#q')) $('h1').focus({ preventScroll: true }); }); top(); } }; // 숨는 결과에 초점이 남지 않게 옮긴다
   // 화면을 첫 화면으로 돌리고, 방문 기록도 결과를 보기 전으로 되돌린다
   // 되돌리는 일은 조금 뒤에 끝난다. 그 전에 새로 찾으면 뒤늦은 popstate 가 새 결과를 지우므로, 끝날 때까지 seek 이 기다린다
   let leaving = null;
   const leave = () => { home(); if (history.state !== HERE || leaving) return; leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); };
-  addEventListener('popstate', () => { if (history.state !== HERE) home(); else if (last && page.dataset.state === 'home') { show(last); top(); } });
+  addEventListener('popstate', () => { if (history.state !== HERE) home(); else if (page.dataset.state === 'home') { if (half) seek(...half); else if (last) { show(last); top(); } } });
   if (history.state === HERE) history.replaceState(null, ''); // 결과를 보다가 새로 고침한 경우
 
   // ── 이름 적는 칸 ───────────────────────────────────────

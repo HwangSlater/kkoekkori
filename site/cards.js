@@ -36,18 +36,19 @@ window.Cards = (() => {
   const namesOf = (ais) => ais.map(aiName).join(', '), WEEK_MS = 7 * 86400000;
   // 날짜마다 달라진 점. weeks 는 같은 질문을 물어본 주(최근부터): ais 는 이 이름을 추천한 AI, all 은 그날 답을 받은 AI. 두 날 모두 답한 AI 끼리만 견준다
   // last 는 어느 질문에서든 마지막으로 나온 날
-  const newsOf = (weeks, last) => {
+  const newsOf = (weeks, last, only) => { // only: 추천 항목이 아니라 문장에서 이름만 말한 AI 가 섞여 있다. 그러면 「추천했다」 대신 「나왔다」고 적는다
+    const did = only ? '나왔' : '추천했', also = (ais) => (only ? `${ais}의 답변에도 나왔어요` : `${ais}도 추천했어요`);
     const [now, before] = weeks, on = weeks.filter((w) => w.ais.length), answered = (w, ais) => ais.some((a) => w.all.includes(a)); if (!before || !on.length) return [];
     // 추천했던 AI 의 답을 그날 못 받았으면 「나오지 않았다」고 하지 않는다. 새로 나왔다는 말도 전에 답한 적이 있는 AI 일 때만 한다
-    if (!now.ais.length && last > on[0].on) return [`이 질문에는 ${dayText(on[0].on)}까지 나왔고`, `${dayText(last)}에는 다른 질문에서 추천했어요`];
-    if (!now.ais.length) return answered(now, on[0].ais) ? [`${dayText(on[0].on)}까지 추천했고 ${dayText(now.on)}에는 나오지 않았어요`] : [];
+    if (!now.ais.length && last > on[0].on) return [`이 질문에는 ${dayText(on[0].on)}까지 나왔고`, `${dayText(last)}에는 다른 질문에서 ${did}어요`];
+    if (!now.ais.length) return answered(now, on[0].ais) ? [`${dayText(on[0].on)}까지 ${did}고 ${dayText(now.on)}에는 나오지 않았어요`] : [];
     if (on.length === 1 && !weeks.slice(1).some((w) => answered(w, now.ais))) return [];
     const every = on.length === weeks.length, row = weeks.every((w, i) => !i || Date.parse(weeks[i - 1].on) - Date.parse(w.on) === WEEK_MS);
-    if (every && row && new Set(weeks.flatMap((w) => w.ais)).size === weeks.flatMap((w) => w.ais).length) return [`${weeks.length}주 내내 나왔고`, '매주 다른 AI가 추천했어요'];
-    const first = on.length === 1 ? `${dayText(now.on)}에 새로 나왔어요` : every && row ? `${weeks.length}주 내내 추천했어요` : `물어본 ${weeks.length}주 중 ${on.length}주에 추천했어요`;
+    if (every && row && new Set(weeks.flatMap((w) => w.ais)).size === weeks.flatMap((w) => w.ais).length) return [`${weeks.length}주 내내 나왔고`, only ? '매주 다른 AI의 답변이었어요' : '매주 다른 AI가 추천했어요'];
+    const first = on.length === 1 ? `${dayText(now.on)}에 새로 나왔어요` : every && row ? `${weeks.length}주 내내 ${did}어요` : `물어본 ${weeks.length}주 중 ${on.length}주 동안 ${did}어요`;
     if (on.length === 1) return [first];
     const came = now.ais.filter((a) => before.all.includes(a) && !before.ais.includes(a)), back = came.filter((a) => on.slice(1).some((w) => w.ais.includes(a))), gone = before.ais.filter((a) => now.all.includes(a) && !now.ais.includes(a));
-    const next = back.length ? `${dayText(before.on)}에 빠졌던 ${iga(namesOf(back))} 다시 추천했어요` : came.length ? `${dayText(now.on)}에는 ${namesOf(came)}도 추천했어요` : gone.length ? `${dayText(now.on)}에는 이 질문에서 ${iga(namesOf(gone))} 빠졌어요` : '';
+    const next = back.length ? `${dayText(before.on)}에 빠졌던 ${only ? `${namesOf(back)}의 답변에 다시 나왔어요` : `${iga(namesOf(back))} 다시 추천했어요`}` : came.length ? `${dayText(now.on)}에는 ${also(namesOf(came))}` : gone.length ? `${dayText(now.on)}에는 이 질문에서 ${iga(namesOf(gone))} 빠졌어요` : '';
     return next ? [first, next] : [first];
   };
   // 말풍선에 다 못 담은 AI: 같은 날 추천한 곳과, 다른 질문에서 추천한 곳
@@ -92,7 +93,7 @@ window.Cards = (() => {
   const pet = (ai) => { const s = make('span', '', 'pet'); s.dataset.animal = ORDER.find((k) => CREW[k][0] === ai); s.setAttribute('aria-hidden', 'true'); return s; };
   // 물어본 말과 대답: 같은 질문에 AI 마다 뭐라고 추천했는지를 대화로 보이고, 아래에 날짜마다 추천한 동물을 모은다
   const caught = (box, d) => {
-    const card = make('article', '', 'found'), says = saysOf(d), sure = d.sure !== false, weeks = sure ? d.weeks ?? [] : [], rest = sure ? restOf(d, says) : [], news = newsOf(weeks, d.last), kin = sure ? d.kin ?? [] : [], day = says[0]?.on; // 맞는지 아직 모르는 이름에는 「추천했다」는 말을 붙이지 않는다
+    const card = make('article', '', 'found'), says = saysOf(d), sure = d.sure !== false, weeks = sure ? d.weeks ?? [] : [], rest = sure ? restOf(d, says) : [], news = newsOf(weeks, d.last, passing(d)), kin = sure ? d.kin ?? [] : [], day = says[0]?.on; // 맞는지 아직 모르는 이름에는 「추천했다」는 말을 붙이지 않는다
     // 한 질문이 아니라 그동안의 답을 모두 더한 수다
     if (sure) card.append(lines([...(d.span > 1 ? [`최근 ${d.span}주 동안`] : []), ...(d.place && kin.some((k) => k.city) ? [`${d.place} 질문에서`] : []), sumText(d)], 'found-sum'));
     if (day) card.append(make('p', dayText(day), 'found-day')); // 대화의 날짜. 다른 날 한 말에는 이름 옆에 따로 적는다
@@ -107,7 +108,7 @@ window.Cards = (() => {
     if (rest.length) card.append(lines(rest, 'found-rest'));
     if (weeks.length > 1) {
       const row = make('div', '', 'days'); row.style.setProperty('--days', weeks.length); [...weeks].reverse().forEach((w) => {
-        const day = make('div'), herd = make('span', '', 'herd'); herd.setAttribute('role', 'img'); herd.setAttribute('aria-label', w.ais.length ? namesOf(w.ais) : '추천한 AI 없음');
+        const day = make('div'), herd = make('span', '', 'herd'); herd.setAttribute('role', 'img'); herd.setAttribute('aria-label', w.ais.length ? namesOf(w.ais) : '나온 AI 없음');
         if (w.ais.length) herd.append(...ORDER.filter((k) => w.ais.includes(CREW[k][0])).map((k) => { const s = make('span', '', 'pet'); s.dataset.later = k; return s; })); else { const bush = make('i'); bush.dataset.prop = 'shrub'; herd.append(bush); }
         day.append(herd, make('span', dayText(w.on), 'day')); row.append(day);
       }); card.append(row);
@@ -141,9 +142,11 @@ window.Cards = (() => {
 
   const whichOf = (k) => (k.city ? `${k.kind}@${k.city}` : k.kind); // 어느 것인지 적는 말(db.js 의 senseOf 가 읽는다)
   const kindName = (kind) => window.KINDS[kind]?.tab ?? (window.KINDS[kind] ? kind : '다른');
+  // 글자가 같은 다른 것도 나왔을 때 제목에 붙이는 말: 만화 킹덤, 건대 맛집 하루
+  const TELLS = ['책', '영화', '음악', '게임', '만화', '방송', '카페', '맛집'], tagOf = (d) => (d.kin?.length && TELLS.includes(d.kind) ? [d.place, d.kind].filter(Boolean).join(' ') : '');
   // 이름을 가리고 말할 때: 네 글자 카페
   const lettersText = (n) => (NUM[n] ? `${NUM[n]} 글자` : `${n}글자`);
   const sizeOf = (d) => `${lettersText(window.Secret.lettersOf(d.name).length)} ${window.KINDS[d.kind]?.word ?? '이름'}`;
 
-  return { ORDER, aiName, saysOf, askedAt, pet, crewOf, sizeOf, lettersText, batchim, eun, eul, ieyo, count, hid, stateText, passing, lines, whichOf, kindName, foundText, dateText, fromText, certBody, certNo, certificate, caught, spot };
+  return { ORDER, aiName, saysOf, askedAt, pet, crewOf, sizeOf, lettersText, batchim, eun, eul, ieyo, count, hid, stateText, passing, lines, whichOf, tagOf, kindName, foundText, dateText, fromText, certBody, certNo, certificate, caught, spot };
 })();

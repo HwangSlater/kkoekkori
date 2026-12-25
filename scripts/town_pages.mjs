@@ -1,5 +1,5 @@
 // 지역별 쪽: 카페와 맛집은 지역마다 물어본다. 지역마다 쪽 하나(town/seongsu)와, 모아 보는 쪽(town). build_pages.mjs 가 쓴다
-import { count, landing, moreLinks } from './page_frame.mjs';
+import { count, korean, landing, moreLinks } from './page_frame.mjs';
 
 // 지역 질문의 주소 끝에는 지역이 붙어 있다(places-cafes--busan-seomyeon)
 export const townOf = (slug) => slug.split('--')[1];
@@ -15,12 +15,12 @@ export const townPages = (weeks, { factsOf, items, until, open, kinds }) => {
     const only = (r) => townOf(r.slug) === t.slug, f = factsOf({ kinds: TOWN_KINDS, only }), city = t.slug.split('-')[0], [cafe, food] = TOWN_KINDS.map((k) => factsOf({ kinds: [k], only }));
     // 같은 도시의 지역을 먼저, 나머지는 가나다순으로 다음 지역들
     const at = towns.indexOf(t), others = [...towns.slice(at + 1), ...towns.slice(0, at)].sort((a, b) => (b.slug.split('-')[0] === city) - (a.slug.split('-')[0] === city)).slice(0, NEAR);
-    return landing({ file: `town/${t.slug}`, image: 'town', title: `${t.name}에서 나만 아는 집, 들켰을까요? | 못 찾겠다 꾀꼬리!`,
+    return landing({ file: `town/${t.slug}`, image: 'town', title: `${t.name}에서 나만 아는 곳, 들켰을까요? | 못 찾겠다 꾀꼬리!`,
       about: `AI 6곳에 ${t.name} 카페와 맛집을 물어본 질문 ${f.questions.length}개의 답변에서, 나만 아는 단골집이 나왔는지 찾아보세요.`,
-      h1: `<span>${t.name}에서 나만 아는 집,</span> 들켰을까요?`, lead: `${CITIES[city] ?? t.name} 카페와 맛집부터 보고, 다른 지역과 종류까지 찾아드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페', sense: `카페@${t.slug}`,
+      h1: `<span>${t.name}에서 나만 아는 곳,</span> 들켰을까요?`, lead: `${CITIES[city] ?? t.name} 카페와 맛집부터 보고, 다른 지역과 종류까지 찾아드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페', sense: `카페@${t.slug}`,
       facts: `<h2>AI가 추천한 ${t.name} 카페와 맛집</h2>
       <p>카페 ${count(cafe.all)}개 중 <b>${count(cafe.lone)}개</b>, 맛집 ${count(food.all)}개 중 <b>${count(food.lone)}개</b>는 AI 한 곳에서만 나왔어요.</p>
-      <p>${until(f)}</p>`,
+      <p>${cafe.span === food.span || !cafe.span || !food.span ? until(f) : `${korean(weeks[0].week)}까지 카페는 ${cafe.span}주, 맛집은 ${food.span}주 동안의 답변 기준이에요.`}</p>`,
       asked: `<h2>${t.name}에 대해 물어본 질문 ${f.questions.length}개</h2>
       <p>${open}</p>
       ${items(f.questions)}`,

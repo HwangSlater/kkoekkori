@@ -16,7 +16,7 @@ export const wikiGet = async (ask) => {
 };
 
 // 첫 문장만. 「1987년.」이나 「(영어: A. B.)」에서 끊기지 않게, 우리말로 끝난 자리에서 자른다
-const firstOf = (text) => { const flat = text.replace(/\s+/g, ' ').replace(/\s*\([^()]*\)/g, '').trim(), at = flat.search(/[다요음임]\.(?![0-9A-Za-z])/); return at < 0 ? '' : flat.slice(0, at + 2); };
+const firstOf = (text) => { const flat = text.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').replace(/\s*\([^()]*\)/g, '').trim(), at = flat.search(/[다요음임]\.(?![0-9A-Za-z])/); return at < 0 ? '' : flat.slice(0, at + 2); };
 
 /** 이름마다 위키백과 문서의 첫 문장. list: [{ name, like(그 종류의 문서에 흔히 적히는 말) }]. 이름이 같아도 다른 것의 문서면(한 줄 설명이 like 에 안 맞으면) 쓰지 않는다. 한 번 물어본 이름은 file 에 적어 두고 다시 묻지 않는다 */
 export const introduce = async (list, file) => {
