@@ -31,6 +31,8 @@
 @media (min-width: 641px) and (max-width: 1100px) { .bulletin { --z: .82; } }
 @media (min-width: 641px) and (max-width: 1000px) { .bulletin { --z: .9; left: 30%; } [data-state=home] .stage { min-height: max(1004px, 100svh); } }
 @media (max-width: 640px) { .bulletin { --z: .9; left: 50%; bottom: calc(176px + var(--room) * .9); } .bulletin-memo { display: none; } [data-state=home] .a-puppy { --x: 13%; } [data-state=home] .a-panda { --x: 88%; } [data-state=home] .c3 { display: none; } }
+/* 낮은 컴퓨터 화면에서는 「오늘의 문제」와 말풍선이 겹치므로 무대를 그만큼 늘린다 */
+@media (min-width: 1001px) { .has-recall[data-state=home] .stage { min-height: max(856px, 100svh); } }
 @media (min-width: 641px) and (max-width: 1000px) { .recall { translate: -26% 0; } .recall::after { left: 26%; } }
 @media (max-width: 640px) { .page:has(.from:not([hidden])) { --pill: 58px; } .page { --bird: 99px; --rise: 46px; } .has-recall { --room: 110px; } .recall { bottom: calc(82px + var(--bird) + var(--rise) + 12px); } }
 @media (max-width: 429px) { .bulletin { --z: .86; } [data-state=home] .stage { min-height: max(840px + var(--room) + var(--pill), 100svh); } }
