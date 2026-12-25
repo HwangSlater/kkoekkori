@@ -75,10 +75,10 @@ const regionList = (all) => {
 };
 
 // ── 쪽 ──────────────────────────────────────────────────
-const everyText = (f) => (f.every ? `여섯 곳 모두에서 나온 이름은 <b>${count(f.every)}개</b>예요` : '여섯 곳 모두에서 나온 이름은 아직 없어요');
+const everyText = (f) => (f.every ? `6곳 모두에서 나온 이름은 <b>${count(f.every)}개</b>예요` : '6곳 모두에서 나온 이름은 아직 없어요');
 const until = (f) => `${korean(latest)}${f.span > 1 ? `까지 ${f.span}주 동안의` : ''} 답변 기준이에요.`, OPEN = '누르면 GenRank.com에서 AI마다 어떻게 답했는지 볼 수 있어요.';
 const countOf = (f) => `<h2>AI 답변에 나온 이름 ${count(f.all)}개</h2>
-      <p>그중 <b>${count(f.lone)}개</b>는 AI 한 곳에서만 나왔고, ${everyText(f)}.</p>
+      <p>그중 <b>${count(f.lone)}개</b>는 AI 1곳에서만 나왔고, ${everyText(f)}.</p>
       <p>${until(f)}</p>`;
 const pageOf = (p, f) => landing({ file: p.file, title: `나만 아는 ${p.word}, 들켰을까요? | 못 찾겠다 꾀꼬리!`,
   about: `AI 6곳에 ${menuOf(p)} 추천을 물어본 질문 ${count(f.questions.length)}개의 답변에서, 나만 아는 ${p.word}${p.eul === '을' ? '이' : '가'} 나왔는지 찾아보세요.`,

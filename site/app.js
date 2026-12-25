@@ -6,7 +6,7 @@
   const DOCS = 4; // 이름이 같은 위키백과 문서를 보여 줄 만큼
   const { page, $, $$, calm, toast, again, button, wrong, TOO_LONG } = window.Shell;
 
-  const SEEK_MS = calm ? 700 : 3300;   // 여섯이 한 바퀴 뒤지고 돌아오는 시간
+  const SEEK_MS = calm ? 700 : 3300, AGAIN_MS = calm ? 400 : 1700; // 여섯이 한 바퀴 뒤지고 돌아오는 시간. 이어서 찾을 때는 빨리 돈다(scene.css 의 --lap)
   const HINT_MS = 3200;                // 적는 칸의 보기가 바뀌는 간격
   const SEEK_SAY = { panda: '여긴 없어요', cat: '수풀에도 없네요', puppy: '저쪽일까요?' };
   const SHOUT = ['못 찾겠다 꾀꼬리!', '어, 여기 있다!', '여기 있네!', '찾았다!'], SLIPPED = '어디 갔지?'; // SLIPPED 는 들켰다가 다시 숨은 이름
@@ -18,10 +18,10 @@
   { const h = $('h1'), text = h.textContent; h.setAttribute('aria-label', text); h.replaceChildren(...text.split(' ').flatMap((word, w, all) => { const at = all.slice(0, w).join('').length, box = make('span', '', 'word'); box.append(...[...word].map((c, i) => { const s = make('span', c); s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', at + i); return s; })); return [box, ' ']; })); }
 
   // ── 흐름 ───────────────────────────────────────────────
-  let turn = 0, busy = 0, now = null, last = null, own = false, half = null; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지, 찾다가 뒤로 간 이름
+  let turn = 0, busy = 0, now = null, last = null, own = false, half = null, shownFor = ''; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지, 찾다가 뒤로 간 이름
   const NEAR = ['near', ...ORDER.map((_, j) => `n${j}`)], away = () => ORDER.forEach((k) => $(`.a-${k}`).classList.remove(...NEAR)); // 꾀꼬리 곁에 돋보기를 들고 온 친구를 제자리로
   const HERE = 'kko-result', NEARBY = 'kko-from'; // 결과를 볼 때 방문 기록에 남기는 표시. HERE 에서 뒤로 가면 사이트를 나가지 않고 첫 화면으로, NEARBY(이 사이트의 다른 쪽에서 온 결과)에서 뒤로 가면 그 쪽으로 간다
-  const KEPT = 'kko-now', keepNow = (what) => { try { sessionStorage.setItem(KEPT, JSON.stringify(what)); } catch { /* 못 적으면 새로 고칠 때 첫 화면이 보인다 */ } }, keptNow = () => { try { return JSON.parse(sessionStorage.getItem(KEPT)); } catch { return null; } }; // 새로 고쳐도 보던 결과로 돌아오게 이 탭에만 적어 둔다
+  const mark = () => history.state?.at, seen = () => history.state?.what, note = (at, what) => [{ at, what }, '']; // what: 그때 찾은 [이름, 종류와 지역, 「아니에요」를 눌렀는지]. 새로 고치거나 앞으로 가도 그 결과로 돌아온다
   const landed = () => $('h1').classList.remove('landing');
   const go = (state) => { if (state !== 'home') landed(); page.dataset.state = state; page.classList.remove('typing'); if (state === 'home') away(); }, move = (state) => Life.shift(() => go(state));
   const top = () => { const how = { top: 0, behavior: calm ? 'auto' : 'smooth' }; page.scrollTo(how); scrollTo(how); };
@@ -43,9 +43,9 @@
     box.append(make('p', title, 'boast-title'), make('p', note, 'boast-note'), row, askFriend()); return box;
   };
   // 위키백과의 한 줄 설명(대한민국의 섬)으로 종류를 짐작해, 그 종류의 질문 몇 개에 안 나왔는지 적는다
-  const checkedOf = (d, about) => { const kind = Object.keys(KINDS).find((k) => d.checked?.[k] && KINDS[k].wiki && new RegExp(`(?:${KINDS[k].wiki.source})$`).test(about)), [asked, weeks] = d.checked?.[kind] ?? []; return kind ? `${nameOf(kind)} 질문 ${count(asked)}개에 AI ${ORDER.length}곳이 ${weeks > 1 ? `${weeks}주 동안` : '이번에'} 내놓은 답변에는 안 나왔어요` : ''; };
+  const checkedOf = (d, about) => { const kind = Object.keys(KINDS).find((k) => d.checked?.[k] && KINDS[k].wiki && new RegExp(`(?:${KINDS[k].wiki.source})$`).test(about)), [asked, weeks] = d.checked?.[kind] ?? []; return kind ? `${nameOf(kind)} 질문 ${count(asked)}개에 AI ${ORDER.length}곳이 ${weeks > 1 ? `${weeks}주 동안` : '최근에'} 내놓은 답변에는 안 나왔어요` : ''; };
   // ── 위키백과에도 있는 이름인지: 누른 사람만, 그때 한 번 물어본다 ──
-  const people = (safe, unchecked) => { const box = make('div', '', 'people'); box.setAttribute('role', 'status'); box.append(make('p', '사람들은 알고 있을까요?', 'people-title'), make('p', unchecked ? '비슷한 표기로 적힌 답은 확인하지 못했어요. 위키백과에서 정확한 이름을 찾아볼까요?' : safe ? '잘못 적은 이름도 안 들킨 것으로 나와요. 위키백과에 있는 이름인지 물어볼까요?' : '누르면 이 이름을 위키백과에 물어봐요', 'people-note'), acts(button('위키백과에서 찾아보기', 'plain', 'wiki', 'search'))); return box; };
+  const people = (safe, unchecked) => { const box = make('div', '', 'people'); box.setAttribute('role', 'status'); box.append(make('p', '사람들은 알고 있을까요?', 'people-title'), make('p', unchecked ? '비슷한 표기로 적힌 답변은 확인하지 못했어요. 위키백과에서 정확한 이름을 찾아볼까요?' : safe ? '잘못 적은 이름도 안 들킨 것으로 나와요. 위키백과에 있는 이름인지 물어볼까요?' : '누르면 이 이름을 위키백과에 물어봐요', 'people-note'), acts(button('위키백과에서 찾아보기', 'plain', 'wiki', 'search'))); return box; };
   const askWiki = async () => {
     const d = now, box = $('.people'), b = $('button', box); if (b.ariaDisabled === 'true') return; b.ariaDisabled = 'true'; $('.people-note', box).textContent = '위키백과를 살펴보고 있어요';
     let page; try { page = await Wiki.find(d.name, KINDS[d.kind]?.wiki); } catch { if (now === d) { b.ariaDisabled = 'false'; $('.people-note', box).textContent = '위키백과에 연결하지 못했어요. 잠시 후 다시 눌러 주세요'; } return; }
@@ -84,9 +84,13 @@
     $('.verdict').replaceChildren(...(d.typed ? [make('span', eul(called)), ' ', make('span', '찾고 있었나요?')] : unsure ? [make('span', '찾던 이름이 맞는지'), ' ', make('span', '봐 주세요')] : d.notMine ? [make('span', eun(called)), ' ', make('span', '다른 뜻으로만 나왔어요')] : safe ? [make('span', `${eul(called)} 찾아봤지만`), ' ', make('span', `AI ${ORDER.length}곳 모두 못 찾았어요`)] : [make('span', eun(called)), ' ', make('span', stateText(d))]));
     (safe ? certificate : caught)(box, d);
     if (unsure) box.append(acts(button('맞아요', 'solid', 'yes', 'check'), button('아니에요', 'plain', 'no', 'close')));
-    else box.append(boast(d), people(safe, d.unchecked));
-    if (safe) box.append(asked(d)); if (kept) box.append(lines(['이 이름은 이 기기에 적어 뒀어요.', '나중에 다시 오면 그사이 달라졌는지 알려 드릴게요.'], 'kept'));
-    Trend.next($('.next-list'), d.name, d.kind, d.spots);
+    $('.next-list').replaceChildren();
+    // 제목과 카드를 먼저 그리고 그 아래는 다음 장면에 더한다. 한꺼번에 그리면 느린 휴대폰에서 화면이 멈춘다
+    requestAnimationFrame(() => setTimeout(() => {
+      if (now !== d) return; if (!unsure) box.append(boast(d), people(safe, d.unchecked));
+      if (safe) box.append(asked(d)); if (kept) box.append(lines(['이 이름은 이 기기에 적어 뒀어요.', '나중에 다시 오면 그사이 달라졌는지 알려 드릴게요.'], 'kept'));
+      Trend.next($('.next-list'), d.name, d.kind, d.spots);
+    }));
     const crew = safe ? [] : crewOf(d); // 꾀꼬리 곁으로 오는 친구들: 이 이름을 추천한 AI
     Life.shift(() => { ORDER.forEach((k, i) => { const a = $(`.a-${k}`); a.classList.remove(...NEAR); a.style.setProperty('--n', i); if (crew.includes(k)) a.classList.add('near', `n${i}`); }); go(safe ? 'safe' : 'caught'); });
     $('.verdict').focus({ preventScroll: true });
@@ -118,13 +122,13 @@
   const notMine = ({ typed, ...d }) => (typed && (!typed.spots || typed.sure !== false) ? typed : { ...(typed ?? d), spots: 0, kind: null, sure: true, notMine: true });
   const seek = async (name, typed = false, sense = '', near = false, not = false) => {
     if (leaving) await leaving; const mine = ++turn; busy = mine; now = null; own = typed; half = [name, typed, sense, true, not];
-    if (near) { if (history.state !== HERE) history.replaceState(NEARBY, ''); } else if (history.state !== HERE) history.pushState(HERE, ''); keepNow([name, sense, not]);
+    const what = [name, sense, not], quick = Boolean(last) || near; if (near || mark() === HERE) history.replaceState(...note(mark() === HERE ? HERE : NEARBY, what)); else history.pushState(...note(HERE, what)); page.classList.toggle('quick', quick);
     $('.seek-name').textContent = `${name} 찾는 중`;
     Object.entries(SEEK_SAY).forEach(([k, t]) => { $(`.a-${k} .say`).textContent = t; });
     move('seek'); top();
     try {
-      const [d] = await Promise.all([find(name, sense), wait(SEEK_MS)]); if (mine !== turn) return;
-      if (!d) throw Object.assign(new Error('sample'), { say: TRIAL }); show(not && d.spots && d.sure === false ? notMine(d) : d);
+      const [d] = await Promise.all([find(name, sense), wait(quick ? AGAIN_MS : SEEK_MS)]); if (mine !== turn) return;
+      if (!d) throw Object.assign(new Error('sample'), { say: TRIAL }); shownFor = String(what); show(not && d.spots && d.sure === false ? notMine(d) : d);
     }
     catch (e) { if (mine === turn) { half = null; leave(); fail(name, why(e)); } }
   };
@@ -132,8 +136,8 @@
   // 화면을 첫 화면으로 돌리고, 방문 기록도 결과를 보기 전으로 되돌린다
   // 되돌리는 일은 조금 뒤에 끝난다. 그 전에 새로 찾으면 뒤늦은 popstate 가 새 결과를 지우므로, 끝날 때까지 seek 이 기다린다
   let leaving = null;
-  const leave = () => { home(); if (history.state === NEARBY) history.replaceState(null, ''); if (history.state !== HERE || leaving) return; leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); };
-  addEventListener('popstate', () => { if (history.state !== HERE) { home(); if (history.state === NEARBY) history.replaceState(null, ''); } else if (page.dataset.state === 'home') { if (half) seek(...half); else if (last) { show(last); top(); } else { const k = keptNow(); if (k) seek(k[0], false, k[1], true, k[2]); } } });
+  const leave = () => { home(); if (mark() === NEARBY) history.replaceState(null, ''); if (mark() !== HERE || leaving) return; leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); };
+  addEventListener('popstate', () => { if (mark() !== HERE) { home(); if (mark() === NEARBY) history.replaceState(null, ''); } else if (page.dataset.state === 'home') { const k = seen(); if (half) seek(...half); else if (last && shownFor === String(k)) { show(last); top(); } else seek(k[0], false, k[1], true, k[2]); } });
 
   // ── 이름 적는 칸 ───────────────────────────────────────
   $$('.ask').forEach((f) => {
@@ -159,7 +163,7 @@
     share: () => Share.open(now, toast),
     quiz: () => Share.open(now, toast, true),
     yes: () => { show({ ...now, sure: true, typed: null }); top(); },
-    no: () => { const kept = keptNow(); if (kept) keepNow([kept[0], kept[1], true]); show(notMine(now)); top(); },
+    no: () => { const [name, sense] = seen(), what = [name, sense, true]; history.replaceState(...note(mark(), what)); shownFor = String(what); show(notMine(now)); top(); },
     brag: () => post((d) => Db.brag(d), '올라갔는지 확인하지 못했어요. 다시 눌러 주세요'),
     wiki: askWiki,
     sense: (b) => seek(now.name, false, b.dataset.sense),
@@ -202,7 +206,7 @@
   const back = (near) => { let name = '', sense = ''; if (location.hash.length < 2) return; const hash = location.hash.slice(1), not = hash.endsWith('&not'); try { [name, sense = ''] = hash.replace(/&not$/, '').split('&in=').map(decodeURIComponent); } catch { /* 망가진 주소는 첫 화면 */ } name = name.trim().normalize('NFC'); const no = wrong(name);
     if (name && no === TOO_LONG) { history.replaceState(null, '', location.pathname); fail(name, no); } else if (!no) { history.replaceState(null, '', location.pathname); seek(name, false, Db.senseOf(sense) ? sense : '', near, not); } };
   // 결과를 보다가 새로 고쳤거나, 다른 쪽에 갔다가 뒤로 왔으면 보던 이름을 다시 찾는다. 주소를 새로 적어 열었으면 첫 화면부터
-  const reborn = performance.getEntriesByType('navigation')[0]?.type !== 'navigate', kept = reborn && [HERE, NEARBY].includes(history.state) && location.hash.length < 2 && keptNow();
+  const reborn = performance.getEntriesByType('navigation')[0]?.type !== 'navigate', kept = reborn && [HERE, NEARBY].includes(mark()) && location.hash.length < 2 && seen();
   if (kept) seek(kept[0], false, kept[1], true, kept[2]); else { if (location.hash.length < 2) history.replaceState(null, ''); back(document.referrer.startsWith(`${location.origin}/`)); }
   addEventListener('hashchange', () => back(false)); window.Early.done();
 })();

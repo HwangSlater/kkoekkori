@@ -43,7 +43,7 @@ window.Secret = (() => {
       .replace(/(○+)\s?\(○+\)/g, '$1').replace(/([『「《〈(])\s+(?=○)/g, '$1')
       .replace(/(○+['"’”*]*)\s*\(([^()]{1,40})\)/g, (all, hid, inside) => (other.test(inside) || inside.includes(HIDE) ? hid : all))
       .replace(/[A-Za-z0-9][A-Za-z0-9 .:'’&-]{0,40}\((○+)\)/g, '$1')
-      .replace(other === HANGUL ? /[가-힣0-9]+\s?\((○+)\)/g : /$^/, '$1'); // 방탄소년단(BTS)
+      .replace(/[가-힣A-Za-z0-9]+\s?\((○+)\)/g, '$1'); // 방탄소년단(BTS), 남산서울타워 (N서울타워)
   };
   return { seal, open, mask, lettersOf, HIDE, TIP };
 })();

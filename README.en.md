@@ -132,7 +132,7 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    node scripts/fetch_answers.mjs <API key file> <output folder>
    ```
    One week of every category takes about 3,300 API calls, so with a daily limit of 1,000 it takes four days.
-3. Fetch abbreviations and English titles from Korean Wikipedia, then load the answers. The first run asks Wikipedia slowly and takes two to three hours, but it can pick up where it stopped. Add your own abbreviations in `supabase/names.json`. Anything older than four weeks is deleted, and a new week that isn't fully fetched is not switched on. The key file needs two lines, `URL=` and `SECRET_KEY=`.
+3. Fetch abbreviations and English titles from Korean Wikipedia, then load the answers. The first run asks Wikipedia slowly and takes two to three hours, but it can pick up where it stopped. Add your own abbreviations in `supabase/names.json`. Anything older than four weeks is deleted, and if a new week isn't fully fetched, the site keeps using the earlier weeks and tells you. The key file needs two lines, `URL=` and `SECRET_KEY=`.
    ```bash
    node scripts/fetch_nicknames.mjs <output folder>
    node scripts/load_answers.mjs <output folder> <key file>
@@ -145,7 +145,7 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    ```bash
    node scripts/build_pages.mjs <output folder>
    ```
-   With the site running, retake the news picture on the home page's bulletin board and make the link preview pictures for any new name, neighborhood and question pages. This needs Edge or Chrome, and Node 22 or later.
+   With the site running, retake the news picture on the home page's bulletin board and make the link preview pictures for any new name, neighborhood and question pages. This needs Edge or Chrome, and Node 22 or later. If the browser isn't found, set the `BROWSER` environment variable to its path.
    ```bash
    node scripts/news_front.mjs http://localhost:8000/news site/news-front.webp
    node scripts/og_pages.mjs http://localhost:8000

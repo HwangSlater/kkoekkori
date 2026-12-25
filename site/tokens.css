@@ -1,7 +1,7 @@
 /* 쿠키런 글꼴: 데브시스터즈. 공식 사이트에서 받은 파일을 고치지 않고 라이선스 글과 함께 올린다(fonts/) */
 @font-face { font-family: CookieRun; src: url(fonts/CookieRun-Regular.otf) format("opentype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: CookieRun; src: url(fonts/CookieRun-Bold.otf) format("opentype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: CookieRun; src: url(fonts/CookieRun-Black.otf) format("opentype"); font-weight: 900; font-display: block; } /* 제목 글씨만 글꼴이 올 때까지 비워 둔다. 다른 글꼴로 먼저 보이면 제목이 튄다 */
+@font-face { font-family: CookieRun; src: url(fonts/CookieRun-Black.otf) format("opentype"); font-weight: 900; font-display: swap; } /* 느린 인터넷에서 제목이 몇 초 비지 않게, 기기 글꼴로 먼저 보이고 바꾼다 */
 
 :root {
   /* 색: colorhunt.co/palette/434e78607b8ff7e396e97f4a */

@@ -19,7 +19,7 @@ export const townPages = (weeks, { factsOf, items, until, open, kinds }) => {
       about: `AI 6곳에 ${t.name} 카페와 맛집을 물어본 질문 ${f.questions.length}개의 답변에서, 나만 아는 단골집이 나왔는지 찾아보세요.`,
       h1: `<span>${t.name}에서 나만 아는 곳,</span> 들켰을까요?`, lead: `${[t.name, undefined].includes(CITIES[city]) ? t.name : `${t.name} 등 ${CITIES[city]}의`} 카페와 맛집에서 먼저 찾고, 없으면 다른 곳에서도 찾아 드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페', sense: `카페@${t.slug}`,
       facts: `<h2>AI가 추천한 ${t.name} 카페와 맛집</h2>
-      <p>카페 ${count(cafe.all)}개 중 <b>${count(cafe.lone)}개</b>, 맛집 ${count(food.all)}개 중 <b>${count(food.lone)}개</b>는 AI 한 곳에서만 나왔어요.</p>
+      <p>카페 ${count(cafe.all)}개 중 <b>${count(cafe.lone)}개</b>, 맛집 ${count(food.all)}개 중 <b>${count(food.lone)}개</b>는 AI 1곳에서만 나왔어요.</p>
       <p>${cafe.span === food.span || !cafe.span || !food.span ? until(f) : `${korean(weeks[0].week)}까지 카페는 ${cafe.span}주, 맛집은 ${food.span}주 동안의 답변 기준이에요.`}</p>`,
       asked: `<h2>${t.name}에 대해 물어본 질문 ${f.questions.length}개</h2>
       <p>${open}</p>
@@ -29,7 +29,7 @@ export const townPages = (weeks, { factsOf, items, until, open, kinds }) => {
   // 지역마다 질문 하나씩, 가장 최근 답만으로 견준다. 카페 이름 가운데 한 곳에서만 나온 이름이 많을수록 단골집이 잘 숨는 동네로 본다
   const townIndex = () => {
     const cafes = towns.map((t) => ({ ...t, f: factsOf({ kinds: ['카페'], only: (r) => townOf(r.slug) === t.slug }) })).filter((t) => t.f.all).sort((a, b) => b.f.lone / b.f.all - a.f.lone / a.f.all);
-    const row = (t) => `<li><a href="town/${t.slug}.html"><b>${t.name}</b><span>카페 이름 ${count(t.f.all)}개 중 ${count(t.f.lone)}개가 한 곳에서만 나왔어요</span></a></li>`;
+    const row = (t) => `<li><a href="town/${t.slug}.html"><b>${t.name}</b><span>카페 이름 ${count(t.f.all)}개 중 ${count(t.f.lone)}개가 1곳에서만 나왔어요</span></a></li>`;
     return landing({ file: 'town', title: '우리 동네 단골집, 들켰을까요? | 못 찾겠다 꾀꼬리!', about: `AI 6곳에 물어본 ${towns.length}개 지역의 카페와 맛집에서, 나만 아는 단골집이 나왔는지 찾아보세요.`,
       h1: '<span>우리 동네 단골집,</span> 들켰을까요?', lead: `AI 6곳이 추천한 ${towns.length}개 지역의 카페와 맛집에서 찾아 드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페',
       facts: `<h2>단골 카페가 잘 숨는 동네</h2>

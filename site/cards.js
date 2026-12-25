@@ -25,7 +25,7 @@ window.Cards = (() => {
   // 찾은 곳 수. 가운데 것은 굵게 쓴다
   const foundText = (spots) => (spots === ORDER.length ? ['', `AI ${spots}곳 모두`, '에서 나왔어요'] : [`AI ${ORDER.length}곳 중 `, `${spots}곳`, '에서 나왔어요']);
   // 추천 항목으로 꼽지 않고 문장에서 이름만 말한 AI 가 섞여 있으면(named 가 더 적으면) 「추천했다」고 하지 않는다
-  const passing = (d) => d.named < d.spots, sumText = (d) => `AI ${d.spots === ORDER.length ? `${d.spots}곳 모두` : `${ORDER.length}곳 중 ${d.spots}곳`}${passing(d) ? '의 답변에 나왔어요' : d.spots === ORDER.length ? ' 추천했어요' : '이 추천했어요'}`;
+  const passing = (d) => d.named < d.spots, byAll = (d) => d.spots === ORDER.length, sumText = (d) => (byAll(d) && !passing(d) ? `AI ${d.spots}곳이 모두 추천했어요` : `AI ${byAll(d) ? `${d.spots}곳 모두` : `${ORDER.length}곳 중 ${d.spots}곳`}${passing(d) ? '의 답변에 나왔어요' : '이 추천했어요'}`);
   // 리틀 포레스트나 괴물처럼 한국과 일본에 제목이 같은 영화가 있으면 나눠 셀 수 없다
   const mixed = (d) => { const asked = [d.question, ...(d.also ?? []).map((q) => q.question)]; return d.kind === '영화' && [/한국|국내/, /일본/].every((r) => asked.some((q) => r.test(q ?? ''))); };
   const count = (n) => n.toLocaleString('ko-KR');
@@ -40,7 +40,7 @@ window.Cards = (() => {
     const did = only ? '나왔' : '추천했', also = (ais) => (only ? `${ais}의 답변에도 나왔어요` : `${ais}도 추천했어요`);
     const [now, before] = weeks, on = weeks.filter((w) => w.ais.length), answered = (w, ais) => ais.some((a) => w.all.includes(a)); if (!before || !on.length) return [];
     // 추천했던 AI 의 답을 그날 못 받았으면 「나오지 않았다」고 하지 않는다. 새로 나왔다는 말도 전에 답한 적이 있는 AI 일 때만 한다
-    if (!now.ais.length && last > on[0].on) return [`이 질문에는 ${dayText(on[0].on)}까지 나왔고`, `${dayText(last)}에는 다른 질문에서 ${did}어요`];
+    if (!now.ais.length && last > on[0].on) return [`이 질문에는 ${dayText(on[0].on)}까지 나왔고`, `${dayText(last)}에는 다른 질문에서 나왔어요`];
     if (!now.ais.length) return answered(now, on[0].ais) ? [`${dayText(on[0].on)}까지 ${did}고 ${dayText(now.on)}에는 나오지 않았어요`] : [];
     if (on.length === 1 && !weeks.slice(1).some((w) => answered(w, now.ais))) return [];
     const every = on.length === weeks.length, row = weeks.every((w, i) => !i || Date.parse(weeks[i - 1].on) - Date.parse(w.on) === WEEK_MS);

@@ -61,10 +61,11 @@
 .stage .hill { left: -2%; width: 104%; }
 
 /* 상태마다 움직임 */
-[data-state=seek] .move { animation: wander 3.2s var(--ease) infinite; }
+[data-state=seek] { --lap: 3.2s; } [data-state=seek].quick { --lap: 1.6s; } /* 한 바퀴 도는 시간. app.js 의 SEEK_MS, AGAIN_MS 와 맞춘다 */
+[data-state=seek] .move { animation: wander var(--lap) var(--ease) infinite; }
 [data-state=seek] .beast { animation: hop .42s ease-in-out infinite; }
 [data-state=seek] .bush { animation: rustle .5s ease-in-out infinite alternate; } [data-state=seek] .b2 { animation-delay: -.2s; } [data-state=seek] .b3 { animation-delay: -.35s; }
-[data-state=seek] .say { animation: bubble 1.3s .5s both; } [data-state=seek] .a-cat .say { animation-delay: 1.2s; } [data-state=seek] .a-puppy .say { animation-delay: 1.9s; }
+[data-state=seek] .say { animation: bubble calc(var(--lap) * .41) calc(var(--lap) * .16) both; } [data-state=seek] .a-cat .say { animation-delay: calc(var(--lap) * .375); } [data-state=seek] .a-puppy .say { animation-delay: calc(var(--lap) * .6); }
 [data-state=seek] .nut { animation: hide .4s var(--ease) both; }
 [data-state=safe] .nut { width: 146px; margin-left: -73px; bottom: 96px; animation: pop .9s .1s backwards; }
 /* 한 요소에 움직임 둘을 걸면 브라우저가 통째로 옮기지 못하고 매 장면 다시 계산한다. 계속 뛰는 것은 안쪽에 따로 건다 */

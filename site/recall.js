@@ -33,7 +33,7 @@ window.Recall = (() => {
     const box = make('div', '', 'recall'), go = make('button', '', 'recall-go'), no = make('button', '', 'recall-no'), x = make('i');
     go.type = 'button'; go.dataset.pick = name; go.append(make('span', `지난번에 찾은 ${name}`), ' ', make('b', text));
     no.type = 'button'; no.setAttribute('aria-label', '지난번에 찾은 이름 지우기'); paint(x, icon('close')); no.append(x);
-    no.addEventListener('click', () => { drop(name); clear(); toast(`${name}, 지난번에 찾은 이름에서 지웠어요`); $('h1').focus(); });
+    no.addEventListener('click', () => { drop(name); clear(); toast(`‘${name}’ 기록을 지웠어요`); $('h1').focus(); });
     box.append(go, no); return box;
   };
 

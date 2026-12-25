@@ -26,7 +26,7 @@
   // daily: 오늘의 문제면 몇 번째 문제인지(0부터), 친구가 낸 문제면 없음
   const play = ({ name, tip, sense, notMine }, d, daily, day) => {
     const size = sizeOf(d ?? { name }), chars = [...name.normalize('NFC')], isLetter = (c) => lettersOf(c).length > 0, all = chars.filter(isLetter);
-    const says = d ? saysOf(d) : [], answers = [name, d?.name, ...says.map((s) => s.line[1])].filter(Boolean);
+    const says = d ? [...saysOf(d)].sort((a, b) => b.line.join('').length - a.line.join('').length) : [], answers = [name, d?.name, ...says.map((s) => s.line[1])].filter(Boolean);
     const opened = new Set(), first = 0; let hint = 0, voices = 1, cho = false, tries = 0, sure = false, state = 'play';
     // 다른 AI 가 한 말이 있으면 그것부터, 그다음은 글자. 한글 이름은 초성부터, 영문이나 숫자 이름은 첫 글자부터 알려 준다. 한 글자 이름의 첫 글자는 정답이라 빼 둔다
     const HINTS = [...says.slice(1).map((s, i) => ['다른 AI 말도 듣기', `AI ${i + 2}곳의 말을 듣고`, () => { voices += 1; const s = says[voices - 1]; hear.textContent = `${aiName(s.ai) ?? 'AI'}: ${mask([name, ...answers], s.line.join('')).replace(new RegExp(`${HIDE}+`, 'g'), '빈칸')}`; const old = $('.answers', box); old.replaceWith(clue()); fill(box); }]), isKo(name) && ['초성 보기', '초성을 보고', () => { cho = true; hear.textContent = `초성은 ${all.map((c) => chosung(c) || c).join(', ')}`; }], all.length > 1 && ['첫 글자 보기', '첫 글자를 보고', () => { opened.add(first); hear.textContent = `첫 글자는 ${all[first]}`; }, () => opened.has(first)]].filter(Boolean);
@@ -78,9 +78,12 @@
     const say = (text) => { note.textContent = text; again(form, 'nudge'); };
     // 소리 나는 대로 적은 것도 맞은 것으로 본다(노션과 Notion)
     const right = (v) => answers.some((x) => Db.same(v, x) || (isKo(v) !== isKo(x) && (isKo(v) ? Sound.apart(v, x) : Sound.apart(x, v)) <= NEAR));
-    form.addEventListener('submit', (e) => {
+    let asking = false; form.addEventListener('submit', async (e) => {
       e.preventDefault(); const v = input.value.trim().normalize('NFC'); sure = false; if (!v) { say('떠오르는 이름을 적어 주세요'); input.focus(); return; }
       if (right(v)) { input.blur(); finish('right'); return; }
+      // 답에 적힌 것과 다른 이름(남산타워와 N서울타워)도 맞은 것으로 본다. 물어보지 못하면 글자로만 견준다
+      if (asking) return; asking = true; const other = d ? (await Db.look(v).catch(() => null))?.aka : ''; asking = false; if (state !== 'play' || !input.isConnected) return;
+      if (other && right(other)) { input.blur(); finish('right'); return; }
       tries += 1; const mine = lettersOf(v).map((c) => c.toLowerCase()), hit = mine.length === all.length ? all.map((c, i) => i).filter((i) => lettersOf(all[i])[0].toLowerCase() === mine[i]) : [], fresh = hit.filter((i) => !opened.has(i));
       hit.forEach((i) => opened.add(i)); if (fresh.length) { drawTiles(); drawAid(); }
       say(mine.length !== all.length ? `${lettersText(all.length)} 이름이에요. 다시 맞혀 보세요` : fresh.length ? `아쉬워요! ${lettersText(hit.length)}가 맞았어요` : `‘${v}’${batchim(v) ? '은' : '는'} 아니에요. 다시 맞혀 보세요`); input.select();

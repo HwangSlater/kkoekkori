@@ -55,7 +55,7 @@ export const namePage = (d, { kin, intro, questions, others, page, link, korean,
     <section class="sheet-top">
       <i class="cloud" data-prop="cloud" aria-hidden="true"></i><i class="cloud" data-prop="sleepy" aria-hidden="true"></i>
       <h1><span>${n},</span> <span>${stateOf(d)}</span></h1>
-      <p class="lead">${d.spots ? `${span} 동안 AI 6곳 ${d.spots === 6 ? '모두' : `중 ${d.spots}곳`}${d.named < d.spots ? '의 답변에 나왔어요' : d.spots === 6 ? ' 추천했어요' : '이 추천했어요'}.` : `${span} 동안 AI 6곳 모두 추천하지 않았어요.`}</p>
+      <p class="lead">${d.spots ? `${span} 동안 ${d.spots === 6 && d.named === 6 ? 'AI 6곳이 모두 추천했어요' : `AI 6곳 ${d.spots === 6 ? '모두' : `중 ${d.spots}곳`}${d.named < d.spots ? '의 답변에 나왔어요' : '이 추천했어요'}`}.` : `${span} 동안 AI 6곳 모두 추천하지 않았어요.`}</p>
       <p class="name-go"><a class="solid" href="${go}"><i data-icon="search"></i>${d.spots ? 'AI가 한 말 보기' : '안 들킴 증서 보기'}</a></p>
       <div class="kind-art" aria-hidden="true">${pals[0] ? `<span class="pal" data-animal="${pals[0]}"></span>` : ''}<span class="kind-thing" data-thing="${d.kind}"></span>${pals[1] ? `<span class="pal" data-animal="${pals[1]}"></span>` : ''}</div>
     </section>

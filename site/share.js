@@ -98,13 +98,13 @@ window.Share = (() => {
 
   const text = (d, hideName) => (hideName ? `${d.spots ? `AI ${d.spots}곳에 들킨` : `AI ${ORDER.length}곳도 못 찾은`} ${ieyo(sizeOf(d))}. 무슨 이름인지 맞혀 보세요!` : `‘${d.name}’, ${d.spots ? `AI ${d.spots}곳에 들켰어요. 내 최애도 들켰는지 찾아보세요` : `AI ${ORDER.length}곳의 최근 추천에 ${d.notMine ? '찾던 뜻으로는 ' : ''}안 나왔어요. 못 찾겠다 꾀꼬리!`}`);
   // 이름을 가리면 친구가 맞혀 보는 쪽으로, 아니면 바로 이 결과로 이어진다. 이름은 서버로 가지 않게 # 뒤에 둔다
-  const QUIZ = 'quiz', SLOW_MS = 600; // 그리는 데 이보다 오래 걸리면 기다려 달라고 적는다
+  const QUIZ = 'quiz', SLOW_MS = 600, HELD = matchMedia('(pointer: coarse)').matches; // HELD: 앱 안의 브라우저는 파일을 못 받는 일이 있어 길게 눌러 저장하라고 알린다. SLOW_MS: 그리는 데 이보다 오래 걸리면 기다려 달라고 적는다
   const link = (d, hideName, tip) => { const u = new URL(hideName ? QUIZ : './', location.href); u.hash = hideName ? hideIn({ name: d.name, tip, notMine: d.notMine, sense: d.sense }) : encodeURIComponent(d.name) + (d.sense ? `&in=${encodeURIComponent(d.sense)}` : '') + (d.notMine ? '&not' : ''); return u.href; };
 
   // 맞혀 보라고 보낼 때(quiz)는 이름 가리기를 켜고 연다
   const open = (d, toast, quiz = false) => {
-    const box = document.querySelector('.share'), pic = box.querySelector('.share-pic'), hide = box.querySelector('[name=hide]'), tip = box.querySelector('[name=tip]'), note = box.querySelector('.share-note'), save = box.querySelector('[data-do=save]'), wait = box.querySelector('.share-wait'); let file, turn = 0;
-    const tell = () => { tip.hidden = !hide.checked; note.textContent = hide.checked ? '친구가 링크를 열면 이름을 맞혀 볼 수 있어요. 못 맞히면 정답도 볼 수 있어요.' : '링크를 열면 이 결과가 바로 보여요.'; };
+    const box = document.querySelector('.share'), pic = box.querySelector('.share-pic'), hide = box.querySelector('[name=hide]'), tip = box.querySelector('[name=tip]'), note = box.querySelector('.share-note'), save = box.querySelector('[data-do=save]'), wait = box.querySelector('.share-wait'), copyText = box.querySelector('[data-do=copy] span'); let file, turn = 0;
+    const tell = () => { tip.hidden = !hide.checked; copyText.textContent = hide.checked ? '문제 링크 복사' : '결과 링크 복사';  note.textContent = hide.checked ? '친구가 링크를 열면 이름을 맞혀 볼 수 있어요. 못 맞히면 정답도 볼 수 있어요.' : '링크를 열면 이 결과가 바로 보여요.'; };
     const url = () => link(d, hide.checked, tip.value.trim());
     hide.checked = quiz || d.spots === 0; tip.value = ''; tell(); const free = () => pic.src.startsWith('blob:') && URL.revokeObjectURL(pic.src);
     // 다시 그리는 동안 앞의 그림이 나가지 않게 지우고 저장을 쉬게 한다. 공유는 이미지 없이 글과 링크만으로도 되므로 늘 누를 수 있다
@@ -125,8 +125,8 @@ window.Share = (() => {
       catch (e) { if (e.name === 'AbortError') return; } // 공유 창을 못 여는 브라우저는 복사로 넘어간다
       copy(`${what.text}\n${what.url}`, '결과와 링크를 복사했어요. 원하는 곳에 붙여넣으세요', '공유하지 못했어요. 이미지를 저장해서 보내 보세요');
     };
-    box.querySelector('[data-do=save]').onclick = () => { if (!file) return; const a = make('a'); a.href = pic.src; a.download = file.name; a.click(); toast('이미지를 저장했어요'); };
-    box.querySelector('[data-do=copy]').onclick = () => copy(url(), '링크를 복사했어요', '링크를 복사하지 못했어요. 이미지를 저장해서 보내 보세요');
+    box.querySelector('[data-do=save]').onclick = () => { if (!file) return; const a = make('a'); a.href = pic.src; a.download = file.name; a.click(); toast(HELD ? '저장되지 않으면 이미지를 길게 눌러 보세요' : '이미지를 저장했어요'); };
+    box.querySelector('[data-do=copy]').onclick = () => copy(url(), `${hide.checked ? '문제' : '결과'} 링크를 복사했어요`, '링크를 복사하지 못했어요. 이미지를 저장해서 보내 보세요');
     box.showModal();
   };
   return { open, draw };
