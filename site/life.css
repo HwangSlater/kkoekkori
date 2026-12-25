@@ -46,8 +46,11 @@
 .panda.act :is(.hold, .pr) { animation: munch .3s ease-in-out 5 alternate both; } .panda.act .nod { animation: chew .3s ease-in-out 5; }
 /* 물범: 앞발로 짝짝짝 */
 .seal.act .pl { animation: clap-l .3s ease-in-out 5; } .seal.act .pr { animation: clap-r .3s ease-in-out 5; } .seal.act .trail { animation: wag .3s ease-in-out 5; }
-/* 꾀꼬리: 수풀 위로 튀어나왔다 쏙 */
-.nut.poke { animation: peekaboo 1.9s var(--ease) both; } .kko.act .wing { animation: flap .22s ease-in-out 7; } .kko.act .acorn { transform-origin: 80px 70px; animation: hat-off .6s var(--boing) 2; }
+/* 꾀꼬리: 수풀 위로 튀어나왔다 쏙. 서 있던 자리(--from, life.js)에서 시작해 그 화면의 원래 자리(--rest)로 돌아간다 */
+.nut.poke { animation: peekaboo 1.9s var(--ease) both; } [data-state=safe], [data-state=caught] { --rest: 0px; }
+/* 결과가 나올 때의 움직임을 목록에 그대로 두어, 누른 뒤에 처음부터 다시 튀어나오지 않게 한다 */
+[data-state=safe] .nut.poke { animation: pop .9s .1s backwards, peekaboo 1.9s var(--ease) both; } [data-state=caught] .nut.poke { animation: pop .7s both, shiver .3s .7s 5 linear, peekaboo 1.9s var(--ease) both; }
+.kko.act .wing { animation: flap .22s ease-in-out 7; } .kko.act .acorn { transform-origin: 80px 70px; animation: hat-off .6s var(--boing) 2; }
 .party .leaves i { animation: fall 3.4s var(--d) linear both; }
 
 /* 몸에서 퐁퐁 나오는 하트, 별, 잎, 물방울 */
@@ -75,14 +78,14 @@
 @keyframes chew { 50% { transform: translateY(2px) scale(1.012, .985); } }
 @keyframes clap-l { 50% { transform: translate(17px, -14px) rotate(16deg); } }
 @keyframes clap-r { 50% { transform: translate(-17px, -14px) rotate(-16deg); } }
-@keyframes peekaboo { 0%, 100% { transform: translateY(-14px); } 18% { transform: translateY(-96px) scale(.97, 1.05); } 30%, 72% { transform: translateY(-82px); } }
+@keyframes peekaboo { 0% { transform: translateY(var(--from, -14px)); } 100% { transform: translateY(var(--rest, -14px)); } 18% { transform: translateY(-96px) scale(.97, 1.05); } 30%, 72% { transform: translateY(-82px); } }
 @keyframes puff { 0% { opacity: 0; transform: rotate(var(--a)) translateX(14px) rotate(calc(var(--a) * -1)) scale(.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(104px) rotate(calc(var(--a) * -1)) scale(1.1); } }
 
 /* 움직임을 줄인 사람(원격 접속 중인 Windows 도 그렇게 알려 온다): 저절로 움직이는 것은 멈추고, 누른 반응만 제자리에서 작게 */
 @media (prefers-reduced-motion: reduce) {
-  .poke .say { opacity: 1; animation: none; transform: none; } .puppy.act { animation: none; } .nut.poke { animation: peek-low 1.9s ease-in-out both; }
+  .poke .say { opacity: 1; animation: none; transform: none; } .puppy.act { animation: none; } :is([data-state=safe], [data-state=caught]) { --rest: -10px; } :is([data-state=safe], [data-state=caught]) .nut:not(.poke) { animation: none; } .page .nut.poke { animation: peek-low 1.9s ease-in-out both; }
   .capybara.act .mikan { animation: toss-low .62s ease-in-out 2; } .kko.act .acorn { animation: none; } .puffs i { animation: puff-low 1.2s ease-out both; }
 }
-@keyframes peek-low { 0%, 100% { transform: translateY(-10px); } 25%, 75% { transform: translateY(-50px); } }
+@keyframes peek-low { 0% { transform: translateY(var(--from, -10px)); } 100% { transform: translateY(var(--rest, -10px)); } 25%, 75% { transform: translateY(-50px); } }
 @keyframes toss-low { 50% { transform: translateY(-9px); } }
 @keyframes puff-low { 0%, 100% { opacity: 0; } 30%, 60% { opacity: 1; } 0% { transform: rotate(var(--a)) translateX(66px) rotate(calc(var(--a) * -1)); } 100% { transform: rotate(var(--a)) translateX(78px) rotate(calc(var(--a) * -1)); } }

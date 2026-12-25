@@ -67,7 +67,7 @@ window.Life = (() => {
   };
   const act = (box, words) => {
     const svg = $('.beast, .kko', box), name = nameOf(svg), say = $('.say', box);
-    if (words !== null && say) { say.textContent = words ?? SAY[name][(turnOf[name] = (turnOf[name] ?? -1) + 1) % SAY[name].length]; again(box, 'poke'); }
+    if (words !== null && say) { say.textContent = words ?? SAY[name][(turnOf[name] = (turnOf[name] ?? -1) + 1) % SAY[name].length]; if (box.matches('.nut')) box.style.setProperty('--from', `${new DOMMatrixReadOnly(getComputedStyle(box).transform).m42}px`); again(box, 'poke'); }
     // 움직임을 줄인 사람에게도 직접 누른 반응은 보여 준다. 얼마나 작게 할지는 life.css 가 정한다
     again(svg, 'act'); $$('.puffs', box).forEach((x) => x.remove()); puff(box, PUFF[name]);
     clearTimeout(box.acting); box.acting = setTimeout(() => { box.classList.remove('poke'); svg.classList.remove('act'); }, ACT_MS);

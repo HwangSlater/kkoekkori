@@ -18,7 +18,7 @@
 /* 친구들이 게시판을 조금 가리므로, 네모 칸이 아니라 그려진 몸만 눌리게 한다 */
 [data-state=home] .actor { pointer-events: none; } [data-state=home] .actor svg * { pointer-events: visiblePainted; }
 /* 지난번에 찾은 이름: 꾀꼬리가 수풀 위로 나와 말해 준다. 꾀꼬리와 함께 흔들리면 읽고 누르기 어려워 말풍선은 따로 둔다 */
-.page { --room: 0px; --pill: 0px; --bird: 128px; --rise: 54px; } .has-recall[data-state=home] .nut:not(.poke) { animation: tell 2.6s ease-in-out infinite alternate; }
+.page { --room: 0px; --pill: 0px; --bird: 128px; --rise: 54px; } .has-recall[data-state=home] { --rest: calc(var(--rise) * -1); } .has-recall[data-state=home] .nut:not(.poke) { animation: tell 2.6s ease-in-out infinite alternate; }
 @keyframes tell { from { transform: translateY(calc(var(--rise) * -1)); } to { transform: translateY(calc(var(--rise) * -1 - 4px)) rotate(3deg); } }
 .recall { position: absolute; left: 50%; bottom: calc(92px * var(--k) + var(--bird) + var(--rise) + 14px); max-width: min(300px, 74vw); translate: -50% 0; border-radius: 22px; background: var(--c-bg); box-shadow: var(--shade); pointer-events: auto; transform-origin: 50% 100%; transition: opacity .2s var(--ease), visibility .2s; animation: recall-in .6s .9s var(--boing) both; }
 @keyframes recall-in { from { opacity: 0; transform: scale(.6); } }

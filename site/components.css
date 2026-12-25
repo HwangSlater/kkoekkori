@@ -1,5 +1,5 @@
 /* 바탕. 색·크기·시간은 tokens.css 에서만 온다 */
-html { scroll-padding-top: var(--head); } /* 탭으로 옮긴 곳과 # 주소로 간 곳이 고정된 머리 밑에 숨지 않게 */
+html { overflow-y: scroll; scroll-padding-top: var(--head); } /* 짧은 화면(찾는 중)에서 스크롤 막대가 사라지며 화면이 옆으로 밀리지 않게, 탭으로 옮긴 곳과 # 주소로 간 곳이 고정된 머리 밑에 숨지 않게 */
 body { margin: 0; background: var(--c-bg); }
 .page { position: relative; min-height: 100svh; background: var(--c-bg); color: var(--c-text); font-family: var(--f-body); font-size: var(--fs-body); line-height: 1.6; font-synthesis: none; word-break: keep-all; overflow-x: clip; }
 .page * { box-sizing: border-box; }
@@ -30,8 +30,8 @@ body { margin: 0; background: var(--c-bg); }
 
 /* 가운데 */
 .center { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 116px 20px 0; text-align: center; }
-.panel { grid-area: 1 / 1; width: 100%; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s .3s; }
-[data-state=home] .p-home, [data-state=seek] .p-seek, :is([data-state=safe], [data-state=caught]) .p-result { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.panel { grid-area: 1 / 1 / 2 / 2; width: 100%; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .12s var(--ease), transform .4s var(--ease), visibility 0s .12s; }
+[data-state=home] .p-home, [data-state=seek] .p-seek, :is([data-state=safe], [data-state=caught]) .p-result { opacity: 1; visibility: visible; transform: none; transition-duration: .26s, .4s, 0s; transition-delay: .1s, .06s, 0s; } /* 나가는 글자가 먼저 사라지고 새 글자가 나온다. 함께 바꾸면 두 제목이 겹쳐 보인다 */
 :is([data-state=safe], [data-state=caught], [data-state=seek]) .p-home { position: absolute; }
 h1, h2, h3, .shout, .seek-name, .cert-name, .foot-name { font-family: var(--f-heading); font-weight: 900; line-height: 1.24; }
 /* 스티커처럼 흰 테두리를 두른 제목 */
@@ -139,6 +139,6 @@ h1 { font-size: var(--fs-hero); }
 @media (hover: none) { .page :is(.field button, .solid, .plain):hover { transform: none; } .page :is(.field button, .solid, .plain):active { transform: scale(.95); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel, .panel * { transition-property: opacity, transform; } /* 바로 보여야 결과 제목으로 초점이 옮겨 간다 */
+  .panel, .panel * { transition-property: opacity, transform; transition-delay: 0s !important; } /* 바로 보여야 결과 제목으로 초점이 옮겨 간다 */
   .page :not(.act, .act *, .nut.poke, .puffs i), .page *::before, .page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
