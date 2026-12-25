@@ -95,8 +95,8 @@
     put(...head(daily === undefined ? '친구가 숨긴 이름을 맞혀 보세요' : daily ? '한 문제 더 맞혀 보세요' : '오늘의 문제, 맞혀 보세요', `${known} ${ieyo(size)}`), tipLine(), clue(), tiles, form, aid);
   };
 
-  // ── 오늘의 문제: 이어 찾기에 권하는 이름(kinds.js) 가운데 AI 가 추천하며 한 말이 있는 것으로 낸다. 종류가 번갈아 나오게 섞어 둔다 ──
-  const lists = Object.values(KINDS).map((k) => k.names), POOL = lists.flatMap((l, i) => l.map((n, j) => [j * lists.length + i, n])).sort((a, b) => a[0] - b[0]).map(([, n]) => n), used = new Set();
+  // ── 오늘의 문제: 이어 찾기에 권하는 이름(kinds.js) 가운데 AI 가 추천하며 한 말이 있는 것으로 낸다. 안 들킨 이름(quiet)은 낼 수 없어서 미리 뺀다. 종류가 번갈아 나오게 섞어 둔다 ──
+  const lists = Object.values(KINDS).map((k) => k.names.filter((n) => !k.quiet?.includes(n))), POOL = lists.flatMap((l, i) => l.map((n, j) => [j * lists.length + i, n])).sort((a, b) => a[0] - b[0]).map(([, n]) => n), used = new Set();
   let turn = 0; // 링크를 바꾸거나 다른 문제로 넘어가면 앞서 물어본 답이 늦게 와도 그리지 않는다
   const ask = async (nth = 0) => {
     const mine = ++turn, day = today(); page.dataset.play = 'wait'; box.setAttribute('aria-busy', 'true'); let cut = false; // cut: 못 받아서 그만둔 것인지, 낼 문제를 다 낸 것인지

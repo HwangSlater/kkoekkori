@@ -16,6 +16,9 @@ const ask = async (fn, body, { url, key }) => { if (new URL(url).hostname !== 'l
 // 한 곳도 안 나왔으면 화면(site/app.js 의 find)처럼 원래 이름(aka)이나 다르게 적힌 같은 이름이 있는지 본다(셀레스테 = Celeste). 있으면 안 들킨 이름이 아니다
 const twinOf = async (name, aka, at) => { if (aka && (await ask('look', { p_name: aka, p_kind: null }, at)).spots) return aka; const q = globalThis.Sound.ask(name), other = q && globalThis.Sound.nearest(name, await ask('alike', { p_keys: q.keys, p_hangul: q.hangul, p_length: q.length }, at)); return other && (await ask('look', { p_name: other, p_kind: null }, at)).spots ? other : undefined; };
 
+// 나왔어도 원래 이름으로 더 많이 나왔으면 화면은 그 이름으로 되묻는다(유퀴즈 1곳, 유 퀴즈 온 더 블럭 6곳)
+const fuller = async (d, at) => (d.aka && (await ask('look', { p_name: d.aka, p_kind: null }, at)).spots > d.spots ? d.aka : undefined);
+
 /** 이름들을 찾아본다. wanted: Map(이름 → 종류), file: 받아 둔 결과. 새 주가 아니면 이미 찾은 이름은 다시 묻지 않는다 */
 export const lookUp = async (wanted, { url, key, file, week, again }) => {
   const kept = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { names: {} }, done = kept.week === week && !again ? kept.names : {};
@@ -23,11 +26,11 @@ export const lookUp = async (wanted, { url, key, file, week, again }) => {
   for (const [name, kind] of all) {
     if (done[name]) continue;
     const d = await ask('look', { p_name: name, p_kind: null }, { url, key }); if (d.week !== week) throw new Error(`찾기에는 아직 ${d.week} 답이 들어 있어요`);
-    done[name] = { ...d, kind: d.kind ?? kind, twin: d.spots ? undefined : await twinOf(name, d.aka, { url, key }) }; writeFileSync(file, JSON.stringify({ week, names: done }));
+    done[name] = { ...d, kind: d.kind ?? kind, twin: d.spots ? await fuller(d, { url, key }) : await twinOf(name, d.aka, { url, key }) }; writeFileSync(file, JSON.stringify({ week, names: done }));
   }
   const twins = [...all.keys()].filter((n) => done[n].twin); if (twins.length) console.warn(`다른 표기로 나온 이름이라 쪽을 만들지 않아요: ${twins.map((n) => `${n}(${done[n].twin})`).join(', ')}`);
   // 다른 뜻이거나 다른 표기일 수 있어 화면에서 되묻는 이름은 쪽으로 만들지 않는다
-  return [...all.keys()].map((n) => ({ ...done[n], name: n })).filter((d) => (d.spots ? d.sure !== false : !d.twin) && slugOf(d.name)).map((d) => ({ ...d, file: `name/${slugOf(d.name)}` }));
+  return [...all.keys()].map((n) => ({ ...done[n], name: n })).filter((d) => !d.twin && (!d.spots || d.sure !== false) && slugOf(d.name)).map((d) => ({ ...d, file: `name/${slugOf(d.name)}` }));
 };
 
 const day = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}월&nbsp;${d}일`; }, namesOf = (ais) => ais.map((a) => PALS[a][1]).join(', '), glued = (ais) => html(ais.map((a) => PALS[a][1].replaceAll(' ', '\u00a0')).join(', ')); // glued 는 이름 중간에서 줄이 바뀌지 않게

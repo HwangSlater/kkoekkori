@@ -82,7 +82,7 @@ const countOf = (f) => `<h2>AI 답변에 나온 이름 ${count(f.all)}개</h2>
       <p>${until(f)}</p>`;
 const pageOf = (p, f) => landing({ file: p.file, title: `나만 아는 ${p.word}, 들켰을까요? | 못 찾겠다 꾀꼬리!`,
   about: `AI 6곳에 ${menuOf(p)} 추천을 물어본 질문 ${count(f.questions.length)}개의 답변에서, 나만 아는 ${p.word}${p.eul === '을' ? '이' : '가'} 나왔는지 찾아보세요.`,
-  h1: `<span>나만 아는 ${p.word},</span> 들켰을까요?`, lead: 'AI 6곳이 추천한 답변에서 찾아드려요.', ask: p.ask, hint: `예: ${p.hint}`, pals: p.pals, thing: p.kind,
+  h1: `<span>나만 아는 ${p.word},</span> 들켰을까요?`, lead: 'AI 6곳의 추천 답변에서 찾아드려요.', ask: p.ask, hint: `예: ${p.hint}`, pals: p.pals, thing: p.kind,
   facts: countOf(f), hidden: [p.kind, ...(p.kind === '섬' ? ['산'] : [])].map(hiding).join(''), among: chips(namesFor(p.kinds), '이런 이름은 들켰을까요?'),
   asked: `<h2>AI에게 물어본 질문 ${count(f.questions.length)}개</h2>
       <p>${OPEN}</p>${p.regional ? '\n      <p><a class="link" href="town.html">지역마다 카페와 맛집을 함께 볼 수도 있어요</a></p>' : ''}

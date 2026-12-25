@@ -9,13 +9,13 @@ window.Cards = (() => {
   const QUESTION = 'https://www.genrank.com/ko-kr/q/'; // lint:allow url GenRank 의 질문 쪽 주소. 답변이 어디서 왔는지 밝히는 링크
   const sourceOf = (d) => (/^[a-z0-9-]+$/.test(d.slug ?? '') ? QUESTION + d.slug : '');
   const NUM = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
-  const LEVEL = ['', '살짝 들켰어요', '꽤 들켰어요', '이미 많이 들켰어요'];
+  const LEVEL = ['', '살짝 들켰어요', '꽤 들켰어요', '많이 들켰어요'];
   const UNSEEN = '여섯 탐정 모두 못 찾음';
-  const LONG = 10, PLACES = 6; // 이보다 긴 이름은 증서에서 한 단계 작게 쓴다. 같은 이름이 나온 다른 지역은 이만큼만 보인다
+  const LONG = 10, PLACES = 6; // 이보다 긴 이름은 증서에서 한 단계 작게 쓴다. 같은 이름이 나온 다른 지역은 이만큼만 보이고, 나머지는 누르면 펼친다
 
   const $ = (s, r) => r.querySelector(s);
-  // 받침이 있는지. 숫자와 영문은 읽는 소리로 본다(1987은 칠, Silica Gel은 겔, Black Pink는 핑크, NewJeans는 진스, Club은 클럽)
-  const CLOSED = /([013678lmn]|ng|ck|oo[kp]|(^|[^aeiou])[aeiou][bcgkpt])$/i;
+  // 받침이 있는지. 숫자와 영문은 읽는 소리로 본다(1987은 칠, Silica Gel은 겔, Black Pink는 핑크, NewJeans는 진스, Club은 클럽, Apple은 애플, Chrome은 크롬)
+  const CLOSED = /([013678lmn]|ng|ck|oo[kp]|(^|[^aeiou])[aeiou][bcgkpt]|[a-z][lmn]e)$/i;
   const batchim = (s) => { const word = s.trim().replace(/[^가-힣a-z0-9]+$/i, ''), last = word.at(-1) ?? ''; if (/[a-z0-9]/i.test(last)) return CLOSED.test(word); const c = last.charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 > 0; };
   const eun = (s) => s + (batchim(s) ? '은' : '는'), eul = (s) => s + (batchim(s) ? '을' : '를'), ieyo = (s) => s + (batchim(s) ? '이에요' : '예요'), iga = (s) => s + (batchim(s) ? '이' : '가');
   const levelText = (spots) => LEVEL[Math.min(spots, LEVEL.length - 1)];
@@ -124,9 +124,12 @@ window.Cards = (() => {
     // 글자가 같은 다른 것(가수 하루와 식당 하루, 건대의 하루와 진주의 하루)은 합쳐 세지 않고, 그쪽 결과로 갈 수 있게 한다
     const go = (k, text, cls) => { const b = make('button', text, cls); b.type = 'button'; b.dataset.act = 'sense'; b.dataset.sense = whichOf(k); return b; }, shops = kin.filter((k) => k.city);
     kin.filter((k) => !k.city).forEach((k) => { const p = make('p', '', 'found-kin'); p.append(make('span', `${kindName(k.kind)} 질문에서도 AI ${k.ais.length}곳의 답변에 같은 이름이 나왔어요`), ' ', go(k, `${kindName(k.kind)} 결과 보기`, 'link')); card.append(p); });
+    // 영어로 적은 이름이 우리말로는 다른 것일 때: 야키토리 가게 Naruto 와 만화 나루토
+    if (sure && d.twin) { const p = make('p', '', 'found-kin'), b = make('button', `${kindName(d.twin.kind)} 결과 보기`, 'link'); b.type = 'button'; b.dataset.pick = d.twin.name; p.append(make('span', `${kindName(d.twin.kind)} ‘${d.twin.name}’도 AI ${d.twin.spots}곳의 답변에 나왔어요`), ' ', b); card.append(p); }
     if (shops.length) {
-      const p = make('div', '', 'found-kin'), row = make('div', '', 'places'), more = shops.length - PLACES, kinds = [...new Set(shops.map((k) => k.kind))].map(kindName).join('와 ');
-      row.append(...shops.slice(0, PLACES).map((k) => go(k, `${k.place} AI ${k.ais.length}곳`, 'plain')), ...(more > 0 ? [make('span', `외 ${more}개 지역`)] : []));
+      const p = make('div', '', 'found-kin'), row = make('div', '', 'places'), chip = (k) => go(k, `${k.place} AI ${k.ais.length}곳`, 'plain'), rest = shops.slice(PLACES), more = make('button', `외 ${rest.length}개 지역 보기`, 'link'), kinds = [...new Set(shops.map((k) => k.kind))].map(kindName).reduce((a, b) => `${a}${batchim(a) ? '과' : '와'} ${b}`);
+      more.type = 'button'; more.onclick = () => { const list = rest.map(chip); more.replaceWith(...list); list[0].focus({ preventScroll: true }); };
+      row.append(...shops.slice(0, PLACES).map(chip), ...(rest.length ? [more] : []));
       p.append(make('p', d.city ? '다른 지역 질문에도 같은 이름이 나왔어요' : `${kinds} 질문에도 같은 이름이 나왔어요`), row); card.append(p);
     }
     box.replaceChildren(card); fill(box); gather([...card.querySelectorAll('[data-later]')]);

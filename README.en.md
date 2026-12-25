@@ -62,13 +62,13 @@ Open it when
 
 If a name turned up before but not in the latest answers, we say it has gone back into hiding.
 
-We counted these rates ourselves from the 11,973 names in the 249 book, film, music, island and café questions that have all four weeks of answers. AI gives a different answer to the same question each week. Look at one week alone and a name recommended last week can seem undiscovered, so we search up to four.
+We counted these rates ourselves from the 11,982 names in the 249 book, film, music, island and café questions that have all four weeks of answers. AI gives a different answer to the same question each week. Look at one week alone and a name recommended last week can seem undiscovered, so we search up to four.
 
 - If your name was found, you see what each AI said to the same question, laid out as a chat, with a link to that question on GenRank. If other questions turned it up too, those are listed as well. When some of the AIs only mention the name in passing, the page says it "appeared in the answers" rather than that they recommended it.
 - You also see which AI recommended it on each date. If one that had dropped it recommends it again, or it has since dropped out of the answers, we say so. We only compare AI services that answered that question on both dates.
-- Different things that share a name, such as the singer 하루 and a restaurant called 하루, are counted separately. You see the one more AI services recommended first, with a link to the other. A novel and its film, or a singer and their song, count together, while works that only share a title, such as the manga 킹덤 and the TV series 킹덤, are counted separately. Two films with the same title fall in one category, so those can't be told apart. Shops in different cities, such as 하루 in Seoul and 하루 in Jinju, are counted separately too.
+- Different things that share a name, such as the singer 하루 and a restaurant called 하루, are counted separately. You see the one more AI services recommended first, with a link to the other. A novel and its film, or a singer and their song, count together, while works that only share a title, such as the manga 킹덤 and the TV series 킹덤, are counted separately. Two films with the same title fall in one category, so those can't be told apart. Shops in different cities, such as 하루 in Seoul and 하루 in Jinju, are counted separately too, but chains with branches in several cities count together.
 - Korean and Latin spellings count as the same name, so 타이거 JK and Tiger JK give the same result. If your spelling never appears in the answers, we look for a name that sounds like it and ask if that is the one. The same goes for Korean abbreviations such as 나혼렙 and English titles such as Solo Leveling.
-- Short or common words may appear with another meaning, so we ask "Is this the one?" first. Answer no and it counts as still hidden. If the word you typed did appear with another meaning, you can't post it to the live board.
+- Short or common words may appear with another meaning, so we ask "Is this the one?" first. Answer no and you get the result for exactly what you typed. If the word you typed did appear with another meaning, you can't post it to the live board.
 - Save the result as an image or share a link. Names that are still hidden start out masked.
 - Today's puzzle (오늘의 문제) hides a new name every day. Guess it from what an AI said about it, and it keeps track of how many days in a row you got it.
 - Send a masked link and a friend can guess the name. If the name was found, the hint is what an AI said about it with only the name blanked out, and each hint brings the oriole further out of the bush.
@@ -132,7 +132,7 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    node scripts/fetch_answers.mjs <API key file> <output folder>
    ```
    One week of every category takes about 3,300 API calls, so with a daily limit of 1,000 it takes four days.
-3. Fetch abbreviations and English titles from Korean Wikipedia, then load the answers. The first run asks Wikipedia slowly and takes about 30 minutes. Add your own abbreviations in `supabase/names.json`. Anything older than four weeks is deleted, and a new week that isn't fully fetched is not switched on. The key file needs two lines, `URL=` and `SECRET_KEY=`.
+3. Fetch abbreviations and English titles from Korean Wikipedia, then load the answers. The first run asks Wikipedia slowly and takes two to three hours, but it can pick up where it stopped. Add your own abbreviations in `supabase/names.json`. Anything older than four weeks is deleted, and a new week that isn't fully fetched is not switched on. The key file needs two lines, `URL=` and `SECRET_KEY=`.
    ```bash
    node scripts/fetch_nicknames.mjs <output folder>
    node scripts/load_answers.mjs <output folder> <key file>
@@ -145,13 +145,13 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    ```bash
    node scripts/build_pages.mjs <output folder>
    ```
-   With the site running, retake the news picture on the home page's bulletin board and make the link preview pictures for any new name, neighborhood and question pages. This needs Edge or Chrome.
+   With the site running, retake the news picture on the home page's bulletin board and make the link preview pictures for any new name, neighborhood and question pages. This needs Edge or Chrome, and Node 22 or later.
    ```bash
    node scripts/news_front.mjs http://localhost:8000/news site/news-front.webp
    node scripts/og_pages.mjs http://localhost:8000
    ```
 
-From the next week on, one command does steps 2 to 5. If you hit the daily limit it stops there, and the same command picks up the next day.
+From the next week on, one command does steps 2 to 5. If you hit the daily limit it stops there, and the same command picks up the next day. It also takes the pictures, so it needs Node 22 or later.
 
 ```bash
 node scripts/update.mjs <API key file> <output folder> <key file>
@@ -165,7 +165,7 @@ Keep the key file and the answers outside the repository. The rules that sort qu
 .
 ├── site/        the pages (HTML, CSS, JavaScript). cast.js and art.js draw the characters and scenery in SVG
 ├── scripts/     fetch answers (fetch_answers.mjs) and load them (load_answers.mjs), match Korean and Latin spellings (spellings.mjs), fetch abbreviations and English titles (fetch_nicknames.mjs), compare with names on Wikipedia (fetch_wiki.mjs), build the category, neighborhood, name, question and news pages (build_pages.mjs), take the bulletin board picture (news_front.mjs) and the link preview pictures (og_pages.mjs), run the site locally (serve.mjs), do the whole weekly update in one go (update.mjs)
-└── supabase/    tables and functions (migrations/), category rules (kinds.json), hand-written abbreviations and works that only share a title (names.json)
+└── supabase/    tables and functions (migrations/), category rules (kinds.json), hand-written abbreviations, works that only share a title, and chains (names.json)
 ```
 
 ## Good to know

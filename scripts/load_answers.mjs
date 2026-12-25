@@ -26,9 +26,9 @@ const rpc = async (name, body, wait = WAIT_MS) => {
 // 주마다 모아 넣고, 한 주를 다 넣은 뒤에만 그 주를 켠다
 const weeks = readAnswers(source);
 // 한글과 영문 표기를 묶어 둔다(타이거 JK = Tiger JK). 네 주를 함께 봐야 짝을 많이 찾는다
-const every = weeks.flatMap((w) => w.rows), { same, homonyms, tools, nicknames } = words(every, source), groups = spellings(every, same); console.log('같은 이름의 표기 묶음', groups.length);
+const every = weeks.flatMap((w) => w.rows), { same, homonyms, chains, tools, nicknames } = words(every, source), groups = spellings(every, same); console.log('같은 이름의 표기 묶음', groups.length);
 // 따로 셀 이름과 세지 않을 이름은 답보다 먼저 넣는다. 답을 켜자마자 바르게 세도록
-console.log('이름이 같은 것이 여럿, 추천으로 세지 않을 이름, 줄임말', JSON.stringify(await rpc('load_words', { p_homonyms: homonyms, p_tools: tools, p_nicknames: nicknames })));
+console.log('이름이 같은 것이 여럿, 체인, 추천으로 세지 않을 이름, 줄임말', JSON.stringify(await rpc('load_words', { p_homonyms: homonyms, p_tools: tools, p_nicknames: nicknames, p_chains: chains })));
 for (const w of weeks) w.rows = enrich(w.rows, groups);
 for (const { week, rows } of weeks) {
   for (let i = 0; i < rows.length; i += BATCH) {

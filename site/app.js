@@ -32,7 +32,7 @@
   const askFriend = () => { const row = make('div', '', 'acts friend'); row.append(button('친구에게 문제 내기', 'plain', 'quiz', 'hide')); return row; }; // 이름을 가린 링크를 보내 맞혀 보게 한다
   const boast = (d) => {
     // 다른 뜻으로 나온 이름은 모두가 보는 현황에 「안 들킴」으로 올리지 않는다
-    if (d.notMine || d.sense) { const box = make('div', '', 'boast'); box.append(make('p', '결과를 공유해 볼까요?', 'boast-title'), make('p', d.sense ? '이름이 같은 것이 여럿이면 실시간 현황에는 가장 많이 들킨 쪽만 올릴 수 있어요' : '다른 뜻으로 나온 이름이라 실시간 현황에는 올릴 수 없어요', 'boast-note'), acts(button('공유하기', 'solid', 'share', 'share')), askFriend()); return box; }
+    if (d.notMine || d.sense) { const box = make('div', '', 'boast'); box.append(make('p', '결과를 공유해 볼까요?', 'boast-title'), make('p', d.sense ? '같은 이름이 여럿이면 실시간 현황에는 처음 나온 결과만 올릴 수 있어요' : '다른 뜻으로 나온 이름이라 실시간 현황에는 올릴 수 없어요', 'boast-note'), acts(button('공유하기', 'solid', 'share', 'share')), askFriend()); return box; }
     const safe = d.spots === 0, box = make('div', '', 'boast'), up = d.up, other = up && !up.pass; // other: 접속 주소가 같은 다른 사람이 먼저 올려서 내릴 열쇠를 못 받았다
     const title = other ? '이미 실시간 현황에 있는 이름이에요' : up ? '실시간 현황에 올렸어요' : safe ? '자랑해 볼까요?' : '이 결과도 올려 볼까요?';
     const note = other ? '같은 인터넷을 쓰는 분이 먼저 올렸어요. 올린 지 7일이 지나면 사라져요' : up ? (up.people > 1 ? `나까지 ${up.people}명이 올린 이름이에요` : '아직 나만 올린 이름이에요') : `실시간 현황에 ‘${d.name}’ 이름이 그대로 보이고, 7일 뒤 사라져요`;
@@ -58,7 +58,7 @@
   // ── 안 나온 이름은 어디에서 찾았는지: 종류마다 물어본 질문을 모아 둔 쪽으로 ──
   const asked = (d) => {
     const box = make('details', '', 'asked'), row = make('p', '', 'asked-kinds'), pages = new Map();
-    Object.entries(KINDS).filter(([, v]) => v.page).forEach(([k, v]) => { const at = pages.get(v.page) ?? { name: v.tab ?? k, asked: 0 }; at.asked += d.checked?.[k]?.[0] ?? 0; pages.set(v.page, at); });
+    Object.entries(KINDS).filter(([, v]) => v.page).forEach(([k, v]) => { const at = pages.get(v.page) ?? { name: v.menu ?? v.tab ?? k, asked: 0 }; at.asked += d.checked?.[k]?.[0] ?? 0; pages.set(v.page, at); });
     const rest = d.asked - [...pages.values()].reduce((n, p) => n + p.asked, 0); // 종류별 쪽이 없는 인물과 그 밖의 질문
     row.append(...[...pages].map(([page, { name, asked }]) => { const a = make('a', name, 'plain'); if (asked) a.append(' ', make('span', `${count(asked)}개`)); a.href = page; return a; }), ...(rest > 0 ? [make('span', `인물 등 ${count(rest)}개`, 'asked-rest')] : []));
     box.append(make('summary', '어디에서 찾았나요?'), make('p', `AI ${ORDER.length}곳에 물어본 질문 ${count(d.asked)}개의 최근 답변에서 찾았어요. 종류를 누르면 어떤 질문이었는지 볼 수 있어요.`), row, make('p', '물어보지 않은 분야나 지역의 이름은 AI가 알고 있어도 안 나올 수 있어요.', 'asked-note')); return box;
@@ -100,15 +100,19 @@
     // 글자가 같은 다른 것이 있고 찾던 종류나 지역이 그쪽이면 그 결과를 본다. 처음 결과로도 돌아갈 수 있게 kin 에 넣는다
     const at = Db.senseOf(sense), fits = (k) => (k.kinds ?? [k.kind]).includes(at.kind) && (!at.city || k.city === at.city), kin = at && !fits(d) && d.kin?.find(fits);
     if (kin) { const which = whichOf(kin), one = await Db.look(name, which); if (one?.spots) return { ...one, sense: which, kin: [{ kind: d.kind, kinds: d.kinds, city: d.city, place: d.place, ais: d.ais }, ...d.kin.filter((k) => k !== kin)] }; }
-    // 줄임말이나 영어 제목이면 원래 이름으로 찾아 되묻는다(나혼렙 → 나 혼자만 레벨업). 그대로 찾아 이름으로 나온 것은 그 결과를 보이되, 영어로 적었는데 원래 이름으로 더 많이 나왔으면 되묻는다(League of Legends 2곳, 리그 오브 레전드 6곳)
+    // 줄임말이나 영어 제목이면 원래 이름으로 찾아 되묻는다(나혼렙 → 나 혼자만 레벨업). 그대로 찾아 이름으로 나온 것은 그 결과를 보이되, 원래 이름으로 더 많이 나왔으면 되묻는다(유퀴즈 1곳, 유 퀴즈 온 더 블럭 6곳)
+    // 더 많지는 않지만 종류가 다르면 결과 아래에서 갈 수 있게 한다(Naruto 는 가게, 나루토는 만화)
     const weak = !d.spots || d.sure === false;
-    if (d.aka && (weak || (!/[가-힣]/.test(name) && d.spots < ORDER.length))) { const whole = await Db.look(d.aka).catch(() => undefined); if (whole?.spots > (weak ? 0 : d.spots)) return { ...whole, sure: false, typed: d }; if (whole === undefined && !d.spots) return { ...d, unchecked: true }; }
+    if (d.aka && (weak || d.spots < ORDER.length)) {
+      const whole = await Db.look(d.aka).catch(() => undefined); if (whole?.spots > (weak ? 0 : d.spots)) return { ...whole, sure: false, typed: d }; if (whole === undefined && !d.spots) return { ...d, unchecked: true };
+      if (!weak && whole?.spots && !(d.kinds ?? [d.kind]).includes(whole.kind)) return { ...d, twin: whole };
+    }
     if (d.spots) return d;
     const other = await Db.alike(name); if (!other) return { ...d, unchecked: other === undefined };
     const twin = await Db.look(other).catch(() => undefined); return twin?.spots ? { ...twin, sure: false, typed: d } : { ...d, unchecked: twin === undefined };
   };
-  // 「아니에요」를 누른 결과: 글자는 나왔지만 찾던 뜻은 아니다
-  const notMine = (d) => d.typed ?? { ...d, spots: 0, kind: null, sure: true, notMine: true };
+  // 「아니에요」를 누른 결과: 글자는 나왔지만 찾던 뜻은 아니다. 적은 그대로 찾은 것도 확실하지 않으면 한 번 더 묻지 않는다
+  const notMine = ({ typed, ...d }) => (typed && (!typed.spots || typed.sure !== false) ? typed : { ...(typed ?? d), spots: 0, kind: null, sure: true, notMine: true });
   const seek = async (name, typed = false, sense = '', near = false, not = false) => {
     if (leaving) await leaving; const mine = ++turn; now = null; own = typed; half = [name, typed, sense, true, not];
     if (history.state !== HERE && !near) history.pushState(HERE, '');
