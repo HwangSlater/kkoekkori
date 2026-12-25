@@ -6,7 +6,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; } .sheet { 
 .sheet-close { position: absolute; z-index: 3; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: none; } .sheet-close:hover { background: var(--c-surface); } .sheet-close .ico { width: 24px; height: 24px; }
 
 /* 여는 단추는 휴대폰에서만 보인다. 컴퓨터에서는 아래 구역으로 바로 이어진다 */
-.more { display: flex; justify-content: center; gap: 8px; margin-top: 14px; } .more > * { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 18px; border-radius: var(--r-pill); background: var(--c-bg); font-weight: 700; font-size: var(--fs-small); white-space: nowrap; transition: transform .2s var(--boing); } .more > :active { transform: scale(.95); }
+.more { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; } .more > * { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 18px; border-radius: var(--r-pill); background: var(--c-bg); font-weight: 700; font-size: var(--fs-small); white-space: nowrap; transition: transform .2s var(--boing); } .more > :active { transform: scale(.95); }
 /* 오늘의 문제: 이름을 가린 글자 칸 */
 .blanks { display: inline-flex; gap: 3px; } .blanks i { display: grid; place-items: center; width: 19px; height: 21px; border-radius: 6px; background: var(--c-accent); font: 900 13px/1 var(--f-heading); } .more > :hover .blanks i { animation: hop .5s calc(var(--i, 0) * .08s) var(--boing); } .blanks i:nth-child(2) { --i: 1; } .blanks i:nth-child(3) { --i: 2; }
 @media (hover: hover) { .more > :hover { transform: translateY(-2px); } }

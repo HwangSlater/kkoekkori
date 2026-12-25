@@ -1,4 +1,5 @@
 /* 바탕. 색·크기·시간은 tokens.css 에서만 온다 */
+html { scroll-padding-top: var(--head); } /* 탭으로 옮긴 곳과 # 주소로 간 곳이 고정된 머리 밑에 숨지 않게 */
 body { margin: 0; background: var(--c-bg); }
 .page { position: relative; min-height: 100svh; background: var(--c-bg); color: var(--c-text); font-family: var(--f-body); font-size: var(--fs-body); line-height: 1.6; font-synthesis: none; word-break: keep-all; overflow-x: clip; }
 .page * { box-sizing: border-box; }
@@ -58,7 +59,7 @@ h1 { font-size: var(--fs-hero); }
 .ground { position: relative; z-index: 2; padding: 0 20px 36px; background: var(--hill-front); }
 .page:not([data-state=safe], [data-state=caught]) .result-only, .page:not([data-state=home]) .home-only, .page[data-state=seek] .foot { display: none; }
 .card-wrap { max-width: 520px; margin: 0 auto; padding-top: 12px; animation: rise .6s .15s var(--ease) both; }
-.acts { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 .plain { min-height: var(--tap); padding: 0 24px; border-radius: var(--r-pill); background: var(--c-bg); font-weight: 700; transition: transform .2s var(--boing); }
 
 .next { max-width: 720px; margin: 64px auto 0; text-align: center; animation: rise .6s .35s var(--ease) both; }
@@ -105,7 +106,8 @@ h1 { font-size: var(--fs-hero); }
 
 
 .is-wait .tool { opacity: 1; transform: none; } .is-wait .beast { animation: hop .6s ease-in-out infinite; }
-.solid:disabled { background: color-mix(in oklab, var(--c-text) 22%, var(--c-bg)); cursor: default; }
+.solid:disabled { background: color-mix(in oklab, var(--c-text) 22%, var(--c-bg)); cursor: default; } .plain:disabled { opacity: .45; cursor: default; }
+.only-read { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
 /* 알림 한 줄 */
 .toast { position: fixed; z-index: 20; left: 50%; bottom: 28px; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 32px); padding: 14px 24px; border-radius: var(--r-pill); background: var(--c-text); color: var(--c-bg); font-weight: 700; font-size: var(--fs-small); transform: translate(-50%, 90px); visibility: hidden; transition: transform .4s var(--boing), visibility 0s .4s; }
@@ -129,6 +131,8 @@ h1 { font-size: var(--fs-hero); }
 }
 /* 아주 좁은 화면 */
 @media (max-width: 359px) { .brand { font-size: var(--fs-small); } .field button { padding: 0 16px; } .field button i { display: none; } .top nav a { padding: 0 6px; } .hint { margin-left: 12px; } }
+/* 휴대폰에서 글자를 두 배로 키운 화면: 긴 낱말과 단추 글도 줄을 바꾼다 */
+@media (max-width: 259px) { .page { overflow-wrap: anywhere; } .page :is(.solid, .plain) { padding-block: 8px; padding-inline: 14px; white-space: normal; } .top { gap: 6px; } .brand { min-width: 0; white-space: normal; line-height: 1.2; } }
 /* 눕힌 휴대폰: 첫 화면에 적는 칸이 다 보이게 */
 @media (min-width: 641px) and (max-height: 520px) { .center { padding-top: 82px; } .lead { margin-top: 6px; } .ask { margin-top: 12px; } .ask > label { margin-bottom: 4px; } .seek-name { padding-top: 20px; } }
 /* 손으로 누르는 기기에서는 가리킬 때의 모양이 눌러붙지 않게 한다 */

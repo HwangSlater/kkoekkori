@@ -1,16 +1,17 @@
 // 받은 답을 Supabase 에 넣는다. 같은 답을 다시 넣어도 겹치지 않아서 끊기면 그대로 다시 돌리면 된다.
-// 사용: node scripts/load_answers.mjs <답 폴더나 파일> <키 파일>
-//   폴더를 주면 fetch_answers.mjs 가 만든 <주>-<종류>.json 가운데 최근 4주를 최신 주부터 넣는다
+// 사용: node scripts/load_answers.mjs <답 폴더> <키 파일>
+//   fetch_answers.mjs 가 만든 <주>-<종류>.json 가운데 최근 4주를 최신 주부터 넣는다. 이름 목록도 이 답들로 새로 만들므로 파일 하나만 줄 수는 없다
 //   답 파일: { "week": "2026-12-20", "rows": [{ slug, ai, kind, question, body, names }] }
 //   키 파일: URL=, SECRET_KEY= 줄이 있는 글 파일. 저장소 밖에 둔다
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { readAnswers } from './answers.mjs';
 import { words } from './nicknames.mjs';
 import { enrich, sounds, spellings } from './spellings.mjs';
 
 const BATCH = 100, WAIT_MS = 30000, FINISH_MS = 65000, TRIES = 3; // FINISH_MS: 한 주를 켜면서 색인을 정리하는 데는 더 오래 기다린다
 const [, , source, keyFile] = process.argv;
-if (!source || !keyFile) { console.error('사용: node scripts/load_answers.mjs <답 폴더나 파일> <키 파일>'); process.exit(1); }
+if (!source || !keyFile) { console.error('사용: node scripts/load_answers.mjs <답 폴더> <키 파일>'); process.exit(1); }
+if (!statSync(source, { throwIfNoEntry: false })?.isDirectory()) { console.error('답 파일이 모두 있는 폴더를 적어 주세요. 일부만 넣으면 이름 목록이 그만큼만 남아요'); process.exit(1); }
 
 const env = Object.fromEntries(readFileSync(keyFile, 'utf8').split(/\r?\n/).map((l) => l.match(/^\s*(\w+)\s*=\s*(.*?)\s*$/)).filter(Boolean).map((m) => [m[1], m[2]]));
 if (!env.URL || !env.SECRET_KEY) { console.error('키 파일에 URL 과 SECRET_KEY 를 적어 주세요'); process.exit(1); }

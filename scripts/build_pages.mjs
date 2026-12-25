@@ -8,7 +8,7 @@ import { chips, lookUp, namePage } from './name_pages.mjs';
 import { PALS, about, html, newsMain, pick } from './news_page.mjs';
 import { words } from './nicknames.mjs';
 import { HOME, count, frame, korean, landing, moreLinks, read, site, write } from './page_frame.mjs';
-import { KINDS, KKO_DB, PAGES, menuOf, tabOf } from './page_table.mjs';
+import { KINDS, KKO_DB, PAGES, menuOf } from './page_table.mjs';
 import { questionPage, questionsOf } from './question_pages.mjs';
 import { enrich, spellings, tidy } from './spellings.mjs';
 import { townOf, townPages } from './town_pages.mjs';
@@ -82,14 +82,14 @@ const countOf = (f) => `<h2>AI 답변에 나온 이름 ${count(f.all)}개</h2>
       <p>${until(f)}</p>`;
 const pageOf = (p, f) => landing({ file: p.file, title: `나만 아는 ${p.word}, 들켰을까요? | 못 찾겠다 꾀꼬리!`,
   about: `AI 6곳에 ${menuOf(p)} 추천을 물어본 질문 ${count(f.questions.length)}개의 답변에서, 나만 아는 ${p.word}${p.eul === '을' ? '이' : '가'} 나왔는지 찾아보세요.`,
-  h1: `<span>나만 아는 ${p.word},</span> 들켰을까요?`, lead: 'AI 6곳의 추천 답변에서 찾아드려요.', ask: p.ask, hint: `예: ${p.hint}`, pals: p.pals, thing: p.kind,
+  h1: `<span>나만 아는 ${p.word},</span> 들켰을까요?`, lead: 'AI 6곳의 추천 답변에서 찾아 드려요.', ask: p.ask, hint: `예: ${p.hint}`, pals: p.pals, thing: p.kind,
   facts: countOf(f), hidden: [p.kind, ...(p.kind === '섬' ? ['산'] : [])].map(hiding).join(''), among: chips(namesFor(p.kinds), '이런 이름은 들켰을까요?'),
   asked: `<h2>AI에게 물어본 질문 ${count(f.questions.length)}개</h2>
       <p>${OPEN}</p>${p.regional ? '\n      <p><a class="link" href="town.html">지역마다 카페와 맛집을 함께 볼 수도 있어요</a></p>' : ''}
       ${p.regional ? regionList(f.questions) : plainList(f.questions)}`,
-  more: moreLinks('다른 것도 찾아볼까요?', PAGES.filter((x) => x !== p).map((x) => [`${x.file}.html`, tabOf(x)]), '다른 종류') });
+  more: moreLinks('다른 것도 찾아볼까요?', PAGES.filter((x) => x !== p).map((x) => [`${x.file}.html`, menuOf(x)]), '다른 종류') });
 
-const kindLinks = PAGES.map((x) => [`${x.file}.html`, tabOf(x)]), { towns, townPage, townIndex } = townPages(weeks, { factsOf, items, until, open: OPEN, kinds: kindLinks }); // 지역별 쪽
+const kindLinks = PAGES.map((x) => [`${x.file}.html`, menuOf(x)]), { towns, townPage, townIndex } = townPages(weeks, { factsOf, items, until, open: OPEN, kinds: kindLinks }); // 지역별 쪽
 
 // ── 이용 방법의 「어디에서 찾나요?」 ─────────────────────
 // 모인 주 수가 같은 종류끼리 묶어 적는다. 쪽이 있는 종류에는 링크를 걸고, 나머지는 이름만 늘어놓고 질문 수를 더해 적는다
@@ -108,7 +108,7 @@ const whereText = () => {
   return `GenRank는 매주 AI ${AI_COUNT}곳에 같은 질문을 하고 답변을 모으는 서비스예요. 그중 질문 ${count(all.size)}개의 답변에서 찾아요. ${lines.join(', ')} 답변이 있어요. 카페와 맛집은 성수, 강릉, 전주 같은 <a class="link" href="town.html">${count(towns.length)}개 지역</a>에서 물어봤어요. ${korean(latest)}까지의 답변 기준이에요.`;
 };
 // 바닥글 메뉴는 종류별 쪽이 늘 때마다 함께 바뀐다. 없는 주소에서 열리는 404 는 주소가 / 로 시작해야 한다
-const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['news', '꾀꼬리 소식'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, tabOf(p)])).join('')}</span></details>`; };
+const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['news', '꾀꼬리 소식'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };
 for (const [file, at] of [['index.html', ''], ['how.html', ''], ['404.html', '/']]) write(file, read(file).replace(/(<nav aria-label="아래 메뉴">)[\s\S]*?(<\/nav>)/, (_, a, b) => a + foot(at) + b));
 for (const file of ['index.html', 'how.html', '404.html']) write(file, read(file).replace(/(<span data-until>)[^<]*/, (_, a) => `${a}${korean(latest)}까지의 AI 답변`));
 // 첫 화면의 섬 구역: 센 수와, 아직 한 번도 안 나온 섬 이름 셋. 지금 적힌 이름이 아직 안 나왔으면 그대로 둔다

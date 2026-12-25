@@ -13,7 +13,7 @@
 .tiles.is-many { --tile: 42px; gap: 6px 14px; } .is-many .tile-word { gap: 5px; } .is-many .tile { border-radius: 12px; }
 
 /* 적는 칸과 단추 */
-.p-quiz .ask { width: min(100%, 460px); margin: 20px auto 0; } .p-quiz .ask .hint { margin: 10px 0 0; min-height: 0; text-align: center; font-weight: 700; overflow-wrap: anywhere; } .aid { display: flex; justify-content: center; gap: 8px; margin-top: 14px; } .p-quiz .plain { box-shadow: var(--shade); } .p-quiz .acts > * { flex: 0 1 auto; } .p-quiz .acts i { flex: none; }
+.p-quiz .ask { width: min(100%, 460px); margin: 20px auto 0; } .p-quiz .ask .hint { margin: 10px 0 0; min-height: 0; text-align: center; font-weight: 700; overflow-wrap: anywhere; } .aid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; } .p-quiz .plain { box-shadow: var(--shade); } .p-quiz .acts > * { flex: 0 1 auto; } .p-quiz .acts i { flex: none; }
 
 /* 꾀꼬리: 힌트 하나에 한 걸음씩, 끝나면 다 나온다 */
 .p-quiz .nut:not(.poke) { transition: transform .5s var(--boing); } .p-quiz:is([data-hints="1"], [data-hints="2"]) .nut:not(.poke) { animation: none; transform: translateY(-28px); } .p-quiz[data-hints="2"] .nut:not(.poke) { transform: translateY(-50px); } .p-quiz:is([data-play=right], [data-play=give]) .nut:not(.poke) { animation: none; transform: translateY(-74px); }

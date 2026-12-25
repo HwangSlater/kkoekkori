@@ -29,7 +29,7 @@
 @media (min-width: 1400px) and (min-height: 860px) { .bulletin { --z: 1.1; } }
 @media (min-width: 1001px) and (max-width: 1180px) { [data-state=home] .a-puppy { --x: 74.5%; --b: 214px; } }
 @media (min-width: 641px) and (max-width: 1100px) { .bulletin { --z: .82; } }
-@media (min-width: 641px) and (max-width: 1000px) { .bulletin { --z: .9; left: 30%; } [data-state=home] .stage { min-height: max(890px, 100svh); } }
+@media (min-width: 641px) and (max-width: 1000px) { .bulletin { --z: .9; left: 30%; } [data-state=home] .stage { min-height: max(1004px, 100svh); } }
 @media (max-width: 640px) { .bulletin { --z: .9; left: 50%; bottom: calc(176px + var(--room) * .9); } .bulletin-memo { display: none; } [data-state=home] .a-puppy { --x: 13%; } [data-state=home] .a-panda { --x: 88%; } [data-state=home] .c3 { display: none; } }
 @media (min-width: 641px) and (max-width: 1000px) { .recall { translate: -26% 0; } .recall::after { left: 26%; } }
 @media (max-width: 640px) { .page:has(.from:not([hidden])) { --pill: 58px; } .page { --bird: 99px; --rise: 46px; } .has-recall { --room: 110px; } .recall { bottom: calc(82px + var(--bird) + var(--rise) + 12px); } }
@@ -38,7 +38,7 @@
 @media (max-width: 359px) { .bulletin { --z: .8; } [data-state=home] .stage { min-height: calc(868px + var(--room) + var(--pill)); } }
 
 /* 제목 글자가 하나씩 톡톡 앉는다 */
-.can-watch h1 span { display: inline-block; } .can-watch h1.landing span { animation: land .6s calc(.1s + var(--i) * .05s) var(--boing) both; }
+.word { white-space: nowrap; } .can-watch .word span { display: inline-block; } .can-watch h1.landing .word span { animation: land .6s calc(.1s + var(--i) * .05s) var(--boing) both; }
 
 /* 컴퓨터에서 이어지는 소개. 그림과 글 두 단 */
 .edge { display: block; width: 100%; height: 90px; margin-top: -1px; fill: var(--hill-front); }

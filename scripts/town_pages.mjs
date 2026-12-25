@@ -17,7 +17,7 @@ export const townPages = (weeks, { factsOf, items, until, open, kinds }) => {
     const at = towns.indexOf(t), others = [...towns.slice(at + 1), ...towns.slice(0, at)].sort((a, b) => (b.slug.split('-')[0] === city) - (a.slug.split('-')[0] === city)).slice(0, NEAR);
     return landing({ file: `town/${t.slug}`, image: 'town', title: `${t.name}에서 나만 아는 곳, 들켰을까요? | 못 찾겠다 꾀꼬리!`,
       about: `AI 6곳에 ${t.name} 카페와 맛집을 물어본 질문 ${f.questions.length}개의 답변에서, 나만 아는 단골집이 나왔는지 찾아보세요.`,
-      h1: `<span>${t.name}에서 나만 아는 곳,</span> 들켰을까요?`, lead: `${CITIES[city] ?? t.name} 카페와 맛집부터 보고, 다른 지역과 종류까지 찾아드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페', sense: `카페@${t.slug}`,
+      h1: `<span>${t.name}에서 나만 아는 곳,</span> 들켰을까요?`, lead: `${[t.name, undefined].includes(CITIES[city]) ? t.name : `${t.name} 등 ${CITIES[city]}의`} 카페와 맛집에서 먼저 찾고, 없으면 다른 곳에서도 찾아 드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페', sense: `카페@${t.slug}`,
       facts: `<h2>AI가 추천한 ${t.name} 카페와 맛집</h2>
       <p>카페 ${count(cafe.all)}개 중 <b>${count(cafe.lone)}개</b>, 맛집 ${count(food.all)}개 중 <b>${count(food.lone)}개</b>는 AI 한 곳에서만 나왔어요.</p>
       <p>${cafe.span === food.span || !cafe.span || !food.span ? until(f) : `${korean(weeks[0].week)}까지 카페는 ${cafe.span}주, 맛집은 ${food.span}주 동안의 답변 기준이에요.`}</p>`,
@@ -31,7 +31,7 @@ export const townPages = (weeks, { factsOf, items, until, open, kinds }) => {
     const cafes = towns.map((t) => ({ ...t, f: factsOf({ kinds: ['카페'], only: (r) => townOf(r.slug) === t.slug }) })).filter((t) => t.f.all).sort((a, b) => b.f.lone / b.f.all - a.f.lone / a.f.all);
     const row = (t) => `<li><a href="town/${t.slug}.html"><b>${t.name}</b><span>카페 이름 ${count(t.f.all)}개 중 ${count(t.f.lone)}개가 한 곳에서만 나왔어요</span></a></li>`;
     return landing({ file: 'town', title: '우리 동네 단골집, 들켰을까요? | 못 찾겠다 꾀꼬리!', about: `AI 6곳에 물어본 ${towns.length}개 지역의 카페와 맛집에서, 나만 아는 단골집이 나왔는지 찾아보세요.`,
-      h1: '<span>우리 동네 단골집,</span> 들켰을까요?', lead: `AI 6곳이 추천한 ${towns.length}개 지역의 카페와 맛집에서 찾아드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페',
+      h1: '<span>우리 동네 단골집,</span> 들켰을까요?', lead: `AI 6곳이 추천한 ${towns.length}개 지역의 카페와 맛집에서 찾아 드려요.`, ask: '카페나 맛집 이름', hint: '예: 자주 가는 카페', pals: ['panda', 'capybara'], thing: '카페',
       facts: `<h2>단골 카페가 잘 숨는 동네</h2>
       <p>AI마다 다른 카페를 추천해서 여러 곳에 들키기 어려운 동네예요.</p>
       <ul class="town-tops">${cafes.slice(0, TOPS).map(row).join('')}</ul>

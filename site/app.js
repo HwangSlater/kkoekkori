@@ -1,9 +1,10 @@
 // 첫 페이지의 흐름: 적기 → 찾기 → 결과 → 다른 것 찾기
 (() => {
-  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, tagOf, kindName: nameOf } = window.Cards, { Db, Share, SAMPLE, Trend, Life, Recall, Wiki, KINDS } = window;
+  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, tagOf, kindName: nameOf, toQuestion } = window.Cards, { Db, Share, SAMPLE, Trend, Life, Recall, Wiki, KINDS } = window;
   const LONG = 12, CLIP = 20; // 제목 글씨를 줄이는 글자 수, 이름 뒤를 자르는 글자 수
+  const EXAMPLES = 3; // 안 나온 이름에 보기로 보여 주는 질문 수
   const DOCS = 4; // 이름이 같은 위키백과 문서를 보여 줄 만큼
-  const { page, $, $$, calm, toast, again, button, wrong } = window.Shell;
+  const { page, $, $$, calm, toast, again, button, wrong, TOO_LONG } = window.Shell;
 
   const SEEK_MS = calm ? 700 : 3300;   // 여섯이 한 바퀴 뒤지고 돌아오는 시간
   const HINT_MS = 3200;                // 적는 칸의 보기가 바뀌는 간격
@@ -14,12 +15,13 @@
 
   paint($('.leaves'), leaves(16));
   // 제목을 글자마다 나눠, 페이지를 처음 열 때 한 번만 하나씩 앉힌다(landed 에서 끝낸다). 읽어 주는 기기에는 원래 문장이 간다
-  { const h = $('h1'), text = h.textContent; h.setAttribute('aria-label', text); h.replaceChildren(...text.split(' ').flatMap((word, w, all) => { const at = all.slice(0, w).join('').length; return [...[...word].map((c, i) => { const s = make('span', c); s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', at + i); return s; }), ' ']; })); }
+  { const h = $('h1'), text = h.textContent; h.setAttribute('aria-label', text); h.replaceChildren(...text.split(' ').flatMap((word, w, all) => { const at = all.slice(0, w).join('').length, box = make('span', '', 'word'); box.append(...[...word].map((c, i) => { const s = make('span', c); s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', at + i); return s; })); return [box, ' ']; })); }
 
   // ── 흐름 ───────────────────────────────────────────────
-  let turn = 0, now = null, last = null, own = false, half = null; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지, 찾다가 뒤로 간 이름
+  let turn = 0, busy = 0, now = null, last = null, own = false, half = null; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지, 찾다가 뒤로 간 이름
   const NEAR = ['near', ...ORDER.map((_, j) => `n${j}`)], away = () => ORDER.forEach((k) => $(`.a-${k}`).classList.remove(...NEAR)); // 꾀꼬리 곁에 돋보기를 들고 온 친구를 제자리로
-  const HERE = 'kko-result'; // 결과를 볼 때 방문 기록에 남기는 표시. 뒤로 가기를 누르면 사이트를 나가지 않고 첫 화면으로 온다
+  const HERE = 'kko-result', NEARBY = 'kko-from'; // 결과를 볼 때 방문 기록에 남기는 표시. HERE 에서 뒤로 가면 사이트를 나가지 않고 첫 화면으로, NEARBY(이 사이트의 다른 쪽에서 온 결과)에서 뒤로 가면 그 쪽으로 간다
+  const KEPT = 'kko-now', keepNow = (what) => { try { sessionStorage.setItem(KEPT, JSON.stringify(what)); } catch { /* 못 적으면 새로 고칠 때 첫 화면이 보인다 */ } }, keptNow = () => { try { return JSON.parse(sessionStorage.getItem(KEPT)); } catch { return null; } }; // 새로 고쳐도 보던 결과로 돌아오게 이 탭에만 적어 둔다
   const landed = () => $('h1').classList.remove('landing');
   const go = (state) => { if (state !== 'home') landed(); page.dataset.state = state; page.classList.remove('typing'); if (state === 'home') away(); }, move = (state) => Life.shift(() => go(state));
   const top = () => { const how = { top: 0, behavior: calm ? 'auto' : 'smooth' }; page.scrollTo(how); scrollTo(how); };
@@ -35,7 +37,7 @@
     if (d.notMine || d.sense) { const box = make('div', '', 'boast'); box.append(make('p', '결과를 공유해 볼까요?', 'boast-title'), make('p', d.sense ? '같은 이름이 여럿이면 실시간 현황에는 처음 나온 결과만 올릴 수 있어요' : '다른 뜻으로 나온 이름이라 실시간 현황에는 올릴 수 없어요', 'boast-note'), acts(button('공유하기', 'solid', 'share', 'share')), askFriend()); return box; }
     const safe = d.spots === 0, box = make('div', '', 'boast'), up = d.up, other = up && !up.pass; // other: 접속 주소가 같은 다른 사람이 먼저 올려서 내릴 열쇠를 못 받았다
     const title = other ? '이미 실시간 현황에 있는 이름이에요' : up ? '실시간 현황에 올렸어요' : safe ? '자랑해 볼까요?' : '이 결과도 올려 볼까요?';
-    const note = other ? '같은 인터넷을 쓰는 분이 먼저 올렸어요. 올린 지 7일이 지나면 사라져요' : up ? (up.people > 1 ? `나까지 ${up.people}명이 올린 이름이에요` : '아직 나만 올린 이름이에요') : `실시간 현황에 ‘${d.name}’ 이름이 그대로 보이고, 7일 뒤 사라져요`;
+    const note = other ? '같은 인터넷에서 먼저 올린 이름이에요. 올린 지 7일이 지나면 사라져요' : up ? (up.people > 1 ? `나까지 ${up.people}명이 올린 이름이에요` : '아직 나만 올린 이름이에요') : `실시간 현황에 ‘${d.name}’ 이름이 그대로 보이고, 7일 뒤 사라져요`;
     const row = make('div', '', 'acts');
     row.append(...(other ? [] : [up ? button('내리기', 'plain', 'unbrag', 'undo') : button(safe ? '자랑하기' : '결과 올리기', 'solid', 'brag', 'horn')]), button('공유하기', up ? 'solid' : 'plain', 'share', 'share'));
     box.append(make('p', title, 'boast-title'), make('p', note, 'boast-note'), row, askFriend()); return box;
@@ -43,25 +45,26 @@
   // 위키백과의 한 줄 설명(대한민국의 섬)으로 종류를 짐작해, 그 종류의 질문 몇 개에 안 나왔는지 적는다
   const checkedOf = (d, about) => { const kind = Object.keys(KINDS).find((k) => d.checked?.[k] && KINDS[k].wiki && new RegExp(`(?:${KINDS[k].wiki.source})$`).test(about)), [asked, weeks] = d.checked?.[kind] ?? []; return kind ? `${nameOf(kind)} 질문 ${count(asked)}개에 AI ${ORDER.length}곳이 ${weeks > 1 ? `${weeks}주 동안` : '이번에'} 내놓은 답변에는 안 나왔어요` : ''; };
   // ── 위키백과에도 있는 이름인지: 누른 사람만, 그때 한 번 물어본다 ──
-  const people = (safe, unchecked) => { const box = make('div', '', 'people'); box.append(make('p', '사람들은 알고 있을까요?', 'people-title'), make('p', unchecked ? '비슷한 표기로 적힌 답은 확인하지 못했어요. 위키백과에서 정확한 이름을 찾아볼까요?' : safe ? '잘못 적은 이름도 안 들킨 것으로 나와요. 위키백과에 있는 이름인지 물어볼까요?' : '누르면 이 이름을 위키백과에 물어봐요', 'people-note'), acts(button('위키백과에서 찾아보기', 'plain', 'wiki', 'search'))); return box; };
+  const people = (safe, unchecked) => { const box = make('div', '', 'people'); box.setAttribute('role', 'status'); box.append(make('p', '사람들은 알고 있을까요?', 'people-title'), make('p', unchecked ? '비슷한 표기로 적힌 답은 확인하지 못했어요. 위키백과에서 정확한 이름을 찾아볼까요?' : safe ? '잘못 적은 이름도 안 들킨 것으로 나와요. 위키백과에 있는 이름인지 물어볼까요?' : '누르면 이 이름을 위키백과에 물어봐요', 'people-note'), acts(button('위키백과에서 찾아보기', 'plain', 'wiki', 'search'))); return box; };
   const askWiki = async () => {
-    const d = now, box = $('.people'), b = $('button', box); b.disabled = true; $('.people-note', box).textContent = '위키백과를 살펴보고 있어요';
-    let page; try { page = await Wiki.find(d.name, KINDS[d.kind]?.wiki); } catch { if (now === d) { b.disabled = false; $('.people-note', box).textContent = '위키백과에 연결하지 못했어요. 잠시 후 다시 눌러 주세요'; } return; }
+    const d = now, box = $('.people'), b = $('button', box); if (b.ariaDisabled === 'true') return; b.ariaDisabled = 'true'; $('.people-note', box).textContent = '위키백과를 살펴보고 있어요';
+    let page; try { page = await Wiki.find(d.name, KINDS[d.kind]?.wiki); } catch { if (now === d) { b.ariaDisabled = 'false'; $('.people-note', box).textContent = '위키백과에 연결하지 못했어요. 잠시 후 다시 눌러 주세요'; } return; }
     if (now !== d) return; const safe = d.spots === 0, { found, year } = page ?? { found: [] }, one = found.length === 1, other = one && !safe && !found[0].fits; // other: 냉면집 을밀대를 찾았는데 평양의 을밀대 문서만 있을 때
     // 같은 이름의 문서가 여럿이면 어느 것인지 짐작하지 않고 모두 보여 준다
     const title = other ? '위키백과에 이름이 같은 문서가 있어요' : one ? `위키백과에는 ${year ? `${year}년부터` : '이미'} 있어요` : found.length ? `위키백과에 이름이 같은 문서가 ${found.length}개 있어요` : `위키백과에${safe ? '도' : '는'} 같은 이름의 문서가 없어요`;
     const about = safe && one ? checkedOf(d, found[0].about) : ''; // 무엇인지 알면 그 종류의 질문을 얼마나 확인했는지 말해 준다
     const note = other ? '찾던 이름이 맞는지 봐 주세요' : one ? (safe ? about || '위키백과에는 있는데 AI 추천에는 아직 안 나온 이름이에요' : passing(d) ? `AI ${d.spots}곳의 답변에도 나왔어요` : `AI도 ${d.spots}곳이 추천했어요`) : found.length ? '찾던 이름이 이 중에 있나요?' : safe ? '꼭꼭 숨은 이름이거나, 잘못 적은 이름일 수 있어요' : `위키백과보다 AI ${d.spots}곳이 먼저 알아봤어요`;
     const list = [make('p', title, 'people-title'), make('p', note, 'people-note'), ...found.slice(0, DOCS).map((x) => { const p = make('p', '', 'people-page'), a = make('a', x.title, 'link'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a, ...(x.about ? [make('span', x.about)] : [])); return p; })];
-    box.replaceChildren(...list); again(box, 'pop-in');
+    const here = box.contains(document.activeElement); box.replaceChildren(...list); again(box, 'pop-in'); if (here) { list[0].tabIndex = -1; list[0].focus({ preventScroll: true }); }
   };
   // ── 안 나온 이름은 어디에서 찾았는지: 종류마다 물어본 질문을 모아 둔 쪽으로 ──
   const asked = (d) => {
-    const box = make('details', '', 'asked'), row = make('p', '', 'asked-kinds'), pages = new Map();
-    Object.entries(KINDS).filter(([, v]) => v.page).forEach(([k, v]) => { const at = pages.get(v.page) ?? { name: v.menu ?? v.tab ?? k, asked: 0 }; at.asked += d.checked?.[k]?.[0] ?? 0; pages.set(v.page, at); });
+    const box = make('details', '', 'asked'), row = make('p', '', 'asked-kinds'), examples = make('p', '', 'asked-examples'), pages = new Map();
+    examples.append(...Object.values(SAMPLE.names).filter((x) => x.slug).slice(0, EXAMPLES).map((x) => toQuestion(x.slug, x.question)));
+    Object.entries(KINDS).filter(([, v]) => v.page).forEach(([k, v]) => { const at = pages.get(v.page) ?? { name: v.menu ?? k, asked: 0 }; at.asked += d.checked?.[k]?.[0] ?? 0; pages.set(v.page, at); });
     const rest = d.asked - [...pages.values()].reduce((n, p) => n + p.asked, 0); // 종류별 쪽이 없는 인물과 그 밖의 질문
     row.append(...[...pages].map(([page, { name, asked }]) => { const a = make('a', name, 'plain'); if (asked) a.append(' ', make('span', `${count(asked)}개`)); a.href = page; return a; }), ...(rest > 0 ? [make('span', `인물 등 ${count(rest)}개`, 'asked-rest')] : []));
-    box.append(make('summary', '어디에서 찾았나요?'), make('p', `AI ${ORDER.length}곳에 물어본 질문 ${count(d.asked)}개의 최근 답변에서 찾았어요. 종류를 누르면 어떤 질문이었는지 볼 수 있어요.`), row, make('p', '물어보지 않은 분야나 지역의 이름은 AI가 알고 있어도 안 나올 수 있어요.', 'asked-note')); return box;
+    box.append(make('summary', '어디에서 찾았나요?'), make('p', `AI ${ORDER.length}곳에 물어본 질문 ${count(d.asked)}개의 최근 답변에서 찾았어요. 종류를 누르면 어떤 질문이었는지 볼 수 있어요.`), row, make('p', '이를테면 이런 질문이에요. 누르면 GenRank.com에서 AI마다 어떻게 답했는지 볼 수 있어요.', 'asked-note'), examples, make('p', '물어보지 않은 분야나 지역의 이름은 AI가 알고 있어도 안 나올 수 있어요.', 'asked-note')); return box;
   };
   const post = async (work, fail) => {
     const d = now, b = $('.boast .acts button'); if (!d || b.disabled) return; b.disabled = true;
@@ -70,12 +73,12 @@
       $('.boast').replaceWith(boast(d)); again($('.boast'), 'pop-in'); $('.boast .acts button').focus({ preventScroll: true });
       if (d.spots === 0) $('.card-wrap .cert-no').textContent = certNo(d);
     }
-    catch (e) { b.disabled = false; if (now === d) b.focus({ preventScroll: true }); toast(why(e, fail)); }
+    catch (e) { b.disabled = false; if (now === d) b.focus({ preventScroll: true }); toast(why(e, navigator.onLine ? fail : '인터넷이 끊겨 있어요. 연결한 뒤 다시 눌러 주세요')); }
   };
 
   const show = (d) => {
     const safe = d.spots === 0, unsure = !safe && d.sure === false, box = $('.card-wrap');
-    now = d; last = d; half = null; d.up = Db.upOf(d); const kept = !unsure && !d.sense && Recall.keep(d, own); // 되묻는 이름은 「맞아요」를 누른 뒤에 적어 둔다
+    now = d; last = d; half = null; busy = 0; d.up = Db.upOf(d); const kept = !unsure && !d.sense && Recall.keep(d, own); // 되묻는 이름은 「맞아요」를 누른 뒤에 적어 둔다
     $('.shout').textContent = unsure ? '혹시 이건가요?' : hid(d) ? SLIPPED : SHOUT[Math.min(d.spots, SHOUT.length - 1)];
     const chars = [...d.name], tag = tagOf(d), called = chars.length > CLIP ? `${chars.slice(0, CLIP).join('').replace(/\s+\S*$/, '')}…` : tag && !unsure ? `${tag} ${d.name}` : d.name; $('.verdict').classList.toggle('is-long', [...called].length > LONG); // 긴 이름은 제목에서 줄인다. 전체 이름은 아래 카드에 있다
     $('.verdict').replaceChildren(...(d.typed ? [make('span', eul(called)), ' ', make('span', '찾고 있었나요?')] : unsure ? [make('span', '찾던 이름이 맞는지'), ' ', make('span', '봐 주세요')] : d.notMine ? [make('span', eun(called)), ' ', make('span', '다른 뜻으로만 나왔어요')] : safe ? [make('span', `${eul(called)} 찾아봤지만`), ' ', make('span', `AI ${ORDER.length}곳 모두 못 찾았어요`)] : [make('span', eun(called)), ' ', make('span', stateText(d))]));
@@ -114,8 +117,8 @@
   // 「아니에요」를 누른 결과: 글자는 나왔지만 찾던 뜻은 아니다. 적은 그대로 찾은 것도 확실하지 않으면 한 번 더 묻지 않는다
   const notMine = ({ typed, ...d }) => (typed && (!typed.spots || typed.sure !== false) ? typed : { ...(typed ?? d), spots: 0, kind: null, sure: true, notMine: true });
   const seek = async (name, typed = false, sense = '', near = false, not = false) => {
-    if (leaving) await leaving; const mine = ++turn; now = null; own = typed; half = [name, typed, sense, true, not];
-    if (history.state !== HERE && !near) history.pushState(HERE, '');
+    if (leaving) await leaving; const mine = ++turn; busy = mine; now = null; own = typed; half = [name, typed, sense, true, not];
+    if (near) { if (history.state !== HERE) history.replaceState(NEARBY, ''); } else if (history.state !== HERE) history.pushState(HERE, ''); keepNow([name, sense, not]);
     $('.seek-name').textContent = `${name} 찾는 중`;
     Object.entries(SEEK_SAY).forEach(([k, t]) => { $(`.a-${k} .say`).textContent = t; });
     move('seek'); top();
@@ -129,16 +132,15 @@
   // 화면을 첫 화면으로 돌리고, 방문 기록도 결과를 보기 전으로 되돌린다
   // 되돌리는 일은 조금 뒤에 끝난다. 그 전에 새로 찾으면 뒤늦은 popstate 가 새 결과를 지우므로, 끝날 때까지 seek 이 기다린다
   let leaving = null;
-  const leave = () => { home(); if (history.state !== HERE || leaving) return; leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); };
-  addEventListener('popstate', () => { if (history.state !== HERE) home(); else if (page.dataset.state === 'home') { if (half) seek(...half); else if (last) { show(last); top(); } } });
-  if (history.state === HERE) history.replaceState(null, ''); // 결과를 보다가 새로 고침한 경우
+  const leave = () => { home(); if (history.state === NEARBY) history.replaceState(null, ''); if (history.state !== HERE || leaving) return; leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); };
+  addEventListener('popstate', () => { if (history.state !== HERE) { home(); if (history.state === NEARBY) history.replaceState(null, ''); } else if (page.dataset.state === 'home') { if (half) seek(...half); else if (last) { show(last); top(); } else { const k = keptNow(); if (k) seek(k[0], false, k[1], true, k[2]); } } });
 
   // ── 이름 적는 칸 ───────────────────────────────────────
   $$('.ask').forEach((f) => {
     const box = $('input[name=q]', f), hint = $('.hint', f);
     const say = (text) => { hint.textContent = text; box.setAttribute('aria-invalid', 'true'); again(f, 'nudge'); box.focus(); };
     f.addEventListener('submit', async (e) => {
-      e.preventDefault();
+      e.preventDefault(); if (busy && busy === turn) return; // 빨리 두 번 누르면 두 번째는 넘긴다
       const v = box.value.trim().normalize('NFC');
       if (wrong(v)) { say(wrong(v)); return; }
       if (!Db.live && !(await Db.look(v))) { say(TRIAL); return; }
@@ -156,9 +158,9 @@
   const DO = {
     share: () => Share.open(now, toast),
     quiz: () => Share.open(now, toast, true),
-    yes: () => show({ ...now, sure: true, typed: null }),
-    no: () => show(notMine(now)),
-    brag: () => post((d) => Db.brag(d), '올리지 못했어요. 잠시 후 다시 눌러 주세요'),
+    yes: () => { show({ ...now, sure: true, typed: null }); top(); },
+    no: () => { const kept = keptNow(); if (kept) keepNow([kept[0], kept[1], true]); show(notMine(now)); top(); },
+    brag: () => post((d) => Db.brag(d), '올라갔는지 확인하지 못했어요. 다시 눌러 주세요'),
     wiki: askWiki,
     sense: (b) => seek(now.name, false, b.dataset.sense),
     unbrag: () => post((d) => Db.unbrag(d), '내리지 못했어요. 잠시 후 다시 눌러 주세요'),
@@ -181,7 +183,7 @@
   // ── 보일 때 한 번 움직이기 ─────────────────────────────
   if (!calm && 'IntersectionObserver' in window) {
     page.classList.add('can-watch');
-    if (page.dataset.state === 'home') { const h = $('h1'); h.classList.add('landing'); h.addEventListener('animationend', (e) => { if (e.target === h.lastElementChild) landed(); }); }
+    if (page.dataset.state === 'home') { const h = $('h1'); h.classList.add('landing'); h.addEventListener('animationend', (e) => { if (e.target === h.lastElementChild.lastElementChild) landed(); }); }
     const seen = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting || x.boundingClientRect.bottom < 0) { x.target.classList.add('seen'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -18% 0px' });
     [...$$('.watch'), rail].forEach((el) => seen.observe(el));
   }
@@ -197,6 +199,10 @@
   // 이름이 붙은 주소로 오면 결과부터 보인다. 이름은 서버로 가지 않게 # 뒤에 둔다
   // 글자가 같은 것이 여럿일 때 고른 종류와 지역은 &in= 뒤에, 「아니에요」를 누른 결과에는 &not 이 붙어 온다
   // 이 사이트의 다른 쪽에서 왔으면(near) 뒤로 한 번에 그 쪽으로 돌아가게 방문 기록을 더하지 않는다
-  const back = (near) => { let name = '', sense = ''; const hash = location.hash.slice(1), not = hash.endsWith('&not'); try { [name, sense = ''] = hash.replace(/&not$/, '').split('&in=').map(decodeURIComponent); } catch { /* 망가진 주소는 첫 화면 */ } if (!wrong(name) && name.length <= 40) { history.replaceState(null, '', location.pathname); seek(name, false, Db.senseOf(sense) ? sense : '', near, not); } };
-  back(document.referrer.startsWith(`${location.origin}/`)); addEventListener('hashchange', () => back(false));
+  const back = (near) => { let name = '', sense = ''; if (location.hash.length < 2) return; const hash = location.hash.slice(1), not = hash.endsWith('&not'); try { [name, sense = ''] = hash.replace(/&not$/, '').split('&in=').map(decodeURIComponent); } catch { /* 망가진 주소는 첫 화면 */ } name = name.trim().normalize('NFC'); const no = wrong(name);
+    if (name && no === TOO_LONG) { history.replaceState(null, '', location.pathname); fail(name, no); } else if (!no) { history.replaceState(null, '', location.pathname); seek(name, false, Db.senseOf(sense) ? sense : '', near, not); } };
+  // 결과를 보다가 새로 고쳤거나, 다른 쪽에 갔다가 뒤로 왔으면 보던 이름을 다시 찾는다. 주소를 새로 적어 열었으면 첫 화면부터
+  const reborn = performance.getEntriesByType('navigation')[0]?.type !== 'navigate', kept = reborn && [HERE, NEARBY].includes(history.state) && location.hash.length < 2 && keptNow();
+  if (kept) seek(kept[0], false, kept[1], true, kept[2]); else { if (location.hash.length < 2) history.replaceState(null, ''); back(document.referrer.startsWith(`${location.origin}/`)); }
+  addEventListener('hashchange', () => back(false)); window.Early.done();
 })();

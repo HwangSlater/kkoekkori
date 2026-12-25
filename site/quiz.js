@@ -29,8 +29,9 @@
     const says = d ? saysOf(d) : [], answers = [name, d?.name, ...says.map((s) => s.line[1])].filter(Boolean);
     const opened = new Set(), first = 0; let hint = 0, voices = 1, cho = false, tries = 0, sure = false, state = 'play';
     // 다른 AI 가 한 말이 있으면 그것부터, 그다음은 글자. 한글 이름은 초성부터, 영문이나 숫자 이름은 첫 글자부터 알려 준다. 한 글자 이름의 첫 글자는 정답이라 빼 둔다
-    const HINTS = [...says.slice(1).map((s, i) => ['다른 AI 말도 듣기', `AI ${i + 2}곳의 말을 듣고`, () => { voices += 1; const old = $('.answers', box); old.replaceWith(clue()); fill(box); }]), isKo(name) && ['초성 보기', '초성을 보고', () => { cho = true; }], all.length > 1 && ['첫 글자 보기', '첫 글자를 보고', () => opened.add(first), () => opened.has(first)]].filter(Boolean);
+    const HINTS = [...says.slice(1).map((s, i) => ['다른 AI 말도 듣기', `AI ${i + 2}곳의 말을 듣고`, () => { voices += 1; const s = says[voices - 1]; hear.textContent = `${aiName(s.ai) ?? 'AI'}: ${mask([name, ...answers], s.line.join('')).replace(new RegExp(`${HIDE}+`, 'g'), '빈칸')}`; const old = $('.answers', box); old.replaceWith(clue()); fill(box); }]), isKo(name) && ['초성 보기', '초성을 보고', () => { cho = true; hear.textContent = `초성은 ${all.map((c) => chosung(c) || c).join(', ')}`; }], all.length > 1 && ['첫 글자 보기', '첫 글자를 보고', () => { opened.add(first); hear.textContent = `첫 글자는 ${all[first]}`; }, () => opened.has(first)]].filter(Boolean);
 
+    const hear = make('p', '', 'only-read'); hear.setAttribute('role', 'status'); // 힌트로 새로 보인 것을 화면 읽기에 들려준다
     // ── 글자 칸. 낱말 중간에서 줄이 바뀌지 않게 낱말마다 묶는다 ──
     const tiles = make('div', '', `tiles${all.length > MANY ? ' is-many' : ''}`); tiles.setAttribute('role', 'img');
     const shown = (c, i) => (state !== 'play' || opened.has(i) ? c : cho && chosung(c));
@@ -68,12 +69,12 @@
       const own = daily === undefined ? go('나도 이름 숨기기', 'solid', './?hide') : button('한 문제 더 풀기', 'solid', 'next', 'search'); if (daily !== undefined) { own.onclick = () => ask(daily + 1); more.append(go('친구에게 문제 내기', 'link', './?hide')); }
       tell.onclick = share; row.append(own, tell); if (daily !== undefined) more.append(go('꾀꼬리 소식 보기', 'link', 'news')); more.append(go('AI 6곳에서 찾은 결과 보기', 'link', `./#${encodeURIComponent(name)}${sense ? `&in=${encodeURIComponent(sense)}` : ''}${notMine ? '&not' : ''}`));
       put(...head(how === 'right' ? '찾았다!' : '못 찾겠다 꾀꼬리!', how === 'right' ? `${name}, 정답이에요` : `정답은 ${ieyo(name)}`), clue(), tiles, after(how), row, more); focus();
-      if (how === 'right') { if (!calm) scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(Life.party, PARTY_MS); }
+      scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); if (how === 'right') setTimeout(Life.party, PARTY_MS);
     };
 
     // ── 적는 칸 ──
     const form = make('form', '', 'ask'), field = make('div', '', 'field'), input = make('input'), send = make('button', '맞히기'), note = make('p', '', 'hint'), aid = make('div', '', 'aid');
-    form.noValidate = true; form.method = 'dialog'; input.maxLength = 40; input.autocomplete = 'off'; input.enterKeyHint = 'done'; input.placeholder = lettersText(all.length); input.setAttribute('aria-label', '정답'); note.setAttribute('role', 'status'); field.append(input, send); form.append(field, note);
+    form.noValidate = true; form.method = 'dialog'; input.autocomplete = 'off'; input.enterKeyHint = 'done'; input.placeholder = lettersText(all.length); input.setAttribute('aria-label', '정답'); note.setAttribute('role', 'status'); field.append(input, send); form.append(field, note);
     const say = (text) => { note.textContent = text; again(form, 'nudge'); };
     // 소리 나는 대로 적은 것도 맞은 것으로 본다(노션과 Notion)
     const right = (v) => answers.some((x) => Db.same(v, x) || (isKo(v) !== isKo(x) && (isKo(v) ? Sound.apart(v, x) : Sound.apart(x, v)) <= NEAR));
@@ -92,7 +93,7 @@
       aid.replaceChildren(more, give);
     };
     page.dataset.play = 'play'; page.dataset.hints = 0; drawTiles(); drawAid();
-    put(...head(daily === undefined ? '친구가 숨긴 이름을 맞혀 보세요' : daily ? '한 문제 더 맞혀 보세요' : '오늘의 문제, 맞혀 보세요', `${known} ${ieyo(size)}`), tipLine(), clue(), tiles, form, aid);
+    put(...head(daily === undefined ? '친구가 숨긴 이름을 맞혀 보세요' : daily ? '한 문제 더 맞혀 보세요' : '오늘의 문제, 맞혀 보세요', `${known} ${ieyo(size)}`), tipLine(), clue(), tiles, form, aid, hear);
   };
 
   // ── 오늘의 문제: 이어 찾기에 권하는 이름(kinds.js) 가운데 AI 가 추천하며 한 말이 있는 것으로 낸다. 안 들킨 이름(quiet)은 낼 수 없어서 미리 뺀다. 종류가 번갈아 나오게 섞어 둔다 ──

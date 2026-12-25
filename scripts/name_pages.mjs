@@ -78,7 +78,7 @@ export const namePage = (d, { kin, intro, questions, others, page, link, korean,
       <h2>${d.spots ? '이 이름이 나온 질문' : '이런 질문의 답변에서 찾아봤어요'}</h2>
       <p>누르면 GenRank.com에서 AI마다 어떻게 답했는지 볼 수 있어요.</p>
       <ul class="asked-list">
-${asked.map((q) => `        <li>${link(q, q.question)}${q.ais ? `<span>${glued(q.ais)}, 마지막 등장 ${day(q.on)}</span>` : ''}${others(q)}</li>`).join('\n')}
+${asked.map((q) => `        <li>${link(q, q.question)}${q.ais ? `<span>${glued(q.ais)}, ${day(q.on)}까지 나왔어요</span>` : ''}${others(q)}</li>`).join('\n')}
       </ul>
     </section>
     <section class="name-ask">

@@ -38,8 +38,10 @@ window.Share = (() => {
   const even = (g, text, max, most) => { const STEP = 24; let best = lines(g, text, max, most); if (best.length < 2 || best.at(-1).endsWith('…')) return best; const n = best.length; for (let w = max - STEP; w > max / 2; w -= STEP) { const next = lines(g, text, w, most); if (next.length > n) break; best = next; } return best; };
   const token = (() => { const cache = {}; return (n) => { if (!cache[n]) { const e = make('i'); e.style.color = `var(${n})`; document.querySelector('.page').append(e); cache[n] = getComputedStyle(e).color; e.remove(); } return cache[n]; }; })();
 
+  // 글꼴이 늦으면 FONT_MS 까지만 기다려 먼저 그리고, 글꼴이 오면 open 이 다시 그린다
+  const FONT_MS = 3000, letters = { ready: false }; const loadFonts = () => (letters.all ??= Promise.all(['900 60px', '700 40px', '400 34px'].map((f) => document.fonts.load(`${f} CookieRun`))).then(() => { letters.ready = true; }, () => { letters.all = null; }));
   const draw = async (d, hideName) => {
-    await Promise.all(['900 60px', '700 40px', '400 34px'].map((f) => document.fonts.load(`${f} CookieRun`)));
+    await Promise.race([loadFonts(), new Promise((r) => { setTimeout(r, FONT_MS); })]);
     const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }), safe = d.spots === 0;
     const put = (a, x, y) => g.drawImage(a.img, x, y, a.w, a.h);
     const say = (text, y, font, color = token('--c-text'), x = W / 2, align = 'center') => { g.font = `${font} ${FONT}`; g.fillStyle = color; g.textAlign = align; g.fillText(text, x, y); };
@@ -96,23 +98,24 @@ window.Share = (() => {
 
   const text = (d, hideName) => (hideName ? `${d.spots ? `AI ${d.spots}곳에 들킨` : `AI ${ORDER.length}곳도 못 찾은`} ${ieyo(sizeOf(d))}. 무슨 이름인지 맞혀 보세요!` : `‘${d.name}’, ${d.spots ? `AI ${d.spots}곳에 들켰어요. 내 최애도 들켰는지 찾아보세요` : `AI ${ORDER.length}곳의 최근 추천에 ${d.notMine ? '찾던 뜻으로는 ' : ''}안 나왔어요. 못 찾겠다 꾀꼬리!`}`);
   // 이름을 가리면 친구가 맞혀 보는 쪽으로, 아니면 바로 이 결과로 이어진다. 이름은 서버로 가지 않게 # 뒤에 둔다
-  const QUIZ = 'quiz';
+  const QUIZ = 'quiz', SLOW_MS = 600; // 그리는 데 이보다 오래 걸리면 기다려 달라고 적는다
   const link = (d, hideName, tip) => { const u = new URL(hideName ? QUIZ : './', location.href); u.hash = hideName ? hideIn({ name: d.name, tip, notMine: d.notMine, sense: d.sense }) : encodeURIComponent(d.name) + (d.sense ? `&in=${encodeURIComponent(d.sense)}` : '') + (d.notMine ? '&not' : ''); return u.href; };
 
   // 맞혀 보라고 보낼 때(quiz)는 이름 가리기를 켜고 연다
   const open = (d, toast, quiz = false) => {
-    const box = document.querySelector('.share'), pic = box.querySelector('.share-pic'), hide = box.querySelector('[name=hide]'), tip = box.querySelector('[name=tip]'), note = box.querySelector('.share-note'), needPic = ['send', 'save'].map((k) => box.querySelector(`[data-do=${k}]`)); let file, turn = 0;
+    const box = document.querySelector('.share'), pic = box.querySelector('.share-pic'), hide = box.querySelector('[name=hide]'), tip = box.querySelector('[name=tip]'), note = box.querySelector('.share-note'), save = box.querySelector('[data-do=save]'), wait = box.querySelector('.share-wait'); let file, turn = 0;
     const tell = () => { tip.hidden = !hide.checked; note.textContent = hide.checked ? '친구가 링크를 열면 이름을 맞혀 볼 수 있어요. 못 맞히면 정답도 볼 수 있어요.' : '링크를 열면 이 결과가 바로 보여요.'; };
     const url = () => link(d, hide.checked, tip.value.trim());
     hide.checked = quiz || d.spots === 0; tip.value = ''; tell(); const free = () => pic.src.startsWith('blob:') && URL.revokeObjectURL(pic.src);
-    // 다시 그리는 동안 앞의 그림이 나가지 않게 지우고 단추를 쉬게 한다
+    // 다시 그리는 동안 앞의 그림이 나가지 않게 지우고 저장을 쉬게 한다. 공유는 이미지 없이 글과 링크만으로도 되므로 늘 누를 수 있다
     const render = async () => {
-      const mine = ++turn; file = null; needPic.forEach((b) => { b.disabled = true; }); pic.classList.add('is-busy');
+      const mine = ++turn; file = null; save.disabled = true; pic.classList.add('is-busy'); const slow = setTimeout(() => { wait.hidden = false; }, SLOW_MS);
       try {
         const blob = await new Promise((r, x) => { draw(d, hide.checked).then((c) => c.toBlob((b) => (b ? r(b) : x(new Error('빈 이미지'))), 'image/png'), x); }); if (mine !== turn) return;
         free(); file = new File([blob], '못-찾겠다-꾀꼬리.png', { type: 'image/png' }); pic.src = URL.createObjectURL(blob); pic.alt = `${hide.checked ? '이름을 가린' : d.name} 결과 이미지`;
       } catch { if (mine !== turn) return; free(); pic.removeAttribute('src'); toast('이미지를 만들지 못했어요. 링크로 공유해 주세요'); }
-      needPic.forEach((b) => { b.disabled = b.dataset.do === 'save' && !file; }); pic.classList.remove('is-busy');
+      clearTimeout(slow); wait.hidden = true; save.disabled = !file; pic.classList.remove('is-busy');
+      if (file && !letters.ready) loadFonts().then(() => { if (mine === turn && box.open && letters.ready) render(); }); // 다른 글꼴로 그렸으면 쿠키런이 온 뒤 다시
     };
     free(); pic.removeAttribute('src'); pic.alt = ''; hide.onchange = () => { tell(); render(); }; render();
     const copy = async (words, done, fail) => { try { await navigator.clipboard.writeText(words); toast(done); } catch { toast(fail); } };

@@ -62,7 +62,7 @@ window.Art = (() => {
   const icon = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${window.ICONS[k]}</svg>`;
 
   // 고정 그림과 빈 틀만 받는다. 이름과 문장은 부르는 쪽에서 textContent 로 넣는다
-  const paint = (el, art) => { el.innerHTML = art; }; // lint:allow inner-html 이 파일과 app.js 에 적힌 고정 그림만 받음, 입력값 없음
+  const paint = (el, art) => { el.innerHTML = art; el.querySelectorAll('svg:not([role])').forEach((s) => s.setAttribute('aria-hidden', 'true')); }; // lint:allow inner-html 이 파일과 app.js 에 적힌 고정 그림만 받음, 입력값 없음
   const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const fill = (root = document) => {
     if (!document.getElementById('in-head')) { const defs = make('div', '', 'art-defs'); defs.setAttribute('aria-hidden', 'true'); paint(defs, `<svg width="0" height="0"><defs>${CLIPS}</defs></svg>`); document.body.prepend(defs); }

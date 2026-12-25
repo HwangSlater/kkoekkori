@@ -19,7 +19,9 @@ window.Shell = (() => {
   // 「숨은 맛집」이나 「한국 영화」처럼 종류만 적은 말도 이름이 아니다. 띄어쓰기를 뺀 글자 전체가 아래 말로만 되어 있을 때만 막는다
   const WHAT = '맛집|카페|술집|가게|영화|드라마|예능|방송|책|소설|만화|웹툰|노래|음악|가수|밴드|게임|앱|어플|서비스|여행지|명소|섬|곳|브랜드|물건|제품|유튜버', MORE = '추천|인기|유명한|숨은|숨겨진|좋은|가볼만한|재밌는|재미있는|맛있는|예쁜|인생|최고의|요즘|뜨는|한국|국내|해외|현지인|로컬|나만아는|나만의|분위기|우리동네|동네|근처|서울|부산|대구|인천|광주|대전|울산|제주도?|강릉|전주|경주|여수|속초|강남|홍대|성수동?|이태원|연남동?|을지로|종로|잠실';
   const VAGUE = new RegExp(`^(?!인생(?:게임|술집)$)(?:(?:${MORE})+(?:${WHAT})|현지인|맛집|카페|영화|드라마|책|노래|음악|게임|여행지)?(?:추천)?$`); // 섬, 앱처럼 짧은 말 하나와 광주식당, 인생게임, 인생술집 같은 말은 진짜 이름이라 그대로 찾는다
-  const wrong = (name) => (!name ? '이름을 입력해 주세요' : /^[\sㄱ-ㅎㅏ-ㅣ]+$/.test(name) ? '자음이나 모음만으로는 찾을 수 없어요' : PHONE.test(name) ? '전화번호 대신 이름을 입력해 주세요' : VAGUE.test(name.replace(/\s/g, '')) ? '종류 말고 이름 하나를 입력해 주세요. 예: 성심당' : '');
+  // 맥에서 복사한 이름은 자모가 풀려 있어 칸에서 세면 글자 수가 두세 배다. 칸에서는 자르지 않고, 합친 글자로 센다
+  const LONGEST = 40, TOO_LONG = `이름은 ${LONGEST}자까지 찾을 수 있어요`; $$('input[name=q]').forEach((q) => q.removeAttribute('maxlength'));
+  const wrong = (name) => (!name ? '이름을 입력해 주세요' : [...name].length > LONGEST ? TOO_LONG : /^[\sㄱ-ㅎㅏ-ㅣ]+$/.test(name) ? '자음이나 모음만으로는 찾을 수 없어요' : PHONE.test(name) ? '전화번호 대신 이름을 입력해 주세요' : VAGUE.test(name.replace(/\s/g, '')) ? '종류 말고 이름 하나를 입력해 주세요. 예: 성심당' : '');
   const to = (path) => new URL(path, $('.brand').href).href; // 지역별 쪽은 폴더 안에 있어서 첫 페이지를 기준으로 주소를 만든다
 
   let timer;
@@ -43,5 +45,5 @@ window.Shell = (() => {
     };
     setTimeout(() => requestAnimationFrame(see), WAIT_MS);
   }
-  return { page, $, $$, calm, toast, again, button, to, wrong };
+  return { page, $, $$, calm, toast, again, button, to, wrong, TOO_LONG };
 })();

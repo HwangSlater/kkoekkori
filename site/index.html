@@ -132,7 +132,7 @@
 
   <footer class="foot" data-base="13">
     <p class="foot-name">못 찾겠다 꾀꼬리!</p>
-    <nav aria-label="아래 메뉴"><a href="news">꾀꼬리 소식</a><a href="how">이용 방법</a><a href="town">지역별로 보기</a><details><summary>종류별로 보기</summary><span><a href="books">책</a><a href="movies">영화</a><a href="music">음악</a><a href="islands">섬과 산</a><a href="cafes">카페</a><a href="restaurants">맛집</a><a href="games">게임</a><a href="shows">방송</a><a href="travel">여행지</a><a href="brands">브랜드</a><a href="apps">앱</a><a href="services">서비스</a></span></details></nav>
+    <nav aria-label="아래 메뉴"><a href="news">꾀꼬리 소식</a><a href="how">이용 방법</a><a href="town">지역별로 보기</a><details><summary>종류별로 보기</summary><span><a href="books">책</a><a href="movies">영화</a><a href="music">음악</a><a href="islands">섬과 산</a><a href="cafes">카페</a><a href="restaurants">맛집</a><a href="games">게임과 만화</a><a href="shows">방송과 유튜브</a><a href="travel">여행지와 축제</a><a href="brands">브랜드와 물건</a><a href="apps">앱</a><a href="services">가게와 서비스</a></span></details></nav>
     <p>출처: <a class="link" href="https://www.genrank.com" rel="noopener">GenRank.com</a> <span data-until>2026년 12월 20일까지의 AI 답변</span></p>
     <p>이 페이지에는 데브시스터즈에서 제작한 ‘<a class="link" href="fonts/CookieRun-License.pdf">쿠키런 글꼴</a>’이 적용되어 있습니다.</p>
   </footer>
@@ -151,7 +151,7 @@
   <dialog class="sheet share" aria-labelledby="share-title">
     <button class="sheet-close" type="button" data-do="close" aria-label="닫기"><i data-icon="close"></i></button>
     <h2 id="share-title">결과 공유하기</h2>
-    <img class="share-pic" alt="">
+    <div class="share-frame"><img class="share-pic" alt=""><p class="share-wait" role="status" hidden>이미지를 만들고 있어요</p></div>
     <label class="share-check"><input type="checkbox" name="hide"><i data-icon="hide"></i>이름 가리기</label>
     <input class="share-tip" name="tip" maxlength="30" autocomplete="off" aria-label="친구에게 줄 힌트" placeholder="힌트 한마디 (안 적어도 돼요)" hidden>
     <div class="share-row"><button class="solid" type="button" data-do="send"><i data-icon="share"></i>공유하기</button><button class="plain" type="button" data-do="save"><i data-icon="download"></i>이미지 저장</button><button class="plain" type="button" data-do="copy"><i data-icon="link"></i>링크 복사</button></div>
@@ -159,23 +159,24 @@
   </dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 </div>
-<script src="icons.js"></script>
-<script src="cast.js"></script>
-<script src="art.js"></script>
-<script src="data.js"></script>
-<script src="kinds.js"></script>
-<script src="config.js"></script>
-<script src="sound.js"></script>
-<script src="db.js"></script>
-<script src="wiki.js"></script>
-<script src="secret.js"></script>
-<script src="cards.js"></script>
-<script src="share.js"></script>
-<script src="shell.js"></script>
-<script src="life.js"></script>
-<script src="sheets.js"></script>
-<script src="trend.js"></script>
-<script src="recall.js"></script>
-<script src="app.js"></script>
+<script src="early.js" fetchpriority="high"></script>
+<script src="icons.js" fetchpriority="high"></script>
+<script src="cast.js" fetchpriority="high"></script>
+<script src="art.js" fetchpriority="high"></script>
+<script src="data.js" fetchpriority="high"></script>
+<script src="kinds.js" fetchpriority="high"></script>
+<script src="config.js" fetchpriority="high"></script>
+<script src="sound.js" fetchpriority="high"></script>
+<script src="db.js" fetchpriority="high"></script>
+<script src="wiki.js" fetchpriority="high"></script>
+<script src="secret.js" fetchpriority="high"></script>
+<script src="cards.js" fetchpriority="high"></script>
+<script src="share.js" fetchpriority="high"></script>
+<script src="shell.js" fetchpriority="high"></script>
+<script src="life.js" fetchpriority="high"></script>
+<script src="sheets.js" fetchpriority="high"></script>
+<script src="trend.js" fetchpriority="high"></script>
+<script src="recall.js" fetchpriority="high"></script>
+<script src="app.js" fetchpriority="high"></script>
 </body>
 </html>

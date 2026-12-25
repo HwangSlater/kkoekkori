@@ -37,14 +37,14 @@ export const questionPage = (q, { page, facts, link, alike }) => {
   return {
     file: q.file, title: `${text} AI에게 들킨 이름 | 못 찾겠다 꾀꼬리!`,
     about: `“${text}” 질문에 AI 6곳이 내놓은 답변에서 찾은 이름이에요. ${names(q.found.map(({ d }) => d))} 등이 나왔고${q.hidden.length ? `, ${names(q.hidden)} 등은 아직 안 나왔어요` : ', 누르면 AI마다 뭐라고 했는지 볼 수 있어요'}.`,
-    h1: `“${text}”`, small: true, lead: '내가 아는 이름도 들켰는지 AI&nbsp;6곳의 최근 답변 전체에서 찾아드려요.', ask: page.ask, hint: `예: ${page.hint}`, pals: page.pals, thing: page.kind, facts,
-    among: [cards('이 질문에서 들킨 이름이에요', q.found.map(({ d, ais }) => card(d, `AI ${ais.length}곳`))), said ? `<section class="name-say"><h2>${PALS[said.said_by][1]}의 추천</h2>
+    h1: `“${text}”`, small: true, lead: '내가 아는 이름도 들켰는지 AI&nbsp;6곳의 최근 답변 전체에서 찾아 드려요.', ask: page.ask, hint: `예: ${page.hint}`, pals: page.pals, thing: page.kind, facts,
+    among: [cards('이 질문에서 들킨 이름 몇 개를 골랐어요', q.found.map(({ d, ais }) => card(d, `AI ${ais.length}곳`))), said ? `<section class="name-say"><h2>${PALS[said.said_by][1]}의 추천</h2>
       <blockquote><p>${html(said.line.join(''))}</p></blockquote>
       <p>${day(said.said_on)} 답변 그대로라 사실과 다를 수 있어요.</p>
     </section>` : '', q.hidden.length ? cards(`AI 6곳에 아직 안 들킨 ${html(page.menu ?? page.word)}`, q.hidden.map((d) => card(d, '안 들킴'))) : ''].filter(Boolean).join('\n    '),
     asked: `<h2>AI는 뭐라고 답했을까요?</h2>
       <p>GenRank.com에서 AI마다 어떻게 답했는지 볼 수 있어요.</p>
-      <p class="question-go">${link(q, 'GenRank에서 이 질문 보기').replace('<a ', '<a class="plain" ')}</p>${near.length ? `
+      <p class="question-go">${link(q, 'GenRank.com에서 이 질문 보기').replace('<a ', '<a class="plain" ')}</p>${near.length ? `
     </section>
     <section class="kind-asked">
       <h2>비슷한 질문도 볼까요?</h2>

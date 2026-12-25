@@ -66,7 +66,7 @@ AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, �
 
 - 나왔으면 같은 질문에 AI마다 뭐라고 추천했는지를 대화로 보여 주고, GenRank의 그 질문으로 바로 갈 수 있어요. 다른 질문에서도 나왔으면 그 질문들도 함께 알려 줘요. 추천한 것이 아니라 문장에서 이름만 말한 AI가 섞여 있으면 「추천했어요」 대신 「답변에 나왔어요」라고 적어요.
 - 날짜마다 어느 AI가 추천했는지도 보여 줘요. 빠졌던 AI가 다시 추천했거나 최근에는 안 나온 이름이면 그것도 알려 줘요. 같은 질문에 두 날 모두 답한 AI끼리만 비교해요.
-- 「하루」라는 가수와 맛집처럼 이름이 같은 것은 따로 세요. 더 많은 AI가 추천한 쪽을 먼저 보여 주고, 다른 쪽 결과로 가는 링크를 달아요. 소설과 그 영화, 가수와 그 노래처럼 이어진 것은 함께 세고, 만화 「킹덤」과 드라마 「킹덤」처럼 제목만 같은 작품은 따로 세요. 제목이 같은 두 영화처럼 종류까지 같은 것은 나누지 못해요. 서울 건대와 진주에 있는 「하루」처럼 지역이 다른 가게도 나눠서 세지만, 여러 도시에 지점이 있는 체인은 함께 세요.
+- 「하루」라는 가수와 맛집처럼 이름이 같은 것은 결과를 나눠요. 더 많은 AI가 추천한 쪽을 먼저 보여 주고, 다른 쪽 결과로 가는 링크를 달아요. 소설과 그 영화, 가수와 그 노래처럼 이어진 것은 하나로 합치고, 만화 「킹덤」과 드라마 「킹덤」처럼 제목만 같은 작품은 나눠요. 제목이 같은 두 영화처럼 종류까지 같은 것은 나누지 못해요. 서울 건대와 진주에 있는 「하루」처럼 지역이 다른 가게도 나누지만, 여러 도시에 지점이 있는 체인은 하나로 합쳐요.
 - 「타이거 JK」와 「Tiger JK」처럼 한글과 영문 표기가 달라도 같은 이름으로 찾아요. 답변에 없는 표기로 적으면 비슷하게 읽히는 이름을 찾아 맞는지 물어봐요. 「나혼렙」 같은 줄임말이나 「Solo Leveling」 같은 영어 제목도 원래 이름을 찾아 물어봐요.
 - 짧거나 흔한 말은 다른 뜻으로 나온 답변일 수 있어서 「혹시 이건가요?」라고 먼저 물어봐요. 「아니에요」를 누르면 적은 이름 그대로 찾은 결과로 바꿔 드려요. 적은 말이 다른 뜻으로 나온 이름은 실시간 현황에 올릴 수 없어요.
 - 결과는 이미지로 저장하거나 링크로 보낼 수 있어요. 안 들킨 이름은 처음부터 가려져 있어요.
@@ -75,7 +75,7 @@ AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, �
 - 「위키백과에서 찾아보기」를 누르면 같은 이름의 문서가 있는지, 언제부터 있었는지 보여 줘요. 승봉도처럼 위키백과에는 2006년부터 있는데 AI 6곳은 추천하지 않은 이름을 알아볼 수 있어요.
 - 「자랑하기」를 누르면 실시간 현황에 올라가요. 최근 7일 동안 올린 사람이 많은 순서로 보이고, 이름을 누르면 바로 찾아봐요.
 - 동물마다 맡은 AI가 있어요. 고양이는 ChatGPT, 물범은 Claude, 카피바라는 Gemini, 햄스터는 구글 AI 개요, 강아지는 네이버 AI 브리핑, 판다는 네이버 AI탭이에요. 이름이 나온 AI의 동물이 돋보기를 들고 꾀꼬리 곁으로 와요. 눌러 보면 저마다 다르게 반응해요.
-- [책](https://kkoekkori.vercel.app/books), [영화](https://kkoekkori.vercel.app/movies), [음악](https://kkoekkori.vercel.app/music), [섬과 산](https://kkoekkori.vercel.app/islands), [카페](https://kkoekkori.vercel.app/cafes), [맛집](https://kkoekkori.vercel.app/restaurants), [게임과 만화](https://kkoekkori.vercel.app/games), [방송과 유튜브](https://kkoekkori.vercel.app/shows), [여행지와 축제](https://kkoekkori.vercel.app/travel), [브랜드와 물건](https://kkoekkori.vercel.app/brands), [앱](https://kkoekkori.vercel.app/apps), [가게와 서비스](https://kkoekkori.vercel.app/services) 페이지에서는 AI에게 물어본 질문을 모두 볼 수 있어요. 책, 영화, 음악, 섬처럼 종류마다 이름 몇 개가 들켰는지도 바로 보이고, [승봉도](https://kkoekkori.vercel.app/name/승봉도)처럼 이름마다 따로 페이지가 있어요.
+- [책](https://kkoekkori.vercel.app/books), [영화](https://kkoekkori.vercel.app/movies), [음악](https://kkoekkori.vercel.app/music), [섬과 산](https://kkoekkori.vercel.app/islands), [카페](https://kkoekkori.vercel.app/cafes), [맛집](https://kkoekkori.vercel.app/restaurants), [게임과 만화](https://kkoekkori.vercel.app/games), [방송과 유튜브](https://kkoekkori.vercel.app/shows), [여행지와 축제](https://kkoekkori.vercel.app/travel), [브랜드와 물건](https://kkoekkori.vercel.app/brands), [앱](https://kkoekkori.vercel.app/apps), [가게와 서비스](https://kkoekkori.vercel.app/services) 페이지에서는 AI에게 물어본 질문을 모두 볼 수 있어요. 책, 영화, 음악, 섬처럼 종류마다 이름 몇 개가 들켰는지도 바로 보이고, [승봉도](https://kkoekkori.vercel.app/name/승봉도)처럼 골라서 소개하는 이름에는 별도 페이지가 있어요.
 - [지역별 페이지](https://kkoekkori.vercel.app/town)에서는 75개 지역에서 카페와 맛집이 얼마나 숨어 있는지 볼 수 있어요. 마포와 제주는 AI마다 다른 카페를 추천하고, 상무지구와 아산은 여러 AI가 같은 카페를 자주 추천해요.
 - 질문별 페이지에서는 「[휴양하기 가장 좋은 섬은?](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko)」 같은 질문 하나에 어떤 이름이 들켰는지 볼 수 있어요.
 - [꾀꼬리 소식](https://kkoekkori.vercel.app/news)에서는 새로 들킨 이름과 다시 숨은 이름을 전해 드려요. 두 주에 똑같이 물어본 질문에 두 번 다 답한 AI끼리만 비교하고, 이름마다 GenRank의 그 질문으로 가는 링크를 달아요.

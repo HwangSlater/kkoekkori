@@ -17,4 +17,4 @@ export const PAGES = [
   { kinds: ['앱'], word: '앱', ask: '앱이나 프로그램 이름', hint: '투두메이트', eul: '을', pals: ['panda', 'cat'], first: /개인 일정|투두|명상|사진 편집|언어 학습|음악|노트 필기|전자책|메신저|드라마|지도|내비|번역기|가계부|날씨|운동|식단|아티클|데이팅|디자인 툴/ },
   { kinds: ['서비스'], word: '서비스', ask: '가게나 서비스 이름', hint: '런드리고', eul: '를', pals: ['seal', 'puppy'], first: /카페|캠핑|글램핑|숙소|펜션|리조트|야영장|미용실|바버샵|꽃집|사진|미술학원|체육관|타투|헬스장|고깃집|국밥|식당|맛집|웨딩홀|밀키트/ },
 ].map((p) => ({ ...p, ...KINDS[p.kinds[0]], word: p.word, kind: p.kinds[0], file: KINDS[p.kinds[0]].page }));
-export const menuOf = (p) => p.menu ?? p.kind, tabOf = (p) => p.tab ?? p.kind;
+export const menuOf = (p) => p.menu ?? p.kind;

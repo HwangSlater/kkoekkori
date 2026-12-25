@@ -44,6 +44,7 @@
   --r-tile: 22px;
   --r-pill: 999px;
   --tap: 54px;
+  --head: 84px; /* 고정된 머리의 높이와 숨 쉴 자리 */
   --shade: 0 4px 16px color-mix(in oklab, var(--c-text) 10%, transparent); --shade-ink: color-mix(in oklab, var(--c-text) 18%, transparent);
   /* 물결 테두리, 테이프, 형광펜. 그라데이션으로 그리면 처음 온 기기에서 셰이더를 만드느라 결과가 나올 때 멈춰서 그림으로 둔다. 색은 위의 --c-bg, --c-action(62%, 48%, 46%)과 같게 맞춘다 */
   --scallop: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='%23fff'><circle cx='11' cy='11' r='10.6'/><circle cx='11' cy='33' r='10.6'/><circle cx='33' cy='11' r='10.6'/><circle cx='33' cy='33' r='10.6'/></g></svg>");

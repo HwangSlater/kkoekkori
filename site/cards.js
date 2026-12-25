@@ -84,8 +84,9 @@ window.Cards = (() => {
   // 날짜와 AI 이름은 줄 끝에서 둘로 나뉘지 않게 붙인다
   const glue = (t) => t.replace(/(월|네이버|구글|AI) (?=\d+일|AI|개요|브리핑)/g, '$1\u00a0');
   // GenRank 의 그 질문으로 가는 링크
+  const FULL = 4, FLEETING = '10개 중 7개가 이렇게 한 주에만 나왔어요'; // 4주 치가 다 모인 종류의 이름을 세어 본 결과(이용 방법에 적은 것과 같다)
   const toQuestion = (slug, text) => { const a = make('a', text, 'link'); a.href = sourceOf({ slug }); a.target = '_blank'; a.rel = 'noopener'; return a; };
-  const askedAt = (d) => (sourceOf(d) ? toQuestion(d.slug, 'GenRank에서 이 질문 보기') : null);
+  const askedAt = (d) => (sourceOf(d) ? toQuestion(d.slug, 'GenRank.com에서 이 질문 보기') : null);
   const lines = (list, cls) => { const p = make('p', '', cls); p.append(...list.flatMap((t) => [make('span', glue(t)), ' '])); return p; };
   // 동물 하나. 이름은 곁에 글로 적거나 묶음(herd)이 대신 읽어 준다
   const GATHER_MS = 900, STEP_MS = 60; // 날짜마다 모이는 동물은 많으면 스물넷이라, 한꺼번에 그리지 않고 하나씩 불러 화면이 멈추지 않게 한다
@@ -114,12 +115,13 @@ window.Cards = (() => {
       }); card.append(row);
     }
     if (news.length) card.append(lines(news, 'found-next'));
+    if (sure && d.spots === 1 && d.seen?.length === 1 && d.span === FULL) card.append(lines(['AI 1곳에만 나온 이름은', FLEETING], 'found-next'));
     if (sure && mixed(d)) card.append(lines(['한국 영화와 일본 영화 질문에 모두 나왔어요.', '제목이 같은 다른 영화가 섞였을 수 있어요.'], 'found-next'));
     if (sourceOf(d)) { const p = make('p', '', 'found-link'); p.append(askedAt(d), ...(says.length ? [make('span', 'AI가 답한 그대로라 사실과 다를 수 있어요')] : [])); card.append(p); }
     const also = sure ? (d.also ?? []).filter(sourceOf) : [];
     if (also.length) {
       const box = make('details', '', 'found-also'), ul = make('ul'); box.append(make('summary', '다른 질문에서도 나왔어요'), ul);
-      ul.append(...also.map((q) => { const li = make('li'); li.append(toQuestion(q.slug, q.question), ' ', make('span', glue(`${namesOf(q.ais)}, 마지막 등장 ${dayText(q.on)}`))); return li; })); card.append(box);
+      ul.append(...also.map((q) => { const li = make('li'); li.append(toQuestion(q.slug, q.question), ' ', make('span', glue(`${namesOf(q.ais)}, ${dayText(q.on)}까지 나왔어요`))); return li; })); card.append(box);
     }
     // 글자가 같은 다른 것(가수 하루와 식당 하루, 건대의 하루와 진주의 하루)은 합쳐 세지 않고, 그쪽 결과로 갈 수 있게 한다
     const go = (k, text, cls) => { const b = make('button', text, cls); b.type = 'button'; b.dataset.act = 'sense'; b.dataset.sense = whichOf(k); return b; }, shops = kin.filter((k) => k.city);
@@ -151,5 +153,5 @@ window.Cards = (() => {
   const lettersText = (n) => (NUM[n] ? `${NUM[n]} 글자` : `${n}글자`);
   const sizeOf = (d) => `${lettersText(window.Secret.lettersOf(d.name).length)} ${window.KINDS[d.kind]?.word ?? '이름'}`;
 
-  return { ORDER, aiName, saysOf, askedAt, pet, crewOf, sizeOf, lettersText, batchim, eun, eul, ieyo, count, hid, stateText, passing, lines, whichOf, tagOf, kindName, foundText, dateText, fromText, certBody, certNo, certificate, caught, spot };
+  return { ORDER, aiName, saysOf, askedAt, toQuestion, pet, crewOf, sizeOf, lettersText, batchim, eun, eul, ieyo, count, hid, stateText, passing, lines, whichOf, tagOf, kindName, foundText, dateText, fromText, certBody, certNo, certificate, caught, spot };
 })();

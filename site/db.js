@@ -47,15 +47,19 @@ window.Db = (() => {
   // 다른 탭에서 올린 것을 덮어쓰지 않게 고치기 직전에 다시 읽는다
   const change = (work) => { work(read()); ups = Object.fromEntries(Object.entries(ups).filter(([, u]) => Date.now() - u.at < FRESH_MS)); try { localStorage.setItem(KEEP, JSON.stringify(ups)); } catch { /* 못 쓰면 기억만 */ } };
   // 새 주가 와서 결과가 달라져도 올린 것은 7일 동안 그대로 보이므로 내릴 수 있어야 한다
-  const upOf = (d) => { const u = read()[tidy(d.name)]; return u && Date.now() - u.at < FRESH_MS ? u : undefined; };
+  const upOf = (d) => { const u = read()[tidy(d.name)]; return u && !u.draft && Date.now() - u.at < FRESH_MS ? u : undefined; }; // draft: 보냈지만 답을 못 받은 것
   const sampleBrag = (d) => {
     const old = S.trend.find((x) => x.name === d.name), it = { name: d.name, spots: d.spots, people: (old?.people ?? 0) + 1, ago: 0 };
     S.trend = [it, ...S.trend.filter((x) => x !== old)].sort((a, b) => b.people - a.people); return { no: d.spots ? null : S.trend.length, people: it.people, pass: 'sample' };
   };
+  // 열쇠는 여기서 먼저 만들어 적어 두고 보낸다. 올라갔는데 응답만 끊겨도, 다시 누르면 같은 열쇠라 내 것으로 이어진다
+  const newPass = () => crypto.randomUUID?.() ?? [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const send = async (body, left = 2) => { try { return await rpc('brag', body); } catch (e) { if (e.say || e.status === 429 || left < 2) throw e; return send(body, left - 1); } };
   const brag = async (d) => {
-    const got = live ? await rpc('brag', { p_name: d.name }) : sampleBrag(d);
-    // 이미 올린 이름이면 서버가 열쇠를 다시 주지 않는다. 가지고 있던 것을 그대로 쓴다
-    const id = tidy(d.name); change((all) => { all[id] = { no: got.no, people: got.people, pass: got.pass ?? all[id]?.pass, at: Date.now() }; }); return ups[id];
+    const id = tidy(d.name); if (live && !read()[id]?.pass) change((all) => { all[id] = { pass: newPass(), at: Date.now(), draft: true }; });
+    const got = live ? await send({ p_name: d.name, p_pass: ups[id].pass }) : sampleBrag(d);
+    // 같은 접속 주소의 다른 기기가 먼저 올렸으면 열쇠가 비어 온다
+    change((all) => { all[id] = { no: got.no, people: got.people, pass: got.pass, at: Date.now() }; }); return ups[id];
   };
   const unbrag = async (d) => {
     const u = read()[tidy(d.name)];
