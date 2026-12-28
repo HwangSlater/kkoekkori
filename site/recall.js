@@ -15,10 +15,11 @@ window.Recall = (() => {
 
   const clear = () => { $('.recall')?.remove(); page.classList.remove('has-recall'); };
   const drop = (name) => write(read().filter((x) => !Db.same(x.name, name)));
-  // 결과를 본 이름을 맨 앞에 적어 둔다. 직접 적은 이름(own)이 있으면 추천에서 눌러 본 이름은 적지 않는다. 적어 두었으면 true
+  // 결과를 본 이름을 맨 앞에 적어 둔다. 직접 적은 이름(own)이 있으면 추천에서 눌러 본 이름은 적지 않는다. 받은 링크로 본 이름(own 이 null)은 적어 둔 적이 있을 때만 적는다. 적어 두었으면 true
   const keep = (d, own) => {
     clear(); const list = read(), old = list.find((x) => Db.same(x.name, d.name)); if (old) drop(d.name);
     if (d.notMine) return false; // 다른 뜻으로 나온 이름은 다시 찾아도 틀린 소식이 된다
+    if (own === null && !old) return false;
     if (own || old || !list.some((x) => x.own)) write([{ name: d.name, spots: d.spots, own: Boolean(own || old?.own), at: Date.now() }, ...read()]);
     return read().some((x) => Db.same(x.name, d.name));
   };
@@ -52,5 +53,5 @@ window.Recall = (() => {
     const moved = seen.find((x) => x.check && x.check.spots !== x.spots), one = moved ?? seen[0]; $('[data-recall]').replaceChildren(bubble(one.name, news(one, one.check)));
   };
   greet();
-  return { keep };
+  return { keep, forget: () => write([]) };
 })();

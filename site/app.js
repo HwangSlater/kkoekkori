@@ -4,7 +4,7 @@
   const LONG = 12, CLIP = 20; // 제목 글씨를 줄이는 글자 수, 이름 뒤를 자르는 글자 수
   const EXAMPLES = 3; // 안 나온 이름에 보기로 보여 주는 질문 수
   const DOCS = 4; // 이름이 같은 위키백과 문서를 보여 줄 만큼
-  const { page, $, $$, calm, toast, again, button, wrong, TOO_LONG } = window.Shell;
+  const { page, $, $$, calm, toast, again, button, plain, wrong, TOO_LONG } = window.Shell;
 
   const SEEK_MS = calm ? 700 : 3300, AGAIN_MS = calm ? 400 : 1700; // 여섯이 한 바퀴 뒤지고 돌아오는 시간. 이어서 찾을 때는 빨리 돈다(scene.css 의 --lap)
   const HINT_MS = 3200;                // 적는 칸의 보기가 바뀌는 간격
@@ -18,7 +18,7 @@
   { const h = $('h1'), text = h.textContent; h.setAttribute('aria-label', text); h.replaceChildren(...text.split(' ').flatMap((word, w, all) => { const at = all.slice(0, w).join('').length, box = make('span', '', 'word'); box.append(...[...word].map((c, i) => { const s = make('span', c); s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', at + i); return s; })); return [box, ' ']; })); }
 
   // ── 흐름 ───────────────────────────────────────────────
-  let turn = 0, busy = 0, now = null, last = null, own = false, half = null, shownFor = ''; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지, 찾다가 뒤로 간 이름
+  let turn = 0, busy = 0, now = null, last = null, own = false, half = null, shownFor = ''; // 지금 보는 결과, 앞으로 가기로 다시 볼 결과, 직접 적은 이름인지(받은 링크나 다시 연 결과는 null), 찾다가 뒤로 간 이름
   const NEAR = ['near', ...ORDER.map((_, j) => `n${j}`)], away = () => ORDER.forEach((k) => $(`.a-${k}`).classList.remove(...NEAR)); // 꾀꼬리 곁에 돋보기를 들고 온 친구를 제자리로
   const HERE = 'kko-result', NEARBY = 'kko-from'; // 결과를 볼 때 방문 기록에 남기는 표시. HERE 에서 뒤로 가면 사이트를 나가지 않고 첫 화면으로, NEARBY(이 사이트의 다른 쪽에서 온 결과)에서 뒤로 가면 그 쪽으로 간다
   const mark = () => history.state?.at, seen = () => history.state?.what, note = (at, what) => [{ at, what }, '']; // what: 그때 찾은 [이름, 종류와 지역, 「아니에요」를 눌렀는지]. 새로 고치거나 앞으로 가도 그 결과로 돌아온다
@@ -88,7 +88,7 @@
     // 제목과 카드를 먼저 그리고 그 아래는 다음 장면에 더한다. 한꺼번에 그리면 느린 휴대폰에서 화면이 멈춘다
     requestAnimationFrame(() => setTimeout(() => {
       if (now !== d) return; if (!unsure) box.append(boast(d), people(safe, d.unchecked));
-      if (safe) box.append(asked(d)); if (kept) box.append(lines(['이 이름은 이 기기에 적어 뒀어요.', '나중에 다시 오면 그사이 달라졌는지 알려 드릴게요.'], 'kept'));
+      if (safe) box.append(asked(d)); if (kept) { const p = lines(['이 이름은 이 기기에 적어 뒀어요.', '나중에 다시 오면 그사이 달라졌는지 알려 드릴게요.'], 'kept'); p.append(button('적어 둔 이름 모두 지우기', 'link', 'forget')); box.append(p); }
       Trend.next($('.next-list'), d.name, d.kind, d.spots);
     }));
     const crew = safe ? [] : crewOf(d); // 꾀꼬리 곁으로 오는 친구들: 이 이름을 추천한 AI
@@ -137,7 +137,7 @@
   // 되돌리는 일은 조금 뒤에 끝난다. 그 전에 새로 찾으면 뒤늦은 popstate 가 새 결과를 지우므로, 끝날 때까지 seek 이 기다린다
   let leaving = null;
   const leave = () => { home(); if (mark() === NEARBY) history.replaceState(null, ''); if (mark() !== HERE || leaving) return; leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); };
-  addEventListener('popstate', () => { if (mark() !== HERE) { home(); if (mark() === NEARBY) history.replaceState(null, ''); } else if (page.dataset.state === 'home') { const k = seen(); if (half) seek(...half); else if (last && shownFor === String(k)) { show(last); top(); } else seek(k[0], false, k[1], true, k[2]); } });
+  addEventListener('popstate', () => { if (mark() !== HERE) { home(); if (mark() === NEARBY) history.replaceState(null, ''); } else if (page.dataset.state === 'home') { const k = seen(); if (half) seek(...half); else if (last && shownFor === String(k)) { show(last); top(); } else seek(k[0], null, k[1], true, k[2]); } });
 
   // ── 이름 적는 칸 ───────────────────────────────────────
   $$('.ask').forEach((f) => {
@@ -145,7 +145,7 @@
     const say = (text) => { hint.textContent = text; box.setAttribute('aria-invalid', 'true'); again(f, 'nudge'); box.focus(); };
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); if (busy && busy === turn) return; // 빨리 두 번 누르면 두 번째는 넘긴다
-      const v = box.value.trim().normalize('NFC');
+      const v = plain(box.value);
       if (wrong(v)) { say(wrong(v)); return; }
       if (!Db.live && !(await Db.look(v))) { say(TRIAL); return; }
       hint.textContent = ''; box.removeAttribute('aria-invalid'); box.blur(); box.value = '';
@@ -166,6 +166,7 @@
     no: () => { const [name, sense] = seen(), what = [name, sense, true]; history.replaceState(...note(mark(), what)); shownFor = String(what); show(notMine(now)); top(); },
     brag: () => post((d) => Db.brag(d), '올라갔는지 확인하지 못했어요. 다시 눌러 주세요'),
     wiki: askWiki,
+    forget: () => { Recall.forget(); own = null; $('.kept').remove(); $('.verdict').focus({ preventScroll: true }); toast('이 기기에 적어 둔 이름을 모두 지웠어요'); },
     sense: (b) => seek(now.name, false, b.dataset.sense),
     unbrag: () => post((d) => Db.unbrag(d), '내리지 못했어요. 잠시 후 다시 눌러 주세요'),
   };
@@ -203,10 +204,10 @@
   // 이름이 붙은 주소로 오면 결과부터 보인다. 이름은 서버로 가지 않게 # 뒤에 둔다
   // 글자가 같은 것이 여럿일 때 고른 종류와 지역은 &in= 뒤에, 「아니에요」를 누른 결과에는 &not 이 붙어 온다
   // 이 사이트의 다른 쪽에서 왔으면(near) 뒤로 한 번에 그 쪽으로 돌아가게 방문 기록을 더하지 않는다
-  const back = (near) => { let name = '', sense = ''; if (location.hash.length < 2) return; const hash = location.hash.slice(1), not = hash.endsWith('&not'); try { [name, sense = ''] = hash.replace(/&not$/, '').split('&in=').map(decodeURIComponent); } catch { /* 망가진 주소는 첫 화면 */ } name = name.trim().normalize('NFC'); const no = wrong(name);
-    if (name && no === TOO_LONG) { history.replaceState(null, '', location.pathname); fail(name, no); } else if (!no) { history.replaceState(null, '', location.pathname); seek(name, false, Db.senseOf(sense) ? sense : '', near, not); } };
+  const back = (near) => { let name = '', sense = ''; if (location.hash.length < 2) return; const hash = location.hash.slice(1), not = hash.endsWith('&not'); try { [name, sense = ''] = hash.replace(/&not$/, '').split('&in=').map(decodeURIComponent); } catch { /* 망가진 주소는 첫 화면 */ } name = plain(name); const no = wrong(name);
+    if (name && no === TOO_LONG) { history.replaceState(null, '', location.pathname); fail(name, no); } else if (!no) { history.replaceState(null, '', location.pathname); seek(name, near ? false : null, Db.senseOf(sense) ? sense : '', near, not); } };
   // 결과를 보다가 새로 고쳤거나, 다른 쪽에 갔다가 뒤로 왔으면 보던 이름을 다시 찾는다. 주소를 새로 적어 열었으면 첫 화면부터
   const reborn = performance.getEntriesByType('navigation')[0]?.type !== 'navigate', kept = reborn && [HERE, NEARBY].includes(mark()) && location.hash.length < 2 && seen();
-  if (kept) seek(kept[0], false, kept[1], true, kept[2]); else { if (location.hash.length < 2) history.replaceState(null, ''); back(document.referrer.startsWith(`${location.origin}/`)); }
+  if (kept) seek(kept[0], null, kept[1], true, kept[2]); else { if (location.hash.length < 2) history.replaceState(null, ''); back(document.referrer.startsWith(`${location.origin}/`)); }
   addEventListener('hashchange', () => back(false)); window.Early.done();
 })();

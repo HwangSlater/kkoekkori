@@ -43,9 +43,9 @@ window.Db = (() => {
   // 자랑하기: 고른 결과만 이름 그대로 올린다. 서버가 다시 찾아보고 적으므로 화면에서 꾸며 보낼 수 없다. 결과: { no, people }
   // 내릴 때 쓸 열쇠(pass)는 이 기기에만 둔다. 저장소를 못 쓰는 브라우저에서는 이 쪽을 닫을 때까지만 기억한다
   const KEEP = 'kko-up', FRESH_MS = 7 * 24 * 3600 * 1000;
-  let ups = {}; const read = () => { try { const kept = localStorage.getItem(KEEP); if (kept) ups = JSON.parse(kept); } catch { /* 못 읽으면 기억하던 것 */ } return ups; };
+  let ups = {}; const read = () => { try { const kept = localStorage.getItem(KEEP); const all = JSON.parse(kept); if (all && typeof all === 'object') ups = all; } catch { /* 못 읽으면 기억하던 것 */ } return ups; };
   // 다른 탭에서 올린 것을 덮어쓰지 않게 고치기 직전에 다시 읽는다
-  const change = (work) => { work(read()); ups = Object.fromEntries(Object.entries(ups).filter(([, u]) => Date.now() - u.at < FRESH_MS)); try { localStorage.setItem(KEEP, JSON.stringify(ups)); } catch { /* 못 쓰면 기억만 */ } };
+  const change = (work) => { work(read()); ups = Object.fromEntries(Object.entries(ups).filter(([, u]) => Date.now() - u?.at < FRESH_MS)); try { localStorage.setItem(KEEP, JSON.stringify(ups)); } catch { /* 못 쓰면 기억만 */ } };
   // 새 주가 와서 결과가 달라져도 올린 것은 7일 동안 그대로 보이므로 내릴 수 있어야 한다
   const upOf = (d) => { const u = read()[tidy(d.name)]; return u && !u.draft && Date.now() - u.at < FRESH_MS ? u : undefined; }; // draft: 보냈지만 답을 못 받은 것
   const sampleBrag = (d) => {
@@ -54,7 +54,7 @@ window.Db = (() => {
   };
   // 열쇠는 여기서 먼저 만들어 적어 두고 보낸다. 올라갔는데 응답만 끊겨도, 다시 누르면 같은 열쇠라 내 것으로 이어진다
   const newPass = () => crypto.randomUUID?.() ?? [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
-  const send = async (body, left = 2) => { try { return await rpc('brag', body); } catch (e) { if (e.say || e.status === 429 || left < 2) throw e; return send(body, left - 1); } };
+  const send = async (body, left = 2) => { try { return await rpc('brag', body); } catch (e) { if ((e.say && e.status < 500) || e.status === 429 || left < 2) throw e; return send(body, left - 1); } };
   const brag = async (d) => {
     const id = tidy(d.name); if (live && !read()[id]?.pass) change((all) => { all[id] = { pass: newPass(), at: Date.now(), draft: true }; });
     const got = live ? await send({ p_name: d.name, p_pass: ups[id].pass }) : sampleBrag(d);

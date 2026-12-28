@@ -10,6 +10,8 @@ const API = process.env.GENRANK_API ?? 'https://www.genrank.com/api/v2'; // lint
 const BATCH = 25, PAGE = 200, WAIT_MS = 60000, SPARE = 20, TRIES = 4, SECOND = 1000, WEEK_MS = 7 * 86400 * SECOND, NOT_FOUND = 404;
 const AI = [['GPT', 'ChatGPT'], ['Claude', 'Claude'], ['Gemini', 'Gemini'], ['Google AI Ov', '구글'], ['Naver AI Tab', '네이버탭'], ['Naver AI Br', '네이버브리핑']];
 
+const PLAIN = /^[a-z0-9-]+$/; // 질문과 지역의 주소는 파일 이름이 되므로 영문, 숫자, 줄표만 받는다
+
 const args = process.argv.slice(2), span = Number(args.find((a) => a.startsWith('--weeks='))?.split('=')[1] ?? 1);
 const [keyFile, dir, ...only] = args.filter((a) => !a.startsWith('--'));
 if (!keyFile || !dir || !(span >= 1)) { console.error('사용: node scripts/fetch_answers.mjs <API 키 파일> <저장할 폴더> [--weeks=4] [종류 …]'); process.exit(1); }
@@ -44,11 +46,11 @@ const questions = async (cat) => {
   if (lists[cat]) return lists[cat];
   const all = [];
   for (;;) { const { questions: page } = await get(`/categories/${cat}/questions`, { limit: PAGE, offset: all.length }); all.push(...page); if (page.length < PAGE) break; }
-  return (lists[cat] = all.map(({ slug, status }) => ({ slug, status })));
+  return (lists[cat] = all.map(({ slug, status }) => ({ slug, status })).filter((q) => PLAIN.test(q.slug)));
 };
 const slugsOf = async ({ from = [], match, skip, regions, also = [] }) => { // also: 다른 분류에 있지만 이 종류를 묻는 질문
   if (regions) {
-    lists.regions ??= (await get('/regions')).regions.map(({ slug, leaves }) => ({ slug, leaves }));
+    lists.regions ??= (await get('/regions')).regions.map(({ slug, leaves }) => ({ slug, leaves })).filter((r) => PLAIN.test(r.slug));
     return [...regions.flatMap((leaf) => lists.regions.flatMap((r) => r.leaves.filter((l) => l.key === leaf).map((l) => {
       const slug = `${leaf}--${r.slug}`; depth[slug] = l.weeks_measured; return slug;
     }))), ...also];
@@ -75,7 +77,7 @@ const runs = []; for (const scope of scopes) runs.push(...(await get('/runs', { 
 const week = [...new Set(runs.map(day))].sort().reverse().find((w) => scopes.every((s) => runs.some((r) => day(r) === w && r.scope === s && r.status === 'completed')));
 if (!week) throw new Error('측정이 끝난 주가 없어요');
 const weeks = Array.from({ length: span }, (_, n) => new Date(Date.parse(week) - n * WEEK_MS).toISOString().slice(0, 10));
-const fileOf = (w, slug) => join(dir, w, `${slug}.json`), saved = (w, slug) => existsSync(fileOf(w, slug));
+const fileOf = (w, slug) => { if (!PLAIN.test(slug)) throw new Error('질문 주소가 이상해서 저장하지 않았어요'); return join(dir, w, `${slug}.json`); }, saved = (w, slug) => existsSync(fileOf(w, slug));
 // 쓰다가 끊겨도 반쪽 파일이 남지 않게 다 쓴 뒤에 제 이름을 붙인다
 const write = (file, body) => { writeFileSync(`${file}.part`, JSON.stringify(body)); renameSync(`${file}.part`, file); };
 const save = (w, slug, body) => write(fileOf(w, slug), body);
@@ -85,7 +87,7 @@ const latest = async (todo) => {
   for (let i = 0; i < todo.length; i += BATCH) {
     const part = todo.slice(i, i + BATCH); spend(part.length);
     const { results } = await get('/questions/results', { slugs: part.join(',') });
-    results.forEach((r) => { if (r.week_start && day(r) === week) save(week, r.question.slug, r); });
+    results.forEach((r) => { if (r.week_start && day(r) === week && part.includes(r.question.slug)) save(week, r.question.slug, r); });
     console.log(`  ${Math.min(i + BATCH, todo.length)} / ${todo.length}, 남은 양 ${left}`);
   }
 };

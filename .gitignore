@@ -4,5 +4,6 @@
 .env*
 # 이 컴퓨터에만 두는 작업 기록. README 그림만 올린다
 /.claude/
+/.cursor/
 /docs/*
 !/docs/images/

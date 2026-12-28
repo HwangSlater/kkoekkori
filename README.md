@@ -125,7 +125,7 @@ node scripts/serve.mjs    # http://localhost:8000
 
 내 답변 자료로 돌리려면 [GenRank API 키](https://www.genrank.com/api-key)와 [Supabase](https://supabase.com) 프로젝트가 필요해요.
 
-1. `supabase/migrations/`의 SQL을 이름 순서대로 Supabase SQL Editor에서 실행해요. 올리지 못하게 할 말은 `select private.block('정규식')`으로 더해요. `site/config.js`에 내 프로젝트 주소와 공개 키(publishable key)를, `site/vercel.json`의 `connect-src`에 같은 주소를 적어요.
+1. `supabase/migrations/`의 SQL을 이름 순서대로 Supabase SQL Editor에서 실행해요. 올리지 못하게 할 말은 `select private.block('정규식')`으로 더해요. 내 주소로 배포한 뒤 `update private.settings set sites = '{https://내-주소}'`를 실행하면 다른 사이트에서는 이름을 올리지 못해요. `site/config.js`에 내 프로젝트 주소와 공개 키(publishable key)를, `site/vercel.json`의 `connect-src`에 같은 주소를 적어요.
 2. 답변을 받아요. 질문마다 저장해서, 끊기거나 하루 한도가 차면 같은 명령으로 이어 받아요. 종류를 적으면 그것만, `--weeks=4`를 붙이면 지난 주들까지 받아요.
    ```bash
    node scripts/fetch_answers.mjs <API 키 파일> <저장할 폴더> --weeks=4 책 영화 음악 섬 카페 맛집

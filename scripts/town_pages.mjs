@@ -3,14 +3,14 @@ import { count, korean, landing, moreLinks } from './page_frame.mjs';
 
 // 지역 질문의 주소 끝에는 지역이 붙어 있다(places-cafes--busan-seomyeon)
 export const townOf = (slug) => slug.split('--')[1];
-const TOWN_KINDS = ['카페', '맛집'], NEAR = 8, TOPS = 3, PLAIN = /^[a-z0-9-]+$/; // 지역 이름은 파일 이름이 되므로 영문, 숫자, 줄표만 받는다
+const TOWN_KINDS = ['카페', '맛집'], NEAR = 8, TOPS = 3, PLAIN = /^[a-z0-9-]+$/, NAME = /^[가-힣A-Za-z0-9·]+$/; // 지역 주소는 파일 이름이 되고 지역 이름은 쪽에 그대로 들어가므로 정해진 글자만 받는다
 // 이 도시들은 동네를 가리지 않고 한 도시로 묶어 센다(supabase 의 private.city_name 과 같다)
 const CITIES = { seoul: '서울', busan: '부산', daegu: '대구', incheon: '인천', gwangju: '광주', daejeon: '대전' };
 
 // factsOf 는 답을 세는 함수, items 는 질문 목록을 그리는 함수, until 은 언제까지의 답인지 적는 함수, open 은 질문 목록의 안내, kinds 는 이어서 볼 종류의 [주소, 이름]
 export const townPages = (weeks, { factsOf, items, until, open, kinds }) => {
   const townRows = weeks.flatMap((w) => w.rows).filter((r) => TOWN_KINDS.includes(r.kind) && PLAIN.test(townOf(r.slug) ?? ''));
-  const towns = [...new Map(townRows.map((r) => [townOf(r.slug), r.question.split(' ')[0]]))].map(([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  const towns = [...new Map(townRows.map((r) => [townOf(r.slug), r.question.split(' ')[0]]))].map(([slug, name]) => ({ slug, name })).filter((t) => NAME.test(t.name)).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
   const townPage = (t) => {
     const only = (r) => townOf(r.slug) === t.slug, f = factsOf({ kinds: TOWN_KINDS, only }), city = t.slug.split('-')[0], [cafe, food] = TOWN_KINDS.map((k) => factsOf({ kinds: [k], only }));
     // 같은 도시의 지역을 먼저, 나머지는 가나다순으로 다음 지역들

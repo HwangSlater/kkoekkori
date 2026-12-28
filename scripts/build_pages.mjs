@@ -71,7 +71,7 @@ const regionList = (all) => {
   for (const q of questions) { const [, place, , type] = q.text.match(/^(.+?) ((\S+식) )?(?:맛집|카페) 추천해 줘$/) ?? [, q.text]; if (!rows.has(place)) rows.set(place, []); rows.get(place).push({ q, type }); }
   const order = [...rows].sort(([a], [b]) => a.localeCompare(b, 'ko'));
   if (order.every(([, list]) => list.length === 1)) return `<ul class="asked-list is-places">\n${order.map(([place, [{ q }]]) => `        <li>${link(q, place, q.text)}</li>`).join('\n')}\n      </ul>`;
-  return folded(order, REGIONS, '지역', (rows) => `<ul class="asked-list is-regions">\n${rows.map(([place, list]) => `        <li><b><a href="town/${townOf(list[0].q.slug)}.html">${html(place)}</a></b><span>${list.map(({ q, type }) => link(q, type ?? '전체', q.text)).join('')}</span></li>`).join('\n')}\n      </ul>`);
+  return folded(order, REGIONS, '지역', (rows) => `<ul class="asked-list is-regions">\n${rows.map(([place, list]) => `        <li><b><a href="town/${html(townOf(list[0].q.slug))}.html">${html(place)}</a></b><span>${list.map(({ q, type }) => link(q, type ?? '전체', q.text)).join('')}</span></li>`).join('\n')}\n      </ul>`);
 };
 
 // ── 쪽 ──────────────────────────────────────────────────

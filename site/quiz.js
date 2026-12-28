@@ -118,7 +118,7 @@
     if (!location.hash) { ask(); return; }
     const mine = ++turn, it = open(location.hash.slice(1)); if (!it) { lost(); return; }
     const found = await Promise.race([Db.look(it.name, it.sense).catch(() => null), new Promise((r) => { setTimeout(r, WAIT_MS, null); })]);
-    if (mine !== turn) return; box.removeAttribute('aria-busy'); play(it, found && it.notMine ? { ...found, name: it.name, spots: 0, kind: null, says: [], line: null } : found);
+    if (mine !== turn) return; box.removeAttribute('aria-busy'); play(it, found?.sure === false && it.notMine ? { ...found, name: it.name, spots: 0, kind: null, says: [], line: null } : found);
   };
   start(); addEventListener('hashchange', start);
 })();

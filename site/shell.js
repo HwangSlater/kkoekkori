@@ -21,6 +21,7 @@ window.Shell = (() => {
   const VAGUE = new RegExp(`^(?!인생(?:게임|술집)$)(?:(?:${MORE})+(?:${WHAT})|현지인|맛집|카페|영화|드라마|책|노래|음악|게임|여행지)?(?:추천)?$`); // 섬, 앱처럼 짧은 말 하나와 광주식당, 인생게임, 인생술집 같은 말은 진짜 이름이라 그대로 찾는다
   // 맥에서 복사한 이름은 자모가 풀려 있어 칸에서 세면 글자 수가 두세 배다. 칸에서는 자르지 않고, 합친 글자로 센다
   const LONGEST = 40, TOO_LONG = `이름은 ${LONGEST}자까지 찾을 수 있어요`; $$('input[name=q]').forEach((q) => q.removeAttribute('maxlength'));
+  const plain = (s) => s.replace(/\p{C}/gu, '').trim().normalize('NFC'); // 보이지 않는 글자(글자 방향을 뒤집는 것도)를 뺀다
   const wrong = (name) => (!name ? '이름을 입력해 주세요' : [...name].length > LONGEST ? TOO_LONG : /^[\sㄱ-ㅎㅏ-ㅣ]+$/.test(name) ? '자음이나 모음만으로는 찾을 수 없어요' : PHONE.test(name) ? '전화번호 대신 이름을 입력해 주세요' : VAGUE.test(name.replace(/\s/g, '')) ? '종류 말고 이름 하나를 입력해 주세요. 예: 성심당' : '');
   const to = (path) => new URL(path, $('.brand').href).href; // 지역별 쪽은 폴더 안에 있어서 첫 페이지를 기준으로 주소를 만든다
 
@@ -45,5 +46,5 @@ window.Shell = (() => {
     };
     setTimeout(() => requestAnimationFrame(see), WAIT_MS);
   }
-  return { page, $, $$, calm, toast, again, button, to, wrong, TOO_LONG };
+  return { page, $, $$, calm, toast, again, button, to, plain, wrong, TOO_LONG };
 })();

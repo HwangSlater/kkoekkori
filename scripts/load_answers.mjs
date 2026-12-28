@@ -15,11 +15,12 @@ if (!statSync(source, { throwIfNoEntry: false })?.isDirectory()) { console.error
 
 const env = Object.fromEntries(readFileSync(keyFile, 'utf8').split(/\r?\n/).map((l) => l.match(/^\s*(\w+)\s*=\s*(.*?)\s*$/)).filter(Boolean).map((m) => [m[1], m[2]]));
 if (!env.URL || !env.SECRET_KEY) { console.error('키 파일에 URL 과 SECRET_KEY 를 적어 주세요'); process.exit(1); }
+{ const to = new URL(env.URL); if (to.protocol !== 'https:' && to.hostname !== 'localhost') { console.error('비밀 키를 보내므로 URL 은 https 로 시작해야 해요'); process.exit(1); } }
 
 const rpc = async (name, body, wait = WAIT_MS) => {
   const headers = { apikey: env.SECRET_KEY, 'Content-Type': 'application/json' };
   if (env.SECRET_KEY.startsWith('eyJ')) headers.Authorization = `Bearer ${env.SECRET_KEY}`; // 예전 꼴의 키
-  const res = await fetch(`${env.URL.replace(/\/+$/, '')}/rest/v1/rpc/${name}`, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(wait) });
+  const res = await fetch(`${env.URL.replace(/\/+$/, '')}/rest/v1/rpc/${name}`, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.timeout(wait) }); // 다른 주소로 넘기면 키가 따라가므로 멈춘다
   if (!res.ok) throw new Error(`${name} ${res.status} ${(await res.text()).slice(0, 200)}`);
   return res.json();
 };
