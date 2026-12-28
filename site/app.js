@@ -1,8 +1,8 @@
 // 첫 페이지의 흐름: 적기 → 찾기 → 결과 → 다른 것 찾기
 (() => {
-  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, tagOf, kindName: nameOf, toQuestion } = window.Cards, { Db, Share, SAMPLE, Trend, Life, Recall, Wiki, KINDS } = window;
+  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, tagOf, kindName: nameOf, toQuestion } = window.Cards, { Db, Share, Trend, Life, Recall, Wiki, KINDS } = window;
   const LONG = 12, CLIP = 20; // 제목 글씨를 줄이는 글자 수, 이름 뒤를 자르는 글자 수
-  const EXAMPLES = 3; // 안 나온 이름에 보기로 보여 주는 질문 수
+  const EXAMPLES = [['books-fiction-best-general', '한국 현대 소설 추천해 줘'], ['travel-islands-best-general', '국내 섬 여행지 추천해 줘'], ['film-japanese-best-general', '잔잔하고 따뜻한 일본 영화 추천해 줘']]; // 안 나온 이름에 보기로 보여 주는 GenRank 질문
   const DOCS = 4; // 이름이 같은 위키백과 문서를 보여 줄 만큼
   const { page, $, $$, calm, toast, again, button, plain, wrong, TOO_LONG } = window.Shell;
 
@@ -60,7 +60,7 @@
   // ── 안 나온 이름은 어디에서 찾았는지: 종류마다 물어본 질문을 모아 둔 쪽으로 ──
   const asked = (d) => {
     const box = make('details', '', 'asked'), row = make('p', '', 'asked-kinds'), examples = make('p', '', 'asked-examples'), pages = new Map();
-    examples.append(...Object.values(SAMPLE.names).filter((x) => x.slug).slice(0, EXAMPLES).map((x) => toQuestion(x.slug, x.question)));
+    examples.append(...EXAMPLES.map(([slug, text]) => toQuestion(slug, text)));
     Object.entries(KINDS).filter(([, v]) => v.page).forEach(([k, v]) => { const at = pages.get(v.page) ?? { name: v.menu ?? k, asked: 0 }; at.asked += d.checked?.[k]?.[0] ?? 0; pages.set(v.page, at); });
     const rest = d.asked - [...pages.values()].reduce((n, p) => n + p.asked, 0); // 종류별 쪽이 없는 인물과 그 밖의 질문
     row.append(...[...pages].map(([page, { name, asked }]) => { const a = make('a', name, 'plain'); if (asked) a.append(' ', make('span', `${count(asked)}개`)); a.href = page; return a; }), ...(rest > 0 ? [make('span', `인물 등 ${count(rest)}개`, 'asked-rest')] : []));
@@ -182,8 +182,8 @@
   // ── 찾아볼 만한 이름 ───────────────────────────────────
   const rail = $('.rail'); rail.append(...Db.known.map((k) => spot(k, Db.kindOf(k))));
 
-  // 증서 소개: 「승봉도」로 만든 견본
-  { const name = '승봉도', { week, span, names } = SAMPLE; certificate($('.proof-cert'), { name, week, span, ...names[name] }); }
+  // 증서 소개: 아직 안 나온 이름으로 만든 증서. 이름과 날짜는 새 답을 넣을 때마다 build_pages.mjs 가 첫 화면에 적는다
+  { const el = $('.proof-cert'), { name, week, span, asked } = el.dataset; certificate(el, { name, week, span: +span, asked: +asked, spots: 0 }); }
 
   // ── 보일 때 한 번 움직이기 ─────────────────────────────
   if (!calm && 'IntersectionObserver' in window) {

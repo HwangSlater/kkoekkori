@@ -1,7 +1,9 @@
-// 이름 찾기와 다른 사람들 소식. Supabase 주소가 있으면 거기서, 없으면 체험판 자료(data.js)에서 가져온다
+// 이름 찾기와 다른 사람들 소식. GenRank API 로 받은 답변을 넣어 둔 Supabase 에 찾을 때마다 물어본다. DB 주소를 비운 체험판만 trial.js 에서 가져온다
 window.Db = (() => {
-  const { url, key } = window.KKO_DB, S = window.SAMPLE;
+  const { url, key } = window.KKO_DB;
+  const PICKS = { 승봉도: '섬', '쇼코의 미소': '책', 굴업도: '섬', '퍼펙트 데이즈': '영화', 학림다방: '카페', 이재모피자: '맛집', 실리카겔: '음악' }; // 첫 화면에서 찾아보라고 권하는 이름. 결과는 여기 적지 않고 누를 때 찾는다
   const live = Boolean(url && key), WAIT_MS = 8000, EXTRA_MS = 3000, TRIES = 3; // 결과를 기다리는 시간, 없어도 되는 것(비슷한 이름)을 기다리는 시간, 서버가 끊었을 때 묻는 횟수
+  let S; const trial = live ? null : new Promise((done, fail) => { const s = document.createElement('script'); s.src = '/trial.js'; s.onload = () => { S = window.TRIAL; done(); }; s.onerror = fail; document.head.append(s); });
 
   const rpc = async (name, body = {}, ms = WAIT_MS) => {
     const res = await fetch(`${url}/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json', ...(key.startsWith('eyJ') && { Authorization: `Bearer ${key}` }) }, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
@@ -26,7 +28,7 @@ window.Db = (() => {
   };
   const look = async (name, sense) => {
     if (live) { const d = await ask(name, sense); return d.spots && !d.line ? inOtherWords(d, sense) : d; }
-    const hit = inSample(name);
+    await trial; const hit = inSample(name);
     return hit ? { name: hit, week: S.week, span: S.span, sure: true, ...S.names[hit] } : null;
   };
   // 답에 없는 표기로 찾았을 때, 비슷하게 읽히는 이름이 있는지 본다(타이거 제이케이 → Tiger JK). 없으면 null, 못 물어봤으면 undefined
@@ -67,7 +69,7 @@ window.Db = (() => {
     change((all) => { delete all[tidy(d.name)]; });
   };
   // 최근에 많이 올라온 순서. 결과: [{ name, spots, people, ago(초) }]
-  const trend = async () => (live ? rpc('trend') : S.trend.map((x) => ({ spots: S.names[x.name].spots, ...x })));
-  if (!live) { const p = document.createElement('p'); p.className = 'foot-sample'; p.textContent = `체험판이라 이름 ${Object.keys(S.names).length}개만 찾을 수 있어요. 실시간 현황도 예시예요.`; document.querySelector('.site-foot, footer')?.append(p); }
-  return { live, same, senseOf, look, alike, brag, unbrag, upOf, trend, known: Object.keys(S.names), kindOf: (n) => S.names[n]?.kind };
+  const trend = async () => { if (live) return rpc('trend'); await trial; return S.trend.map((x) => ({ spots: S.names[x.name].spots, ...x })); };
+  if (!live) { const p = document.createElement('p'); p.className = 'foot-sample'; p.textContent = `체험판이라 이름 ${Object.keys(PICKS).length}개만 찾을 수 있어요. 실시간 현황도 예시예요.`; document.querySelector('.site-foot, footer')?.append(p); }
+  return { live, same, senseOf, look, alike, brag, unbrag, upOf, trend, known: Object.keys(PICKS), kindOf: (n) => PICKS[n] };
 })();

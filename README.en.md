@@ -27,18 +27,27 @@ We look for it in what six AI services recommended recently and show you what th
 
 ## Before everyone knows about it
 
-People ask AI where to go and what to read. Sooner or later, the café only you knew about shows up as a "trending spot".
+People ask AI where to go and what to read. Sooner or later, the café only you knew about shows up as a "trending spot". *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is your favourite thing, and the six animals in detective coats are the AI services. You don't check to get famous. You check **to be glad nobody found it**.
 
-*Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is your favourite thing, and the six animals in detective coats are the AI services. You don't check to get famous. You check **to be glad nobody found it**.
-
-Open it when
-
-- you're about to post your favourite café and wonder if AI already recommends it
-- you wonder whether the band you've been listening to is still yours
-- you want somewhere few people know. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them. See the [islands and mountains still in hiding](https://kkoekkori.vercel.app/islands)
-- you and a friend want to see who knows the better-hidden name
+- Before you post your favourite café, check whether AI already recommends it
+- Pick a place few people know. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
+- Send a friend a link with the name masked and let them guess, or play [today's puzzle](https://kkoekkori.vercel.app/quiz)
+- Come back later and the oriole tells you whether the names you looked up have been found since
 
 ## What you get
+
+Real results from the answers of the four weeks up to December 20, 2026.
+
+| Name | Recommended by | Result | Question on GenRank |
+| --- | --- | --- | --- |
+| Seungbongdo (승봉도), an island | 0 of 6 | Still hidden. You get a certificate | in none of the answers to 1,378 questions |
+| Gureopdo (굴업도), an island | 1 of 6 | Barely spotted, then hidden again on December 20 | [Recommend an island trip in Korea](https://www.genrank.com/ko-kr/q/travel-islands-best-general) |
+| *일의 기쁨과 슬픔*, a book | 3 of 6 | First spotted on December 20 | [Recommend an easy read for someone who rarely reads](https://www.genrank.com/ko-kr/q/books-best-general-2) |
+| *House of Hummingbird* (벌새), a film | 6 of 6 | Widely spotted, in all four weeks | [Recommend Korean indie films](https://www.genrank.com/ko-kr/q/film-indie-best-general-2) |
+
+AI gives a different answer to the same question each week. Of the names only one AI service recommended, 74% turned up in just one of the four weeks. So we search up to four weeks, not one.
+
+This is how it looks on a phone.
 
 <table>
 <tr>
@@ -53,6 +62,56 @@ Open it when
 </tr>
 </table>
 
+## How we use GenRank data
+
+```text
+GenRank API   answers from six AI services asked the same questions every week
+→ scripts/    sort the questions into categories and fetch the answers
+→ Supabase    look for the name in the answers each time someone searches
+→ site/       show the certificate, or what the AI said
+```
+
+| [API](https://www.genrank.com/api/v2/docs.md) route | Used for |
+| --- | --- |
+| `/runs` | finding the latest completed week |
+| `/categories/{key}/questions` | seeing which questions exist and sorting them into categories |
+| `/regions` | picking the regions asked about cafés and restaurants |
+| `/questions/results` | reading the latest week's answers |
+| `/questions/{slug}/results` | reading earlier weeks' answers |
+
+- Results, [Oriole News](https://kkoekkori.vercel.app/news) and the name and question pages all link to the GenRank question the answer came from, with its date.
+- When a new week is out, `scripts/update.mjs` renews the answers, the pages and the pictures in one go.
+
+## Run it yourself
+
+There is no build step, and Node 18 or later is all you need.
+
+```bash
+git clone https://github.com/HwangSlater/kkoekkori.git
+cd kkoekkori
+node scripts/serve.mjs    # http://localhost:8000
+```
+
+Set `url` and `key` in `site/config.js` to empty strings to get an offline demo with seven searchable names. This is the command for a new week. For the first-time setup, see [Run it on your own data](#run-it-on-your-own-data).
+
+```bash
+node scripts/update.mjs <API key file> <output folder> <DB key file>
+```
+
+## When there is no result, or it is slow
+
+| When | What happens | Code |
+| --- | --- | --- |
+| The box is empty or the text can't be a name | a line under the box says what to fix | `site/shell.js` |
+| The name isn't in any answer | if a name that sounds like it exists, we ask if that is the one. Otherwise you get the certificate | `site/db.js` |
+| Server error | we ask up to three times, then keep what you typed and tell you to try again | `site/db.js` |
+| No answer for 8 seconds, or you are offline | we stop waiting and ask you to check your connection | `site/db.js`, `site/app.js` |
+| More than 30 searches a minute | we ask you to wait a moment | `supabase/migrations/` |
+| The GenRank API is busy or the daily limit is used up | the script waits as long as it is told to. At the limit it stops and picks up the next day | `scripts/fetch_answers.mjs` |
+| A new week isn't fully fetched | it isn't loaded, and searches keep using the earlier weeks | `scripts/load_answers.mjs` |
+
+## More details
+
 | Mentioned by | Result | Seen in only one of the four weeks |
 | --- | --- | --- |
 | 0 | Still hidden. You get a certificate | |
@@ -60,9 +119,9 @@ Open it when
 | 2 | Clearly spotted | 13% |
 | 3 or more | Widely spotted | 2% |
 
-If a name turned up before but not in the latest answers, we say it has gone back into hiding.
+We counted these rates ourselves from the 11,982 names in the 249 book, film, music, island and café questions that have all four weeks of answers. If a name turned up before but not in the latest answers, we say it has gone back into hiding.
 
-We counted these rates ourselves from the 11,982 names in the 249 book, film, music, island and café questions that have all four weeks of answers. AI gives a different answer to the same question each week. Look at one week alone and a name recommended last week can seem undiscovered, so we search up to four.
+The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. We search the questions GenRank asks nationwide (books, films, music, islands, games, shows, people, travel, brands, apps, services and more) and the café and restaurant questions for 75 areas of Korea. Spacing, letter case and Korean particles don't matter. The [how-to page](https://kkoekkori.vercel.app/how#where) lists how many questions each category has and how many weeks of answers we hold, and it is updated whenever new answers go in. Nothing is sent to an AI when you search. We look through answers already collected, so results come back quickly.
 
 - If your name was found, you see what each AI said to the same question, laid out as a chat, with a link to that question on GenRank. If other questions turned it up too, those are listed as well. When some of the AIs only mention the name in passing, the page says it "appeared in the answers" rather than that they recommended it.
 - You also see which AI recommended it on each date. If one that had dropped it recommends it again, or it has since dropped out of the answers, we say so. We only compare AI services that answered that question on both dates.
@@ -80,27 +139,6 @@ We counted these rates ourselves from the 11,982 names in the 249 book, film, mu
 - Question pages show which names turned up for a single question, such as ["Which island is best for a relaxing getaway?"](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko).
 - [Oriole News](https://kkoekkori.vercel.app/news) (꾀꼬리 소식) reports names AI has just started recommending and names that have gone back into hiding. It only compares AIs that answered the same question in both weeks.
 
-## How it works
-
-```text
-GenRank API            answers from six AI services asked the same questions every week
-→ scripts/             sort the questions into categories and fetch the answers
-→ Supabase             look for the name in the answers (spacing, case and Korean particles handled)
-→ site/                show the certificate, or the sentence
-```
-
-The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. We search the questions GenRank asks nationwide (books, films, music, islands, games, shows, people, travel, brands, apps, services and more) and the café and restaurant questions for 75 areas of Korea. The [how-to page](https://kkoekkori.vercel.app/how#where) lists how many questions each category has and how many weeks of answers we hold, and it is updated whenever new answers go in. Nothing is sent to an AI when you search. We look through answers already collected, so results come back quickly.
-
-We use five [GenRank API](https://www.genrank.com/api/v2/docs.md) routes.
-
-| Route | Used for |
-| --- | --- |
-| `/runs` | finding the latest completed week |
-| `/categories/{key}/questions` | seeing which questions exist and sorting them into categories |
-| `/regions` | picking the regions asked about cafés and restaurants |
-| `/questions/results` | reading the latest week's answers |
-| `/questions/{slug}/results` | reading earlier weeks' answers |
-
 ## How names are handled
 
 You typed it because you want to keep it to yourself, so you decide whether anyone sees it.
@@ -113,29 +151,21 @@ You typed it because you want to keep it to yourself, so you decide whether anyo
 - A name goes to Wikipedia only when you press "Look it up on Wikipedia".
 - Full answers are never published. You see one sentence per AI, from three at most.
 
-## Run it yourself
-
-There is no build step, and Node 18 or later is all you need to run it. Set `url` and `key` in `site/config.js` to empty strings to open a demo with seven searchable names.
-
-```bash
-git clone https://github.com/HwangSlater/kkoekkori.git
-cd kkoekkori
-node scripts/serve.mjs    # http://localhost:8000
-```
+## Run it on your own data
 
 To run it on your own data, you need a [GenRank API key](https://www.genrank.com/api-key) and a [Supabase](https://supabase.com) project.
 
-1. Run the SQL files in `supabase/migrations/` in name order in the Supabase SQL Editor. To block a word from being posted, run `select private.block('regex')`. Put your project URL and publishable key in `site/config.js`, and the same URL under `connect-src` in `site/vercel.json`.
+1. Run the SQL files in `supabase/migrations/` in name order in the Supabase SQL Editor. To block a word from being posted, run `select private.block('regex')`. Once the site is on your own address, run `update private.settings set sites = '{https://your-address}'` so other sites can't post names. Put your project URL and publishable key in `site/config.js`, and the same URL under `connect-src` in `site/vercel.json`.
 2. Fetch the answers. Each question is saved as it arrives, so if the connection drops or you hit the daily limit, run the same command again to continue. Name categories to fetch only those, and add `--weeks=4` to include earlier weeks.
    ```bash
    node scripts/fetch_answers.mjs <API key file> <output folder> --weeks=4 책 영화 음악 섬 카페 맛집
    node scripts/fetch_answers.mjs <API key file> <output folder>
    ```
    One week of every category takes about 3,300 API calls, so with a daily limit of 1,000 it takes four days.
-3. Fetch abbreviations and English titles from Korean Wikipedia, then load the answers. The first run asks Wikipedia slowly and takes two to three hours, but it can pick up where it stopped. Add your own abbreviations in `supabase/names.json`. Anything older than four weeks is deleted, and if a new week isn't fully fetched, the site keeps using the earlier weeks and tells you. The key file needs two lines, `URL=` and `SECRET_KEY=`.
+3. Fetch abbreviations and English titles from Korean Wikipedia, then load the answers. The first run asks Wikipedia slowly and takes two to three hours, but it can pick up where it stopped. Add your own abbreviations in `supabase/names.json`. Anything older than four weeks is deleted, and if a new week isn't fully fetched, the site keeps using the earlier weeks and tells you. The DB key file needs two lines, `URL=` and `SECRET_KEY=`.
    ```bash
    node scripts/fetch_nicknames.mjs <output folder>
-   node scripts/load_answers.mjs <output folder> <key file>
+   node scripts/load_answers.mjs <output folder> <DB key file>
    ```
 4. Compare the answers with the islands, mountains, bands and films on Korean Wikipedia to pick the names still in hiding. The first run asks Wikipedia slowly and takes about ten minutes. Later runs reuse the saved list.
    ```bash
@@ -151,11 +181,7 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    node scripts/og_pages.mjs http://localhost:8000
    ```
 
-From the next week on, one command does steps 2 to 5. If you hit the daily limit it stops there, and the same command picks up the next day. It also takes the pictures, so it needs Node 22 or later.
-
-```bash
-node scripts/update.mjs <API key file> <output folder> <key file>
-```
+From the next week on, `scripts/update.mjs` above does steps 2 to 5. If you hit the daily limit it stops there, and the same command picks up the next day. It also takes the pictures, so it needs Node 22 or later.
 
 Keep the key file and the answers outside the repository. The rules that sort questions into categories are in `supabase/kinds.json`.
 

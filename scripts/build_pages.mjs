@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:f
 import { join } from 'node:path';
 import { readAnswers, trimmed } from './answers.mjs';
 import { changes } from './changes.mjs';
+import { proof, told } from './home_page.mjs';
 import { chips, lookUp, namePage } from './name_pages.mjs';
 import { PALS, about, html, newsMain, pick } from './news_page.mjs';
 import { words } from './nicknames.mjs';
@@ -116,6 +117,11 @@ if (wiki.week === latest && wiki.groups['섬']) {
   const { total, found, hidden } = wiki.groups['섬'], home = read('index.html'), was = [...home.match(/<div class="duo-art isles[\s\S]*?<\/div>/)[0].matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]), next = hidden.filter((n) => !was.includes(n)), now = was.map((n) => (hidden.includes(n) ? n : next.shift() ?? n));
   write('index.html', home.replace(/(<h2 data-isles>)[^<]*/, (_, a) => `${a}한국의 섬 이름 ${count(total)}개 중 ${count(found)}개만 들켰어요`).replace(/<div class="duo-art isles[\s\S]*?<\/div>/, (art) => art.replace(/<b>[^<]+<\/b>/g, () => `<b>${now.shift()}</b>`)));
 }
+// 첫 화면의 증서와 들킨 이름 구역: 실제 결과와 GenRank 의 그 질문
+if (named) {
+  const sample = factsOf({ kinds: ['섬'] }).questions.find((q) => /여행지/.test(q.text)) ?? factsOf({ kinds: ['섬'] }).questions[0], home = proof(read('index.html'), { named, question: QUESTION, sample });
+  write('index.html', news ? told(home, { news, named, question: QUESTION, to: toName }) : home);
+}
 write('how.html', read('how.html').replace(/(<p data-kinds>)[\s\S]*?(<\/p>)/, (_, a, b) => a + whereText() + b));
 
 // 답을 받지 않은 종류와 지역의 쪽은 전에 만든 것을 그대로 둔다
@@ -154,7 +160,7 @@ if (news) {
   const [, scene] = read('index.html').match(/<section class="stage"[^>]*>\s*([\s\S]*?)\s*<div class="center">/), title = '수풀에 숨은 이름을 맞혀 보세요';
   const bare = scene.replace(/\s*<a class="bulletin"[\s\S]*?<\/a>/, '').replace(/<div class="depth" data-move="14" data-recall><\/div>/, '');
   write('quiz.html', frame({ file: 'quiz', title: `오늘의 문제, ${title} | 못 찾겠다 꾀꼬리!`, share: title, about: 'AI가 추천하면서 한 말에서 이름만 가렸어요. 힌트를 보고 어떤 이름인지 맞혀 보세요.', cls: 'p-quiz', state: 'home', css: ['quiz.css'],
-    js: ['icons', 'cast', 'art', 'data', 'kinds', 'config', 'sound', 'db', 'secret', 'cards', 'shell', 'life', 'quiz'].map((f) => `${f}.js`), main: `  <main>
+    js: ['icons', 'cast', 'art', 'kinds', 'config', 'sound', 'db', 'secret', 'cards', 'shell', 'life', 'quiz'].map((f) => `${f}.js`), main: `  <main>
     <section class="stage" data-base="2">
       ${bare}
       <div class="center">

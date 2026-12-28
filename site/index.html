@@ -75,6 +75,7 @@
             <label for="q">좋아하는 책, 카페, 가수, 게임, 섬 이름</label>
             <div class="field"><input id="q" name="q" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: 승봉도"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
             <p class="hint" role="status" aria-live="polite"></p>
+            <noscript><p class="hint">이름을 찾으려면 브라우저 설정에서 자바스크립트를 켜 주세요</p></noscript>
           </form>
           <div class="more"><a href="quiz" class="daily"><span class="blanks" aria-hidden="true"><i>?</i><i>?</i><i>?</i></span>오늘의 문제</a><button type="button" data-open="talk"><i data-icon="talk"></i>서비스 소개</button></div>
         </div>
@@ -101,6 +102,7 @@
       <div class="duo-text">
         <h2>AI 6곳을 한&nbsp;번에 확인해요</h2>
         <p>ChatGPT, Claude, Gemini, 구글&nbsp;AI&nbsp;개요, 네이버&nbsp;AI&nbsp;브리핑, 네이버&nbsp;AI탭이 최근에 추천한 이름을 살펴봐요.</p>
+        <p><a class="link" href="https://www.genrank.com" target="_blank" rel="noopener">GenRank.com</a>이 매주 같은 질문을 하고 모은 답변에서 찾아요.</p>
       </div>
     </section>
 
@@ -108,20 +110,43 @@
       <div class="duo-text">
         <h2>안 들켰다면 증서를 드려요</h2>
         <p>증서를 이미지로 저장하거나, 실시간 현황에 올려 자랑해 보세요.</p>
+        <p data-proof-say>승봉도는 “<a class="link" href="https://www.genrank.com/ko-kr/q/travel-islands-best-general" target="_blank" rel="noopener">국내 섬 여행지 추천해 줘</a>” 등 질문 1,378개의 답변에 한 번도 안 나왔어요.</p>
       </div>
       <div class="duo-art proof watch" aria-hidden="true">
-        <div class="proof-cert"></div>
+        <div class="proof-cert" data-name="승봉도" data-week="2026-12-20" data-span="4" data-asked="1378"></div>
         <span class="proof-nut" data-nut></span>
       </div>
     </section>
 
     <section class="duo home-only" data-base="5">
-      <div class="duo-art isles watch" aria-hidden="true"><i class="cloud" data-prop="cloud"></i><span><i data-thing="섬"></i><b>생일도</b></span><span><i data-thing="섬"></i><b>소청도</b></span><span><i data-thing="섬"></i><b>차귀도</b></span></div>
+      <div class="duo-art told watch">
+        <p class="asker" data-told-ask>책 잘 안 읽는 사람도 술술 읽히는 책 추천해 줘</p>
+        <ul class="answers" data-told-said>
+          <li><span class="pet" data-animal="puppy" aria-hidden="true"></span><div><b>네이버 AI 브리핑</b><p>《<mark>일의 기쁨과 슬픔</mark>》: 소설집, 현실적인 직장인들의 이야기를 담고 있어 술술 읽히며 공감대를 형성합니다.</p></div></li>
+          <li><span class="pet" data-animal="panda" aria-hidden="true"></span><div><b>네이버 AI탭</b><p>《<mark>일의 기쁨과 슬픔</mark>》: 판교의 스타트업 회사원이나 중고 거래 앱에서 만난 사람들처럼 우리 주변에 있을 법한 사람들의 이야기를 담은 소설집이에요.</p></div></li>
+        </ul>
+      </div>
+      <div class="duo-text">
+        <h2>들켰다면 AI가 한&nbsp;말을 보여&nbsp;드려요</h2>
+        <p data-told-say>「일의 기쁨과 슬픔」은 지난 3주 동안 안 나오다가 12월&nbsp;20일에 AI&nbsp;3곳이 추천했어요. <a class="link" href="https://www.genrank.com/ko-kr/q/books-best-general-2" target="_blank" rel="noopener">GenRank.com에서 이 질문 보기</a></p>
+        <h3 data-told-day>12월&nbsp;20일에 새로 들킨 이름</h3>
+        <ul class="told-more" data-told-more>
+          <li><a href="name/원산도"><b>원산도</b> <span>섬, AI&nbsp;2곳</span></a> <a class="link" href="https://www.genrank.com/ko-kr/q/islands-relaxing-getaway-ko" target="_blank" rel="noopener">“휴양하기 가장 좋은 섬은?”</a></li>
+          <li><a href="name/행복-목욕탕"><b>행복 목욕탕</b> <span>영화, AI&nbsp;3곳</span></a> <a class="link" href="https://www.genrank.com/ko-kr/q/japanese-films-newcomers-ko" target="_blank" rel="noopener">“입문자에게 추천할 일본 영화는?”</a></li>
+          <li><a href="name/사야스시앤카츠"><b>사야스시앤카츠</b> <span>창원 맛집, AI&nbsp;3곳</span></a> <a class="link" href="https://www.genrank.com/ko-kr/q/places-dining-japanese--changwon" target="_blank" rel="noopener">“창원 일식 맛집 추천해 줘”</a></li>
+        </ul>
+        <div class="told-news"><a class="link" href="news">꾀꼬리 소식 모두 보기</a></div>
+      </div>
+    </section>
+
+    <section class="duo flip home-only" data-base="5">
       <div class="duo-text">
         <h2 data-isles>한국의 섬 이름 510개 중 61개만 들켰어요</h2>
         <p>위키백과에 문서가 있는 섬 이름을 AI의 최근 추천에서 찾아봤어요. 여행지나 단골 가게도 남에게 소개하기 전에 먼저 찾아보세요.</p>
         <p><a class="link" href="islands">아직 안 들킨 섬 보기</a></p>
+        <div class="from-ask">“<a class="link" href="https://www.genrank.com/ko-kr/q/islands-relaxing-getaway-ko" target="_blank" rel="noopener">휴양하기 가장 좋은 섬은?</a>” 같은 질문의 답변에서 찾았어요.</div>
       </div>
+      <div class="duo-art isles watch" aria-hidden="true"><i class="cloud" data-prop="cloud"></i><span><i data-thing="섬"></i><b>생일도</b></span><span><i data-thing="섬"></i><b>소청도</b></span><span><i data-thing="섬"></i><b>차귀도</b></span></div>
     </section>
 
     <section class="hide home-only" data-base="6">
@@ -163,7 +188,6 @@
 <script src="icons.js" fetchpriority="high"></script>
 <script src="cast.js" fetchpriority="high"></script>
 <script src="art.js" fetchpriority="high"></script>
-<script src="data.js" fetchpriority="high"></script>
 <script src="kinds.js" fetchpriority="high"></script>
 <script src="config.js" fetchpriority="high"></script>
 <script src="sound.js" fetchpriority="high"></script>
