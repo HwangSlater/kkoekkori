@@ -21,6 +21,10 @@
   --bush-lit: color-mix(in oklab, var(--leafy) 60%, var(--c-bg));
   --rosy: color-mix(in oklab, var(--c-action) 55%, var(--c-bg));
   --quiet: color-mix(in oklab, var(--c-text) 78%, var(--c-bg));
+  /* 숨은 것들의 색: 셋의 자리마다 돌려 쓰는 바탕색, 그리고 물건 고유의 색 */
+  --toy-coral: #ee7c5f; --toy-honey: #f4b468; --toy-mint: #7cc3b6; --toy-blue: #8db4e0; --toy-pink: #f4a6b6; --toy-ash: #aab6cb; --toy-milk: #f8e4c8; --toy-caramel: #d9a06b; --toy-snow: #dde5f3;
+  --toy-gold: #f4cd6c; --toy-gold-deep: #dfae4b; --toy-berry: #e2645a; --toy-rose: #f08fa0; --toy-leaf: #6fb381; --toy-herb: #97cd97; --toy-wood: #a8705a; --toy-kraft: #ddb081; --toy-wafer: #f0c483; --toy-crust: #d9954f; --toy-cocoa: #7d574c; --toy-cocoa-lit: #96695a;
+  --toy-cream: #fbeccb; --toy-foil: #f3e2ad; --toy-noodle: #f8dc86; --toy-yolk: #f5a04a; --toy-gray: #dfe4ec; --toy-gray-deep: #b9c2d2; --toy-screen: #e7f3fa; --toy-mouth: #7a3b3b; --toy-nose: #e88a86;
   /* 글자 */
   --f-heading: CookieRun, sans-serif;
   --f-body: CookieRun, sans-serif;

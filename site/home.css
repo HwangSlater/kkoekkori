@@ -83,15 +83,17 @@
 .can-watch .seen .move { animation: hop .55s calc(var(--i, 0) * .11s) ease-in-out 2; } .seen span:nth-child(2) { --i: 1; } .seen span:nth-child(3) { --i: 2; } .seen span:nth-child(4) { --i: 3; } .seen span:nth-child(5) { --i: 4; } .seen span:nth-child(6) { --i: 5; }
 .can-watch .hop-in { animation: pop .9s .1s backwards; } .can-watch .hop-in > svg { transform-origin: 50% 100%; animation: bounce 2.6s 1.1s ease-in-out infinite; }
 
-/* 숨은 것들의 색과 작은 움직임 */
-.t-main { fill: color-mix(in oklab, var(--c-action) 72%, var(--c-bg)); } .t-deep { fill: color-mix(in oklab, var(--c-action) 78%, var(--c-text)); }
-.t-page { fill: var(--c-bg); } .t-mark { fill: var(--c-accent); } .t-dark { fill: color-mix(in oklab, var(--c-text) 74%, var(--c-bg)); } .t-panel { fill: color-mix(in oklab, var(--c-accent) 46%, var(--c-bg)); }
-.t-green { fill: var(--bush); } .t-sand { fill: color-mix(in oklab, var(--c-accent) 70%, var(--c-bg)); } .t-sea { fill: color-mix(in oklab, var(--c-text) 27%, var(--c-surface)); }
-.t-trunk { fill: none; stroke: color-mix(in oklab, var(--c-action) 50%, var(--c-text)); stroke-width: 5; stroke-linecap: round; }
-.t-sticks.thin { stroke-width: 2.4; } .t-teeth { fill: none; stroke: var(--c-bg); stroke-width: 2.4; stroke-linecap: round; }
-.t-ring { fill: none; stroke: color-mix(in oklab, var(--c-action) 72%, var(--c-bg)); stroke-width: 9; stroke-linecap: round; }
-.t-sticks { fill: none; stroke: color-mix(in oklab, var(--c-action) 50%, var(--c-text)); stroke-width: 4.5; stroke-linecap: round; } .t-grain { fill: none; stroke: color-mix(in oklab, var(--c-text) 20%, var(--c-bg)); stroke-width: 2.4; stroke-linecap: round; }
-.t-steam { fill: none; stroke: var(--c-bg); stroke-width: 5; stroke-linecap: round; }
+/* 숨은 것들의 색과 작은 움직임. --tone 하나만 바꾸면 짙은 색(t-d)과 옅은 색(t-l)이 따라온다. t-ln 이 붙은 것은 선 */
+.thing { --m: var(--tone, var(--toy-coral)); --d: oklch(from var(--m) calc(l - .11) calc(c + .004) h); --l: color-mix(in oklab, var(--m) 40%, var(--c-bg)); }
+[class^="t-"] { fill: currentcolor; } .t-ln { fill: none; stroke: currentcolor; stroke-linecap: round; stroke-linejoin: round; } .t-butt { stroke-linecap: butt; }
+.t-m { color: var(--m); } .t-d { color: var(--d); } .t-l { color: var(--l); } .t-glow { color: var(--l); opacity: .5; } .t-p { color: var(--c-bg); } .t-ink { color: color-mix(in oklab, var(--c-text) 86%, var(--c-bg)); }
+.t-s { color: color-mix(in oklab, var(--c-text) 17%, transparent); } .t-h { color: var(--c-bg); opacity: .5; } .t-blush { color: color-mix(in oklab, var(--c-action) 62%, var(--c-bg)); opacity: .75; } .t-glow2 { color: var(--c-accent); }
+.t-gold { color: var(--toy-gold); } .t-gold2 { color: var(--toy-gold-deep); } .t-honey { color: var(--toy-honey); } .t-berry { color: var(--toy-berry); } .t-rose { color: var(--toy-rose); } .t-blue { color: var(--toy-blue); } .t-leaf { color: var(--toy-leaf); } .t-herb { color: var(--toy-herb); }
+.t-wood { color: var(--toy-wood); } .t-kraft { color: var(--toy-kraft); } .t-wafer { color: var(--toy-wafer); } .t-crust { color: var(--toy-crust); } .t-crust2 { color: var(--toy-wood); } .t-cocoa { color: var(--toy-cocoa); } .t-cocoa2 { color: var(--toy-cocoa-lit); } .t-cream { color: var(--toy-cream); } .t-foil, .t-sand { color: var(--toy-foil); } .t-noodle { color: var(--toy-noodle); } .t-yolk { color: var(--toy-yolk); }
+.t-gray { color: var(--toy-gray); } .t-gray2 { color: var(--toy-gray-deep); } .t-screen { color: var(--toy-screen); } .t-mouth { color: var(--toy-mouth); } .t-nose { color: var(--toy-nose); } .t-scarf { color: var(--scarf, var(--toy-mint)); } .t-sea { color: color-mix(in oklab, var(--c-text) 27%, var(--c-surface)); }
+.t-steam { fill: none; stroke: var(--c-bg); stroke-width: 4.6; stroke-linecap: round; }
+/* 종류마다 제 색. 첫 화면의 셋은 자리마다 다른 색을 받는다(pick.css) */
+:is([data-thing=책], [data-kind=책], [data-thing=여행지], [data-kind=여행지]) { --tone: var(--toy-blue); } :is([data-thing=음악], [data-kind=음악], [data-thing=앱], [data-kind=앱]) { --tone: var(--toy-pink); } :is([data-thing=카페], [data-kind=카페], [data-thing=물건], [data-kind=물건], [data-thing=방송], [data-kind=방송]) { --tone: var(--toy-mint); } :is([data-thing=비밀], [data-kind=비밀]) { --tone: var(--toy-honey); }
 .t-reel { transform-box: fill-box; transform-origin: center; }
 .t-tree { transform-box: fill-box; transform-origin: 40% 100%; }
 .t-clap { transform-box: fill-box; transform-origin: 0 100%; rotate: -9deg; transition: rotate .25s var(--boing) .2s; } .spot:is(:hover, :focus-visible) .t-clap { rotate: 0deg; }

@@ -3,6 +3,7 @@
 .sheet-top h1 { font-size: var(--fs-verdict); } .sheet-top .cloud:nth-of-type(1) { top: 96px; left: 12%; } .sheet-top .cloud:nth-of-type(2) { top: 132px; right: 10%; scale: .8; }
 /* 긴 제목에 겹치지 않게 제목 아래로 내린다 */
 .p-kind .sheet-top .cloud:nth-of-type(1) { top: 204px; left: 9%; } .p-kind .sheet-top .cloud:nth-of-type(2) { top: 238px; right: 8%; }
+@media (max-width: 1180px) { .p-kind .sheet-top .cloud { scale: .62; } .p-kind .sheet-top .cloud:nth-of-type(1) { left: -2%; } .p-kind .sheet-top .cloud:nth-of-type(2) { right: -2%; } } @media (max-width: 1000px) { .page .sheet-top .cloud { display: none; } } /* 좁은 창에서 구름이 입력 칸의 글을 가리지 않게 */
 .top nav [aria-current] { background: color-mix(in oklab, var(--c-bg) 72%, transparent); } .scrolled .top nav [aria-current] { background: var(--c-surface); }
 
 /* 들킨 정도: 언덕 하나에서 꾀꼬리가 점점 드러난다 */
