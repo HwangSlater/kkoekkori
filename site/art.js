@@ -29,15 +29,7 @@ window.Art = (() => {
   const shrub = '<svg class="shrub" viewBox="0 0 150 84"><path d="M12 84C2 84 0 74 4 64C8 52 16 50 20 48C16 22 34 4 54 6C70 7 80 16 84 26C94 16 122 18 124 44C140 48 150 62 146 74C144 82 140 84 134 84Z"/></svg>';
   const wave = `<svg class="shrub sea" viewBox="0 0 200 60"><path class="t-sea" d="M0 14${'q8 -10 16 0t16 0'.repeat(7)}V60H0Z"/></svg>`;
   THINGS.만화 = THINGS.책;
-  // 첫 화면의 문제에만 나오는 것들
-  Object.assign(THINGS, {
-    치킨: `<path class="t-page bone" d="M66 50L86 25C79 14 90 3 100 10C108 2 121 11 115 23C121 34 109 42 100 36L82 62Z"/><path class="t-main" d="M84 44C98 58 92 88 74 101C52 117 20 111 11 88C3 66 18 52 38 46C56 41 72 32 84 44Z"/><path class="t-deep" d="M22 66q3 -9 11 -11q0 9 -11 11ZM72 50q9 1 11 9q-9 0 -11 -9ZM30 101q7 -6 15 -2q-6 8 -15 2ZM72 92q7 -5 11 -12q3 11 -11 12Z"/>${face(50, 74)}`,
-    보드게임: `<rect class="t-panel" x="13" y="24" width="94" height="88" rx="22"/><rect class="t-page" x="13" y="14" width="94" height="88" rx="22"/><circle class="t-main" cx="33" cy="34" r="7.500"/><circle class="t-main" cx="87" cy="34" r="7.500"/><circle class="t-dark" cx="33" cy="84" r="7.500"/><circle class="t-dark" cx="87" cy="84" r="7.500"/>${face(60, 54)}`,
-    아이스크림: `<path class="t-main" d="M30 62H90L66 112Q60 119 54 112Z"/><path class="t-sticks thin" d="M42 68L64 112M78 68L56 112M36 82H84"/><path class="t-page" d="M20 58C16 30 36 10 60 10C84 10 104 30 100 58C100 70 88 71 86 62C82 74 70 74 68 65C64 77 54 76 52 65C48 75 36 74 34 62C32 71 20 70 20 58Z"/><circle class="t-deep" cx="62" cy="8" r="9"/><path class="t-grain" d="M36 26l5 -4M78 22l5 4M46 20l4 3"/>${face(60, 42)}`,
-    젤리: `<circle class="t-mark" cx="32" cy="24" r="15"/><circle class="t-mark" cx="88" cy="24" r="15"/><circle class="t-main" cx="32" cy="24" r="6.500"/><circle class="t-main" cx="88" cy="24" r="6.500"/><path class="t-mark" d="M60 12C86 12 101 30 98 50C110 56 116 74 104 82C102 102 84 113 60 113C36 113 18 102 16 82C4 74 10 56 22 50C19 30 34 12 60 12Z"/><ellipse class="t-page" cx="60" cy="88" rx="21" ry="15"/><path class="t-teeth" d="M34 38Q37 28 46 24"/>${face(60, 50)}`,
-    음료: `<path class="t-sticks" d="M64 20L76 -4L90 -8"/><rect class="t-main" x="22" y="18" width="76" height="94" rx="14"/><ellipse class="t-page" cx="60" cy="20" rx="34" ry="8"/><path class="t-mark" d="M22 80Q41 72 60 80T98 80V96Q79 104 60 96T22 96Z"/><path class="t-teeth" d="M32 38V58"/>${face(62, 54)}`,
-    신발: `<path class="t-page" d="M4 74H116Q120 94 104 94H18Q3 94 4 74Z"/><path class="t-main" d="M7 78V22Q8 9 20 12Q34 20 48 8Q54 2 60 10L82 38Q88 45 100 47Q116 51 116 78Z"/><path class="t-mark" d="M7 78V62Q30 66 38 78ZM96 78Q98 62 114 64L116 78Z"/><path class="t-teeth" d="M54 22L65 13M64 34L75 25M74 45L85 36"/>${face(42, 46, 12)}`,
-  });
+  const add = (draw) => Object.assign(THINGS, draw(face)); // 첫 화면의 문제에만 나오는 그림은 puzzle-art.js 에 있다
   const thing = (k) => `<svg class="thing" viewBox="0 0 120 116">${THINGS[k] ?? THINGS.비밀}</svg>${k === '섬' ? wave : shrub}`;
 
   // ── 풍경에 놓는 것들 ──
@@ -83,5 +75,5 @@ window.Art = (() => {
     root.querySelectorAll('[data-thing]').forEach((el) => paint(el, thing(el.dataset.thing)));
   };
   const leaves = (n) => Array.from({ length: n }, (_, i) => `<i style="--x:${(i * 6.4 + 2) % 100}%;--d:${(i * 0.17) % 1.5}s;--r:${(i * 47) % 360}deg"></i>`).join('');
-  return { animal, nut, thing, paper, icon, letters, ACORN, paint, make, fill, leaves, CLIPS };
+  return { animal, nut, thing, add, paper, icon, letters, ACORN, paint, make, fill, leaves, CLIPS };
 })();

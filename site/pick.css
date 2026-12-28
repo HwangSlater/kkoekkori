@@ -36,6 +36,6 @@
   .trio-end .acts > .solid { flex: 1 1 100%; } .trio-end .acts > .plain { flex: 1 1 0; padding: 0 12px; } .pick-sheet { width: 100%; } .pick-sheet .tally { --s: 40px; }
   [data-turn=ask][data-state=home] .p-home { padding-bottom: calc(446px + var(--room)); } [data-turn=told][data-state=home] .p-home { padding-bottom: 356px; }
 }
-@media (max-width: 359px) { .trio { column-gap: 6px; } .pick .tally { --s: 26px; width: 88px; } .pick-more { padding: 0 6px; } .pick-sum { font-size: var(--fs-tiny); } .trio-end .acts > .plain { padding: 0 8px; } .trio-end .plain .ico { display: none; } }
+@media (max-width: 359px) { .trio { column-gap: 6px; } .pick > b { padding-inline: 4px; font-size: var(--fs-small); } .pick .tally { --s: 26px; width: 88px; } .pick-more { padding: 0 6px; } .pick-sum { font-size: var(--fs-tiny); } .trio-end .acts > .plain { padding: 0 8px; } .trio-end .plain .ico { display: none; } }
 /* 눕힌 휴대폰: 문제와 이름 셋이 한 화면에 들어오게 */
 @media (min-width: 641px) and (max-height: 480px) { [data-turn][data-state=home] .center { padding-top: 66px; } [data-turn][data-state=home] h1 { font-size: 38px; } [data-turn=ask] .p-home .lead > span:last-child { display: none; } [data-turn]:not([data-turn=free]) .p-home .lead { margin-top: 8px; } .trio { margin-top: 12px; } .pick-art { width: 34%; } .pick-bush { width: 62%; } }

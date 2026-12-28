@@ -1,7 +1,7 @@
 // 첫 화면의 문제. 누구나 아는 이름 셋 가운데 AI 6곳이 한 번도 추천하지 않은 하나를 고른다. 고른 뒤에는 이름마다 AI 가 뭐라고 했는지, 실제로 어떤 질문을 했는지 볼 수 있다
 // 문제는 picks.js 에 있고 새 답을 넣을 때마다 scripts/picks.mjs 가 다시 만든다. 낼 때는 무작위로 고른다. 맨 앞 문제는 스크립트가 없을 때를 위해 index.html 에도 적혀 있다
 window.Pick = (() => {
-  const { make, animal, fill, paint } = window.Art, { page, $, $$, calm, toast, button } = window.Shell, { ORDER, eun, iga, batchim, toQuestion, caught, count, dateText } = window.Cards, { Db, Life, KINDS } = window, { sets, until, asked } = window.PICKS;
+  const { make, animal, fill, paint } = window.Art, { page, $, $$, calm, toast, button } = window.Shell, { ORDER, eun, iga, batchim, toQuestion, caught, count, dateText } = window.Cards, { Db, Life, KINDS } = window, { sets, questions: texts, until, asked } = window.PICKS;
   const STEP_MS = calm ? 150 : 560, KEEP = 'kko-picks', SIX = 'AI 여섯'; // 이름마다 결과를 여는 간격, 푼 문제를 적어 두는 곳
   const lead = $('[data-set-lead]'), trio = $('[data-set-trio]'), end = $('.trio-end'), form = $('.p-home .ask'), box = $('input', form), label = $('label', form), go = $('[type=submit]', form), LABEL = label.textContent;
   const hiddenOf = (s) => s.names.find(([, ais]) => !ais)[0], short = (s) => s.short ?? s.word, ro = (s) => s + (batchim(s) && (s.charCodeAt(s.length - 1) - 0xac00) % 28 !== 8 ? '으로' : '로'); // ㄹ 받침 뒤에는 「로」
@@ -24,8 +24,8 @@ window.Pick = (() => {
   const sumOf = (ais) => (ais ? `AI ${ais.length}곳이 추천` : '추천한 AI 없음');
   const lay = (b, ais) => { b.classList.add('is-wait'); b.append(tally(ais), make('span', sumOf(ais), 'pick-sum'), make('span', '자세히 보기', 'pick-more')); }; // 자리부터 잡아 두면 하나씩 열 때 아래가 밀리지 않는다
   const open = (b, ais) => { b.classList.remove('is-wait'); b.classList.add(ais ? 'is-out' : 'is-in'); b.setAttribute('aria-label', `${b.dataset.name}, ${sumOf(ais)}. 자세히 보기`); };
-  const askedLine = (s) => { const box = make('div', '', 'pick-asked'), [slug, text] = s.asks[0], n = s.asks.length; box.append(make('p', n > 1 ? `${SIX}에게 ${s.word} 질문 ${n}개를 했어요` : `${SIX}에게 이렇게 물었어요`), toQuestion(slug, `“${text}”`), button(n > 1 ? `질문 ${n}개 모두 보기` : '물어본 질문 자세히 보기', 'plain', 'set-asks', 'talk')); return box; };
-  const scoreLine = () => { const all = sets.filter(solved), right = all.filter((s) => done[s.id]).length; return make('p', all.length === sets.length ? `${sets.length}문제를 모두 풀었어요. 그중 ${right}문제를 맞혔어요` : `지금까지 ${all.length}문제 중 ${right}문제를 맞혔어요`, 'pick-score'); };
+  const askedLine = (s) => { const box = make('div', '', 'pick-asked'), [slug, text] = texts[s.asks[0][0]], n = s.asks.length; box.append(make('p', n > 1 ? `${SIX}에게 ${s.word} 질문 ${n}개를 했어요` : `${SIX}에게 이렇게 물었어요`), toQuestion(slug, `“${text}”`), button(n > 1 ? `질문 ${n}개 모두 보기` : '물어본 질문 자세히 보기', 'plain', 'set-asks', 'talk')); return box; };
+  const scoreLine = () => { const all = sets.filter(solved), right = all.filter((s) => done[s.id]).length; return make('p', all.length === sets.length ? `${sets.length}문제를 모두 풀었어요. 그중 ${right}문제를 맞혔어요` : `${sets.length}문제 중 ${all.length}문제를 풀어 ${right}문제를 맞혔어요`, 'pick-score'); };
   const choose = async (name) => {
     const s = now(), mine = ++run, answer = hiddenOf(s), ok = name === answer, all = $$('.pick', trio), aisOf = (b) => s.names.find(([n]) => n === b.dataset.name)[1], late = (b) => (b.dataset.name === answer ? 1 : 0); turn('told'); trio.classList.add('is-busy'); all.forEach((b) => b.classList.toggle('is-mine', b.dataset.name === name));
     await wait(0); if (mine !== run) return; // 고른 표시를 먼저 보여 준다
@@ -39,8 +39,8 @@ window.Pick = (() => {
   const sheet = make('dialog', '', 'sheet pick-sheet'), body = make('div', '', 'pick-body'), title = make('h2'); { const shut = make('button', '', 'sheet-close'), x = make('i'); shut.type = 'button'; shut.dataset.do = 'close'; shut.setAttribute('aria-label', '닫기'); x.dataset.icon = 'close'; shut.append(x); title.id = 'pick-title'; title.tabIndex = -1; title.autofocus = true; sheet.setAttribute('aria-labelledby', title.id); sheet.append(shut, title, body); fill(sheet); page.append(sheet); }
   sheet.addEventListener('close', () => { page.append($('.toast')); body.replaceChildren(); });
   const show = (text, ...list) => { title.textContent = text; body.replaceChildren(...list); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
-  const asksList = (s, rows) => { const ul = make('ul', '', 'pick-asks'); ul.append(...rows.map(([slug, text, spots]) => { const li = make('li'), hits = make('p', '', 'pick-hits'), hit = s.names.flatMap(([n], i) => { const x = line(`${n} `, make('b', `${spots[i]}곳`)); return spots[i] ? [x, ' '] : []; }); hits.append(...(hit.length ? hit : ['셋 다 안 나왔어요'])); li.append(toQuestion(slug, text), hits); return li; })); return ul; };
-  const pageLink = (s) => { const { page: to, menu } = KINDS[s.kind], a = make('a', `${menu ?? s.kind} 질문 전체 보기`, 'link pick-all'); a.href = to; return a; };
+  const asksList = (s, rows) => { const ul = make('ul', '', 'pick-asks'); ul.append(...rows.map(([at, ...spots]) => { const [slug, text] = texts[at], li = make('li'), hits = make('p', '', 'pick-hits'), hit = s.names.flatMap(([n], i) => { const x = line(`${n} `, make('b', `${spots[i]}곳`)); return spots[i] ? [x, ' '] : []; }); hits.append(...(hit.length ? hit : ['셋 다 추천에 없었어요'])); li.append(toQuestion(slug, text), hits); return li; })); return ul; };
+  const pageLink = (s) => { if (!KINDS[s.kind]) return ''; const { page: to, menu } = KINDS[s.kind], a = make('a', `${menu ?? s.kind} 질문 전체 보기`, 'link pick-all'); a.href = to; return a; }; // 강아지, 식물처럼 따로 쪽이 없는 종류도 있다
   const when = (s) => `${dateText(until)}까지${s.weeks > 1 ? ` ${s.weeks}주 동안` : ''}`, never = (s) => `${eun(hiddenOf(s))} 다른 질문까지 모두 ${count(asked)}개의 답변에도 안 나왔어요.`;
   const questions = () => { const s = now(); show(`${s.word}, 이렇게 물었어요`, spans(make('p', '', 'pick-note'), `${SIX}에게 똑같이 물었어요.`, '질문을 누르면 GenRank.com에서 답변을 볼 수 있어요.'), asksList(s, s.asks), ...(s.more.length ? [make('h3', '다른 질문에서도 나왔어요'), asksList(s, s.more)] : []), make('p', never(s), 'pick-note'), make('p', `${when(s)} 모은 답변이에요.`, 'pick-note is-quiet'), pageLink(s)); };
   const looks = new Map(), LOST = '답변을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요'; let seen = ''; // 한 번 본 결과는 다시 묻지 않는다

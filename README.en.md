@@ -30,7 +30,7 @@ Pick one, then tap each name to see what the AI services actually said. You can 
 More and more people ask AI what to watch and where to go. Yet some names everyone knows never come up. *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is that name, and the six animals in detective coats are the AI services.
 
 <details>
-<summary><b>See the answers to 4 of the 22 puzzles</b></summary>
+<summary><b>See the answers to 4 of the 158 puzzles</b></summary>
 
 | Puzzle | Recommended by AI | Never came up | Question asked |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Open it when
 - you're about to post your favourite café and wonder if AI already recommends it. If not, you get a certificate
 - you want a place AI hasn't recommended yet. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
 
-Puzzles come up at random from the ones you haven't solved. When you come back, the oriole tells you if a name you looked up has been found since. There is also [today's puzzle](https://kkoekkori.vercel.app/quiz), a new one every day.
+There are 158 puzzles, from TV shows and snacks to webtoons and travel spots, and they come up at random from the ones you haven't solved. When you come back, the oriole tells you if a name you looked up has been found since. There is also [today's puzzle](https://kkoekkori.vercel.app/quiz), a new one every day.
 
 ## What you get
 
