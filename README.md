@@ -2,10 +2,10 @@
 
 # 못 찾겠다 꾀꼬리!
 
-### 내가 좋아하는 것, AI에게도 들켰을까요?
+### AI에게 물어도 안 나오는 이름이 있어요
 
-좋아하는 책, 카페, 가수, 게임, 섬의 이름을 입력해 보세요.<br>
-AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, 안 나왔으면 「안 들킴 증서」를 드려요.
+수풀을 들추면 한국의 섬, 산, 밴드, 영화를 하나씩 꺼내 드려요.<br>
+사람들은 찾아보는데, AI 6곳의 최근 답변에는 한 번도 안 나온 이름이에요.
 
 [![바로 해 보기](https://img.shields.io/badge/바로_해_보기-kkoekkori.vercel.app-e97f4a.svg)](https://kkoekkori.vercel.app)
 [![Data: GenRank.com](https://img.shields.io/badge/data-GenRank.com-607b8f.svg)](https://www.genrank.com)
@@ -14,9 +14,9 @@ AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, �
 
 **한국어** · [English](README.en.md)
 
-<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="「승봉도」를 적는 동안 동물 탐정들이 눈을 질끈 감고, 돋보기를 들고 찾아다니다가 못 찾자 꾀꼬리가 나오며 안 들킴 증서를 주는 화면" width="820"></a>
+<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="섬 수풀을 누르자 동물 탐정들이 돋보기를 들고 찾아다니고, 꾀꼬리가 나오며 소청도를 꺼내 주는 화면. 사람들이 위키백과에서 162번 열어 보는 동안 AI는 0번 말했다고 적혀 있다" width="820"></a>
 
-<sub>「승봉도」를 찾아본 화면이에요. 2026년 12월 20일까지 모은 AI 6곳의 답변에 한 번도 나오지 않았어요.</sub>
+<sub>섬 수풀에서 「소청도」가 나온 화면이에요. 2026년 12월 20일까지 모은 AI 6곳의 답변에 한 번도 나오지 않았어요.</sub>
 
 </div>
 
@@ -25,20 +25,51 @@ AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, �
 > **[GenRank.com 개발·영상 공모전 2027](https://www.genrank.com/ko-kr/contest) 개발 트랙에 내려고 만든 작품이에요.**<br>
 > 재미있게 보셨다면 오른쪽 위의 스타(Star)를 눌러 주세요. 큰 힘이 돼요.
 
-## 다들 아는 곳이 되기 전에
+## AI가 말하지 않은 이름을 찾는 까닭
 
-요즘은 어디 갈지, 뭘 읽을지 AI에게 물어보는 사람이 많아요. 그러다 보면 나만 알던 카페가 어느 날 「요즘 뜨는 곳」으로 소개되기도 해요. 수풀에 숨은 꾀꼬리가 내 취향이고, 탐정 옷을 입은 동물 여섯이 AI예요. 유명해지려고 확인하는 게 아니라 **안 들켜서 기뻐하려고** 확인해요.
+어디 갈지, 뭘 들을지 AI에게 물어보는 사람이 많아요. 그런데 위키백과에 문서가 있는 한국의 섬 이름 510개 중 AI 6곳이 추천한 이름은 61개뿐이에요. 나머지 449개는 AI의 추천만 봐서는 알 수 없어요.
+
+AI의 답변을 모은 자료는 보통 누가 1위인지 보는 데 써요. 여기서는 거꾸로 **답변에 없는 이름**을 찾는 데 써요. 답변에 없는 것은 답변만 봐서는 보이지 않아서, 위키백과에 있는 이름을 하나하나 맞춰 봐요.
+
+| 수풀 | 위키백과에 있는 이름 | AI가 추천한 이름 | 답변에 한 번도 없는 이름 | 수풀에 숨긴 이름 |
+| --- | --- | --- | --- | --- |
+| 섬 | 510개 | 61개 | 329개 | 50개 |
+| 산 | 500개 | 63개 | 321개 | 120개 |
+| 록·인디 밴드 | 301개 | 30개 | 202개 | 85개 |
+| 로맨스 영화 | 753개 | 26개 | 558개 | 49개 |
+
+<sub>2026년 12월 20일까지 4주 동안의 답변 기준이에요. 추천은 아니어도 답변 어딘가에 같은 글자가 있는 이름은 「한 번도 없는 이름」에 넣지 않았어요.</sub>
 
 이럴 때 열어 보세요.
 
+- 다들 가는 곳 말고 다른 섬이나 산을 골라 보고 싶을 때
+- AI 추천에는 안 나오는 밴드나 영화를 하나 알고 싶을 때
 - 단골 카페를 SNS에 올리기 전에, 벌써 AI가 추천하고 있는지 궁금할 때
-- AI가 아직 추천하지 않은 여행지를 고를 때. 위키백과에 문서가 있는 한국의 섬 이름 510개 중 AI 6곳이 추천한 이름은 61개뿐이에요([아직 안 들킨 섬과 산](https://kkoekkori.vercel.app/islands))
-- 친구와 누가 더 꼭꼭 숨은 이름을 아는지 겨룰 때. 이름을 가린 링크로 문제를 내요. 날마다 바뀌는 [오늘의 문제](https://kkoekkori.vercel.app/quiz)도 있어요
-- 지난번에 찾은 이름이 그사이 들켰는지 궁금할 때. 다시 오면 꾀꼬리가 알려 줘요
+- 친구와 누가 더 꼭꼭 숨은 이름을 아는지 겨룰 때
 
-## 결과는 이렇게 나와요
+수풀에 숨은 꾀꼬리가 아직 안 들킨 이름이고, 탐정 옷을 입은 동물 여섯이 AI예요.
 
-2026년 12월 20일까지 모은 답변에서 찾은 실제 결과예요. 종류에 따라 최대 4주 치를 봐요.
+## 수풀에서 이런 이름이 나와요
+
+| 꺼낸 이름 | 사람들이 위키백과에서<br>열어 본 횟수(60일) | AI 6곳이<br>말한 횟수 | GenRank의 질문 | 바로 이어서 할 일 |
+| --- | --- | --- | --- | --- |
+| 소청도(섬) | 162번 | 0번 | [휴양하기 가장 좋은 섬은?](https://www.genrank.com/ko-kr/q/islands-relaxing-getaway-ko) | 지도에서 보기 |
+| 토함산(산) | 218번 | 0번 | [겨울 눈꽃 산행하기 좋은 산 어디야?](https://www.genrank.com/ko-kr/q/travel-mountains-best-general-2) | 지도에서 보기 |
+| 불나방스타쏘세지클럽(밴드) | 234번 | 0번 | [요즘 뜨는 국내 밴드 추천해 줘](https://www.genrank.com/ko-kr/q/music-rock-best-general-2) | 노래 들어 보기 |
+| 김종욱 찾기(영화) | 101번 | 0번 | [한국 로맨스 영화 명작 추천해 줘](https://www.genrank.com/ko-kr/q/film-korean-best-general-3) | 예고편 찾아보기 |
+
+이름마다 어떤 섬이고 어떤 밴드인지 한두 문장으로 알려 줘요. 하나 더 들추거나, 그 이름의 「안 들킴 증서」를 받을 수도 있어요.
+
+수풀에 넣을 이름은 이렇게 골라요.
+
+- **AI가 말하지 않은 이름만.** 질문 1,378개의 답변 글 전체에서 띄어쓰기, 대소문자, 한글과 영문 표기가 다른 것까지 찾아보고, 한 번이라도 있으면 빼요(`scripts/fetch_hidden.mjs`).
+- **사람들이 찾아보는 이름만.** 위키백과 문서를 60일 동안 30번 이상 열어 본 이름을, 많이 열어 본 순서로 종류마다 120개까지 골라요.
+- **꺼내 보여도 괜찮은 이름만.** 무인도와 사라진 섬, 들어갈 수 없는 산, 참사가 있던 곳, 성인 영화는 빼요(`scripts/wiki_groups.mjs`).
+- **매주 다시.** 새 답변이 오면 처음부터 다시 비교해요. 그사이 AI가 말한 이름은 수풀에서 빠지고, 새로 들킨 이름은 [꾀꼬리 소식](https://kkoekkori.vercel.app/news)에 실려요.
+
+## 내가 아는 이름도 찾아봐요
+
+좋아하는 책, 카페, 가수, 게임의 이름을 입력하면 AI 6곳의 답변에서 찾아요. 유명해지려고 확인하는 게 아니라 **안 들켜서 기뻐하려고** 확인해요. 2026년 12월 20일까지 모은 답변에서 찾은 실제 결과예요. 종류에 따라 최대 4주 치를 봐요.
 
 | 찾은 이름 | 추천한 AI | 결과 | GenRank의 질문 |
 | --- | --- | --- | --- |
@@ -47,7 +78,7 @@ AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, �
 | 일의 기쁨과 슬픔 | 3곳 | 12월 20일에 새로 들킴 | [책 잘 안 읽는 사람도 술술 읽히는 책 추천해 줘](https://www.genrank.com/ko-kr/q/books-best-general-2) |
 | 벌새 | 6곳 | 많이 들킴. 4주 내내 나옴 | [한국 독립영화 추천해 줘](https://www.genrank.com/ko-kr/q/film-indie-best-general-2) |
 
-결과 화면에서는 바로 이어서 할 수 있어요. 증서를 이미지로 저장하거나 링크로 보내고, 이름을 가린 문제로 친구에게 내고, 위키백과에 언제부터 있던 이름인지 보고, 모두가 보는 「실시간 현황」에 올려 자랑하고, 다음 이름을 찾아요.
+결과 화면에서는 바로 이어서 할 수 있어요. 증서를 이미지로 저장하거나 링크로 보내고, 이름을 가린 문제로 친구에게 내고, 모두가 보는 「실시간 현황」에 올려 자랑하고, 다음 이름을 찾아요. 다시 오면 지난번에 찾은 이름이 그사이 들켰는지 꾀꼬리가 알려 줘요. 날마다 바뀌는 [오늘의 문제](https://kkoekkori.vercel.app/quiz)도 있어요.
 
 같은 질문을 해도 답변은 매주 달라요. 책, 영화, 음악, 섬, 카페 답변에서 AI 1곳만 추천한 이름은 74%가 4주 중 한 주에만 나왔어요. 그래서 한 주가 아니라 최대 4주를 함께 봐요.
 
@@ -55,14 +86,14 @@ AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, �
 
 <table>
 <tr>
-<th width="33%">안 들킴</th>
-<th width="33%">들켰다가 다시 숨음</th>
-<th width="33%">많이 들킴</th>
+<th width="33%">수풀에서 꺼낸 이름</th>
+<th width="33%">내가 찾은 이름: 안 들킴</th>
+<th width="33%">내가 찾은 이름: 들켰다가 다시 숨음</th>
 </tr>
 <tr>
+<td valign="top"><img src="docs/images/bush.jpg" alt="섬 수풀에서 나온 소청도. 사람들이 위키백과에서 162번 열어 봤고 AI는 0번 말했다. 지도에서 보기, 하나 더 들추기, 증서 받기 단추가 있다" width="100%"></td>
 <td valign="top"><img src="docs/images/result-safe.jpg" alt="승봉도 결과. AI 6곳 모두 못 찾았고 안 들킴 증서가 보인다" width="100%"></td>
 <td valign="top"><img src="docs/images/result-one.jpg" alt="굴업도 결과. Gemini가 한 말을 보여 주고, 12월 13일까지 추천했다가 12월 20일에는 나오지 않았다고 알려 준다" width="100%"></td>
-<td valign="top"><img src="docs/images/result-caught.jpg" alt="벌새 결과. AI 6곳 모두 추천했고, 같은 질문에 AI 3곳이 뭐라고 했는지 보여 준다" width="100%"></td>
 </tr>
 </table>
 
@@ -71,8 +102,9 @@ AI 6곳의 최근 추천에서 찾아 뭐라고 추천했는지 보여 주고, �
 ```text
 GenRank API   매주 AI 6곳에 같은 질문을 하고 모은 답변
 → scripts/    질문을 종류별로 나누고 답변 받기
-→ Supabase    이름을 찾을 때마다 답변 속에서 찾기
-→ site/       증서나 AI가 한 말 보여 주기
+→ scripts/    위키백과의 이름과 비교해 답변에 없는 이름을 수풀에 숨기기
+→ Supabase    내가 아는 이름을 답변 속에서 찾기
+→ site/       꺼낸 이름, 증서, AI가 한 말 보여 주기
 ```
 
 | [API](https://www.genrank.com/api/v2/docs.md) 경로 | 쓰는 곳 |
@@ -83,7 +115,7 @@ GenRank API   매주 AI 6곳에 같은 질문을 하고 모은 답변
 | `/questions/results` | 가장 최근 주에 AI 6곳이 한 답변 받기 |
 | `/questions/{slug}/results` | 지난 주들의 답변 받기 |
 
-- 결과 화면, [꾀꼬리 소식](https://kkoekkori.vercel.app/news), [이름별](https://kkoekkori.vercel.app/name/승봉도)·[질문별](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) 페이지에는 그 답변이 나온 GenRank 질문의 링크와 날짜를 함께 적어요.
+- 수풀에서 꺼낸 이름, 결과 화면, [꾀꼬리 소식](https://kkoekkori.vercel.app/news), [이름별](https://kkoekkori.vercel.app/name/승봉도)·[질문별](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) 페이지에는 GenRank의 그 질문으로 가는 링크와 날짜를 함께 적어요.
 - 새 주의 답변이 나오면 `scripts/update.mjs` 하나로 답변, 페이지, 그림을 모두 새로 만들어요.
 
 ## 직접 돌려 보기
@@ -96,7 +128,7 @@ cd kkoekkori
 node scripts/serve.mjs    # http://localhost:8000
 ```
 
-`site/config.js`의 `url`과 `key`를 빈 글자로 바꾸면 인터넷 없이 이름 7개를 찾아볼 수 있는 체험판이 돼요. 저장소에 있는 `key`는 공개해도 되는 키(publishable key)이고, 비밀 키는 저장소에 두지 않아요.
+수풀 들추기는 저장소에 있는 `site/hidden.json`만으로 돌아가요. `site/config.js`의 `url`과 `key`를 빈 글자로 바꾸면 이름 찾기도 인터넷 없이 이름 7개를 찾아볼 수 있는 체험판이 돼요. 저장소에 있는 `key`는 공개해도 되는 키(publishable key)이고, 비밀 키는 저장소에 두지 않아요.
 
 새 주의 답변으로 갱신하는 명령은 아래와 같아요. 그림까지 찍기 때문에 Node 22 이상과 Edge나 Chrome이 필요해요. 처음 준비하는 법은 [내 답변 자료로 돌리기](#내-답변-자료로-돌리기)에 있어요.
 
@@ -108,6 +140,8 @@ node scripts/update.mjs <API 키 파일> <저장할 폴더> <DB 키 파일>
 
 | 이럴 때 | 이렇게 해요 | 코드 |
 | --- | --- | --- |
+| 수풀에서 이름을 꺼내지 못함 | 8초까지 기다려 보고, 안 되면 까닭을 단추 아래에 적어요. 다시 누르면 새로 받아요 | `site/rustle.js`, `site/app.js` |
+| 수풀의 이름을 모두 꺼냄 | 처음부터 다시 꺼내요 | `site/rustle.js` |
 | 빈칸이거나 이름으로 볼 수 없는 말 | 무엇을 고치면 되는지 입력 칸 아래에 적어요 | `site/shell.js` |
 | 답변에 없는 이름 | 비슷하게 읽히는 이름이 있으면 맞는지 묻고, 없으면 안 들킴 증서를 줘요 | `site/db.js` |
 | 서버 오류 | 서버에 3번까지 요청해요. 그래도 안 되면 적은 이름을 남겨 둔 채 다시 찾아보라고 알려요 | `site/db.js` |
@@ -177,6 +211,10 @@ AI 6곳은 ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI 브리핑, �
    ```bash
    node scripts/fetch_wiki.mjs <저장할 폴더>
    ```
+   그중 수풀에 숨길 이름을 골라요. 문서의 소개와 열어 본 횟수를 받느라 처음 한 번은 10분에서 20분쯤 걸리고, 끊기면 이어서 받아요. 어떤 이름을 뺄지는 `scripts/wiki_groups.mjs`에 적어요.
+   ```bash
+   node scripts/fetch_hidden.mjs <저장할 폴더>
+   ```
 5. 종류별·지역별·이름별·질문별 페이지와 꾀꼬리 소식을 새 답변으로 다시 만들어요. 이름별 페이지는 `site/config.js`의 Supabase에서 찾아 만들기 때문에, 답변을 넣은 다음에 돌려야 해요. 소식에 먼저 싣거나 뺄 이름은 `scripts/news.json`에 적어요. 사이트 주소는 `site/index.html`의 `canonical`에서 가져와요.
    ```bash
    node scripts/build_pages.mjs <저장할 폴더>
@@ -196,20 +234,21 @@ AI 6곳은 ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI 브리핑, �
 ```text
 .
 ├── site/        화면(HTML·CSS·JavaScript). 캐릭터와 풍경은 cast.js, art.js 에서 SVG 로 그려요
-├── scripts/     답변 받기(fetch_answers.mjs), 넣기(load_answers.mjs), 한글·영문 표기 묶기(spellings.mjs), 줄임말과 영어 제목 받기(fetch_nicknames.mjs), 위키백과의 이름과 비교하기(fetch_wiki.mjs), 종류별·지역별·이름별·질문별 페이지와 꾀꼬리 소식 만들기(build_pages.mjs), 게시판 그림(news_front.mjs)과 링크 미리보기 그림(og_pages.mjs) 찍기, 내 컴퓨터에서 띄우기(serve.mjs), 새 주 갱신을 한 번에(update.mjs)
+├── scripts/     답변 받기(fetch_answers.mjs), 넣기(load_answers.mjs), 한글·영문 표기 묶기(spellings.mjs), 줄임말과 영어 제목 받기(fetch_nicknames.mjs), 위키백과의 이름과 비교하기(fetch_wiki.mjs), 수풀에 숨길 이름 고르기(fetch_hidden.mjs, wiki_groups.mjs), 종류별·지역별·이름별·질문별 페이지와 꾀꼬리 소식 만들기(build_pages.mjs), 게시판 그림(news_front.mjs)과 링크 미리보기 그림(og_pages.mjs) 찍기, 내 컴퓨터에서 띄우기(serve.mjs), 새 주 갱신을 한 번에(update.mjs)
 └── supabase/    표와 함수(migrations/), 질문을 종류로 나누는 규칙(kinds.json), 직접 적은 줄임말, 제목만 같은 작품, 체인(names.json)
 ```
 
 ## 알아 둘 점
 
 - 「안 들킴」은 모아 둔 최근 답변에 나오지 않았다는 뜻이에요. AI가 그 이름을 모른다는 뜻은 아니에요.
-- AI가 많이 말했다고 더 좋은 곳이라는 뜻도 아니에요.
+- AI가 많이 말했다고 더 좋은 곳이라는 뜻도, 말하지 않았다고 더 좋은 곳이라는 뜻도 아니에요.
+- 위키백과에 문서가 없는 이름은 수풀에 넣지 못해요.
 - 노래 제목처럼 물어보지 않은 것은 확인할 수 없고, 잘 알려지지 않은 줄임말이나 별명으로 적으면 못 찾을 수 있어요.
 
 ## 출처와 라이선스
 
 - AI 답변 자료: [GenRank.com](https://www.genrank.com)
-- 이름별 페이지의 한 줄 소개: 한국어 [위키백과](https://ko.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)
+- 수풀에서 꺼낸 이름과 이름별 페이지의 소개, 문서를 열어 본 횟수: 한국어 [위키백과](https://ko.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ko)
 - 글꼴: 데브시스터즈의 [쿠키런 글꼴](https://www.cookierunfont.com). MIT가 아니라 [글꼴 라이선스](site/fonts/CookieRun-License.pdf)를 따라요.
 - 아이콘: [Lucide](https://lucide.dev), [ISC](site/icons-license.txt)
 - 코드와 캐릭터 그림: [MIT](LICENSE) © [HwangSlater](https://github.com/HwangSlater)

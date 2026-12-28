@@ -11,5 +11,6 @@ export const unseen = (kind, group, to) => {
       <p>위키백과에 문서가 있는 ${group.word} 이름 ${n(group.total)}개 중 AI 6곳이 추천한 이름은 <b>${n(group.found)}개</b>예요.</p>
       <p>아래 이름은 최근 ${group.span > 1 ? `${group.span}주` : '한 주'} 답변에 한 번도 안 나왔어요.</p>
       <ul>${group.hidden.map((name) => `<li><a href="${to(name)}"><i data-prop="bush" aria-hidden="true"></i><b>${html(name)}</b></a></li>`).join('')}</ul>
+      <p class="unseen-go"><a class="solid" href="./?bush=${encodeURIComponent(kind)}"><i data-icon="search"></i>${WORDS[kind]} 수풀 들춰 보기</a></p>
     </section>`;
 };

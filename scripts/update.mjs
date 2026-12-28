@@ -19,6 +19,7 @@ try {
   await step('줄임말과 영어 제목 받기', 'fetch_nicknames.mjs', folder);
   await step('답 넣기', 'load_answers.mjs', folder, dbKey);
   await step('위키백과의 이름과 비교하기', 'fetch_wiki.mjs', folder);
+  await step('수풀에 숨길 이름 고르기', 'fetch_hidden.mjs', folder);
   await step('쪽 만들기', 'build_pages.mjs', folder, '--again');
   site = start('serve.mjs', [String(PORT)]);
   await step('게시판 그림', 'news_front.mjs', `${SITE}/news`, fileURLToPath(new URL('../site/news-front.webp', import.meta.url)));
