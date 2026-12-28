@@ -2,10 +2,10 @@
 
 # 못 찾겠다 꾀꼬리!
 
-### Some names never come up, however you ask AI
+### The things you love: has AI caught on too?
 
-Lift a bush and out comes a Korean island, mountain, band or film.<br>
-People look these names up, yet none of the six AI services mentioned them in the recent answers we hold.
+Type the name of a book, café, musician, game or island you like.<br>
+We look for it in what six AI services recommended recently and show you what they said. If none of them said it, you get a certificate.
 
 [![Try it](https://img.shields.io/badge/try_it-kkoekkori.vercel.app-e97f4a.svg)](https://kkoekkori.vercel.app)
 [![Data: GenRank.com](https://img.shields.io/badge/data-GenRank.com-607b8f.svg)](https://www.genrank.com)
@@ -14,9 +14,9 @@ People look these names up, yet none of the six AI services mentioned them in th
 
 [한국어](README.md) · **English**
 
-<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="Pressing the island bush sends six animal detectives searching with magnifying glasses. An oriole pops out with the island Socheongdo: people opened its Wikipedia article 162 times, AI mentioned it 0 times" width="820"></a>
+<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="While you type, six animal detectives shut their eyes tight. They search with magnifying glasses, find nothing, and an oriole pops out with a certificate" width="820"></a>
 
-<sub>Socheongdo, a small Korean island, coming out of the island bush. None of the answers we hold from the six, up to December 20, 2026, mention it. The site is in Korean.</sub>
+<sub>Looking for Seungbongdo, a small Korean island. None of the answers we hold from the six, up to December 20, 2026, mention it. The site is in Korean.</sub>
 
 </div>
 
@@ -25,51 +25,20 @@ People look these names up, yet none of the six AI services mentioned them in th
 > **Built for the developer track of the [GenRank.com Contest 2027](https://www.genrank.com/ko-kr/contest).**<br>
 > If you enjoyed it, a star would mean a lot.
 
-## Why look for names AI doesn't mention
+## Before everyone knows about it
 
-People ask AI where to go and what to listen to. Yet Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them. The other 449 stay out of sight if AI recommendations are all you see.
-
-Collected AI answers are usually used to see who ranks first. Here they are used the other way round, to find **the names that aren't in them**. What is missing from the answers can't be seen in the answers, so we check them against the names on Wikipedia one by one.
-
-| Bush | Names on Wikipedia | Recommended by AI | In no answer at all | Hidden in the bush |
-| --- | --- | --- | --- | --- |
-| Islands | 510 | 61 | 329 | 50 |
-| Mountains | 500 | 63 | 321 | 120 |
-| Rock and indie bands | 301 | 30 | 202 | 85 |
-| Romance films | 753 | 26 | 558 | 49 |
-
-<sub>Based on four weeks of answers up to December 20, 2026. A name whose letters turn up anywhere in the answers, even without being recommended, is not counted as "in no answer at all".</sub>
+People ask AI where to go and what to read. Sooner or later, the café only you knew about shows up as a "trending spot". *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is your favourite thing, and the six animals in detective coats are the AI services. You don't check to get famous. You check **to be glad nobody found it**.
 
 Open it when
 
-- you want an island or a mountain other than the ones everybody goes to
-- you want to know a band or a film that AI recommendations leave out
 - you're about to post your favourite café and wonder if AI already recommends it
-- you and a friend want to see who knows the better-hidden name
+- you want a place AI hasn't recommended yet. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
+- you and a friend want to see who knows the better-hidden name. Send a link with the name masked, or play [today's puzzle](https://kkoekkori.vercel.app/quiz)
+- you wonder whether a name you looked up has been found since. Come back and the oriole tells you
 
-*Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" The oriole in the bush is a name nobody has spotted yet, and the six animals in detective coats are the AI services.
+## What you get
 
-## What comes out of the bushes
-
-| Name | Times people opened its<br>Wikipedia article (60 days) | Times the six<br>AIs mentioned it | Question on GenRank | What you can do next |
-| --- | --- | --- | --- | --- |
-| Socheongdo (소청도), an island | 162 | 0 | [Which island is best for a relaxing getaway?](https://www.genrank.com/ko-kr/q/islands-relaxing-getaway-ko) | See it on the map |
-| Tohamsan (토함산), a mountain | 218 | 0 | [Which mountain is good for a winter snow hike?](https://www.genrank.com/ko-kr/q/travel-mountains-best-general-2) | See it on the map |
-| 불나방스타쏘세지클럽, a band | 234 | 0 | [Recommend Korean bands on the rise](https://www.genrank.com/ko-kr/q/music-rock-best-general-2) | Listen to their songs |
-| *Finding Mr. Destiny* (김종욱 찾기), a film | 101 | 0 | [Recommend classic Korean romance films](https://www.genrank.com/ko-kr/q/film-korean-best-general-3) | Look for the trailer |
-
-A sentence or two tells you what each one is. You can lift another bush, or get a "still hidden" certificate for the name.
-
-This is how names get into the bushes.
-
-- **Only names AI hasn't mentioned.** We search the full text of the answers to 1,378 questions, allowing for spacing, letter case and Korean or Latin spelling. One mention and the name is out (`scripts/fetch_hidden.mjs`).
-- **Only names people look up.** The Wikipedia article must have been opened at least 30 times in 60 days. We take up to 120 per bush, most opened first.
-- **Only names that are fine to show.** Uninhabited and vanished islands, mountains you can't enter, places where a disaster happened and adult films are left out (`scripts/wiki_groups.mjs`).
-- **Again every week.** New answers mean a new comparison from scratch. Names AI has mentioned since then leave the bush, and newly spotted names go into [Oriole News](https://kkoekkori.vercel.app/news).
-
-## Look up a name you know
-
-Type the name of a book, café, musician or game you like and we look for it in the answers of the six. You don't check to get famous. You check **to be glad nobody found it**. These are real results from the answers we hold up to December 20, 2026. Depending on the category, that is up to four weeks.
+Real results from the answers we hold up to December 20, 2026. Depending on the category, that is up to four weeks.
 
 | Name | Recommended by | Result | Question on GenRank |
 | --- | --- | --- | --- |
@@ -78,7 +47,7 @@ Type the name of a book, café, musician or game you like and we look for it in 
 | *일의 기쁨과 슬픔*, a book | 3 of 6 | First spotted on December 20 | [Recommend an easy read for someone who rarely reads](https://www.genrank.com/ko-kr/q/books-best-general-2) |
 | *House of Hummingbird* (벌새), a film | 6 of 6 | Widely spotted, in all four weeks | [Recommend Korean indie films](https://www.genrank.com/ko-kr/q/film-indie-best-general-2) |
 
-You can carry on straight from the result: save the certificate as an image or send a link, set a friend a puzzle with the name masked, post it to the live board everyone sees, or look up the next name. Come back later and the oriole tells you if a name you looked up has been found since. There is also a new [puzzle](https://kkoekkori.vercel.app/quiz) every day.
+You can carry on straight from the result: save the certificate as an image or send a link, set a friend a puzzle with the name masked, see since when Wikipedia has had the name, post it to the live board everyone sees, or look up the next name.
 
 AI gives a different answer to the same question each week. In the book, film, music, island and café answers, 74% of the names only one AI service recommended turned up in just one of the four weeks. So we search up to four weeks, not one.
 
@@ -86,14 +55,14 @@ This is how it looks on a phone. Nothing overflows on a screen 360px wide, and t
 
 <table>
 <tr>
-<th width="33%">A name from the bush</th>
-<th width="33%">A name you know: still hidden</th>
-<th width="33%">A name you know: spotted, then hidden again</th>
+<th width="33%">Still hidden</th>
+<th width="33%">Spotted, then hidden again</th>
+<th width="33%">Widely spotted</th>
 </tr>
 <tr>
-<td valign="top"><img src="docs/images/bush.jpg" alt="Socheongdo from the island bush: opened 162 times on Wikipedia, mentioned 0 times by AI, with buttons to see it on the map, lift another bush or get a certificate" width="100%"></td>
 <td valign="top"><img src="docs/images/result-safe.jpg" alt="Result for Seungbongdo: still hidden, with a certificate" width="100%"></td>
 <td valign="top"><img src="docs/images/result-one.jpg" alt="Result for the island Gureopdo: what Gemini said, and a note that it was recommended until December 13 but not on December 20" width="100%"></td>
+<td valign="top"><img src="docs/images/result-caught.jpg" alt="Result for the film House of Hummingbird: all six AI services recommended it, with what three of them said to the same question" width="100%"></td>
 </tr>
 </table>
 
@@ -102,9 +71,8 @@ This is how it looks on a phone. Nothing overflows on a screen 360px wide, and t
 ```text
 GenRank API   answers from six AI services asked the same questions every week
 → scripts/    sort the questions into categories and fetch the answers
-→ scripts/    compare with the names on Wikipedia and hide the ones no answer mentions
-→ Supabase    look for the name you know in the answers
-→ site/       show the hidden name, the certificate, or what the AI said
+→ Supabase    look for the name in the answers each time someone searches
+→ site/       show the certificate, or what the AI said
 ```
 
 | [API](https://www.genrank.com/api/v2/docs.md) route | Used for |
@@ -115,7 +83,7 @@ GenRank API   answers from six AI services asked the same questions every week
 | `/questions/results` | reading the latest week's answers |
 | `/questions/{slug}/results` | reading earlier weeks' answers |
 
-- Names from the bushes, results, [Oriole News](https://kkoekkori.vercel.app/news) and the [name](https://kkoekkori.vercel.app/name/승봉도) and [question](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) pages all link to the question on GenRank and give the date.
+- Results, [Oriole News](https://kkoekkori.vercel.app/news) and the [name](https://kkoekkori.vercel.app/name/승봉도) and [question](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) pages all link to the GenRank question the answer came from, with its date.
 - When a new week is out, `scripts/update.mjs` renews the answers, the pages and the pictures in one go.
 
 ## Run it yourself
@@ -128,7 +96,7 @@ cd kkoekkori
 node scripts/serve.mjs    # http://localhost:8000
 ```
 
-The bushes need nothing but `site/hidden.json`, which is in the repository. Set `url` and `key` in `site/config.js` to empty strings and searching works offline too, with seven sample names. The `key` in the repository is a publishable one, and secret keys are kept out of it.
+Set `url` and `key` in `site/config.js` to empty strings to get an offline demo with seven searchable names. The `key` in the repository is a publishable one, and secret keys are kept out of it.
 
 The command below renews everything for a new week. It also takes pictures, so it needs Node 22 or later and Edge or Chrome. For the first-time setup, see [Run it on your own data](#run-it-on-your-own-data).
 
@@ -140,8 +108,6 @@ node scripts/update.mjs <API key file> <output folder> <DB key file>
 
 | When | What happens | Code |
 | --- | --- | --- |
-| A name can't be fetched from the bush | we wait up to 8 seconds, then say why under the button. Press again to retry | `site/rustle.js`, `site/app.js` |
-| Every name has come out of the bush | it starts over | `site/rustle.js` |
 | The box is empty or the text can't be a name | a line under the box says what to fix | `site/shell.js` |
 | The name isn't in any answer | if a name that sounds like it exists, we ask if that is the one. Otherwise you get the certificate | `site/db.js` |
 | Server error | we send the request up to three times, then keep what you typed and tell you to try again | `site/db.js` |
@@ -211,10 +177,6 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    ```bash
    node scripts/fetch_wiki.mjs <output folder>
    ```
-   Then choose the names to hide in the bushes. The first run takes ten to twenty minutes to fetch each article's introduction and how often it was opened, and it can pick up where it stopped. Names to leave out go in `scripts/wiki_groups.mjs`.
-   ```bash
-   node scripts/fetch_hidden.mjs <output folder>
-   ```
 5. Rebuild the category, neighborhood, name and question pages and the news page from the new answers. The name pages are looked up in the Supabase project set in `site/config.js`, so run this after loading the answers. Names to feature first or leave out of the news go in `scripts/news.json`. The site address is read from `canonical` in `site/index.html`.
    ```bash
    node scripts/build_pages.mjs <output folder>
@@ -234,21 +196,20 @@ Keep the key file and the answers outside the repository. The rules that sort qu
 ```text
 .
 ├── site/        the pages (HTML, CSS, JavaScript). cast.js and art.js draw the characters and scenery in SVG
-├── scripts/     fetch answers (fetch_answers.mjs) and load them (load_answers.mjs), match Korean and Latin spellings (spellings.mjs), fetch abbreviations and English titles (fetch_nicknames.mjs), compare with names on Wikipedia (fetch_wiki.mjs), choose the names to hide (fetch_hidden.mjs, wiki_groups.mjs), build the category, neighborhood, name, question and news pages (build_pages.mjs), take the bulletin board picture (news_front.mjs) and the link preview pictures (og_pages.mjs), run the site locally (serve.mjs), do the whole weekly update in one go (update.mjs)
+├── scripts/     fetch answers (fetch_answers.mjs) and load them (load_answers.mjs), match Korean and Latin spellings (spellings.mjs), fetch abbreviations and English titles (fetch_nicknames.mjs), compare with names on Wikipedia (fetch_wiki.mjs), build the category, neighborhood, name, question and news pages (build_pages.mjs), take the bulletin board picture (news_front.mjs) and the link preview pictures (og_pages.mjs), run the site locally (serve.mjs), do the whole weekly update in one go (update.mjs)
 └── supabase/    tables and functions (migrations/), category rules (kinds.json), hand-written abbreviations, works that only share a title, and chains (names.json)
 ```
 
 ## Good to know
 
 - "Still hidden" means the name didn't appear in the recent answers we hold. It doesn't mean AI has never heard of it.
-- Being mentioned often doesn't mean a place is better, and neither does not being mentioned.
-- A name without an article on Korean Wikipedia can't go into a bush.
+- Being mentioned often doesn't mean a place is better.
 - Things that weren't asked about, such as song titles, can't be checked. Less common nicknames and abbreviations may be missed.
 
 ## Credits and license
 
 - AI answers: [GenRank.com](https://www.genrank.com)
-- Introductions of the names from the bushes and on the name pages, and how often articles were opened: Korean [Wikipedia](https://ko.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- One-line introductions on the name pages: Korean [Wikipedia](https://ko.wikipedia.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Typeface: [CookieRun](https://www.cookierunfont.com) by Devsisters, under [its own license](site/fonts/CookieRun-License.pdf), not MIT
 - Icons: [Lucide](https://lucide.dev), [ISC](site/icons-license.txt)
 - Code and character art: [MIT](LICENSE) © [HwangSlater](https://github.com/HwangSlater)

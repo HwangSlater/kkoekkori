@@ -29,11 +29,7 @@ window.Art = (() => {
   const shrub = '<svg class="shrub" viewBox="0 0 150 84"><path d="M12 84C2 84 0 74 4 64C8 52 16 50 20 48C16 22 34 4 54 6C70 7 80 16 84 26C94 16 122 18 124 44C140 48 150 62 146 74C144 82 140 84 134 84Z"/></svg>';
   const wave = `<svg class="shrub sea" viewBox="0 0 200 60"><path class="t-sea" d="M0 14${'q8 -10 16 0t16 0'.repeat(7)}V60H0Z"/></svg>`;
   THINGS.만화 = THINGS.책;
-  THINGS.산 = `<path class="t-green" d="M2 110L46 26Q54 12 62 26L78 56L86 44Q91 37 96 45L120 110Z"/><path class="t-page" d="M46 26Q54 12 62 26L71 43L62 50L54 42L45 50L37 43Z"/>${face(56, 78)}`;
   const thing = (k) => `<svg class="thing" viewBox="0 0 120 116">${THINGS[k] ?? THINGS.비밀}</svg>${k === '섬' ? wave : shrub}`;
-
-  // 첫 화면에서 들춰 보는 수풀. 섬도 물결이 아니라 수풀 뒤에 숨는다
-  const hideout = (k) => `<svg class="thing" viewBox="0 0 120 116">${THINGS[k]}</svg>${shrub}`;
 
   // ── 풍경에 놓는 것들 ──
   const PROPS = {
@@ -76,8 +72,7 @@ window.Art = (() => {
     root.querySelectorAll('[data-paper]').forEach((el) => paint(el, PAPER[el.dataset.paper]));
     root.querySelectorAll('[data-icon]').forEach((el) => paint(el, icon(el.dataset.icon)));
     root.querySelectorAll('[data-thing]').forEach((el) => paint(el, thing(el.dataset.thing)));
-    root.querySelectorAll('[data-bush]').forEach((el) => paint(el, hideout(el.dataset.bush)));
   };
   const leaves = (n) => Array.from({ length: n }, (_, i) => `<i style="--x:${(i * 6.4 + 2) % 100}%;--d:${(i * 0.17) % 1.5}s;--r:${(i * 47) % 360}deg"></i>`).join('');
-  return { animal, nut, thing, hideout, paper, icon, letters, ACORN, paint, make, fill, leaves, CLIPS };
+  return { animal, nut, thing, paper, icon, letters, ACORN, paint, make, fill, leaves, CLIPS };
 })();

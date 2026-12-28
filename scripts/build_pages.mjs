@@ -1,10 +1,10 @@
-// 첫 화면의 숨은 이름(site/hidden.json), 종류별 쪽(site/books.html 등), 지역별 쪽(site/town/), 이름별 쪽(site/name/), 질문별 쪽(site/question/), 꾀꼬리 소식(news.html), 이용 방법의 질문 수, 바닥글 메뉴, sitemap.xml, robots.txt 를 받은 답으로 다시 쓴다. 새 주의 답을 받을 때마다 돌린다.
+// 종류별 쪽(site/books.html 등), 지역별 쪽(site/town/), 이름별 쪽(site/name/), 질문별 쪽(site/question/), 꾀꼬리 소식(news.html), 이용 방법의 질문 수, 바닥글 메뉴, sitemap.xml, robots.txt 를 받은 답으로 다시 쓴다. 새 주의 답을 받을 때마다 돌린다.
 // 사용: node scripts/build_pages.mjs <답 폴더> [찾기 주소] [--again]   찾기 주소는 이름별 쪽에만 쓴다. 안 적으면 site/config.js 의 것. 같은 주의 답을 더 넣었으면 --again 으로 이름을 모두 다시 찾는다. 답을 넣은(load_answers.mjs) 다음에 돌린다
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { readAnswers, trimmed } from './answers.mjs';
 import { changes } from './changes.mjs';
-import { finds, proof, told } from './home_page.mjs';
+import { proof, told } from './home_page.mjs';
 import { chips, lookUp, namePage } from './name_pages.mjs';
 import { PALS, about, html, newsMain, pick } from './news_page.mjs';
 import { words } from './nicknames.mjs';
@@ -112,12 +112,11 @@ const whereText = () => {
 const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['news', '꾀꼬리 소식'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };
 for (const [file, at] of [['index.html', ''], ['how.html', ''], ['404.html', '/']]) write(file, read(file).replace(/(<nav aria-label="아래 메뉴">)[\s\S]*?(<\/nav>)/, (_, a, b) => a + foot(at) + b));
 for (const file of ['index.html', 'how.html', '404.html']) write(file, read(file).replace(/(<span data-until>)[^<]*/, (_, a) => `${a}${korean(latest)}까지의 AI 답변`));
-// 수풀에 숨긴 이름(fetch_hidden.mjs). 옛 주의 것이면 그사이 들킨 이름이 섞일 수 있어 쓰지 않는다
-const hiddenFile = join(source, 'hidden.json'), pool = existsSync(hiddenFile) ? JSON.parse(readFileSync(hiddenFile, 'utf8')) : {};
-if (pool.week === latest && wiki.week === latest) {
-  write('hidden.json', JSON.stringify({ week: latest, span: weeks.length, asked: pool.asked, until: pool.until, bushes: Object.fromEntries(Object.entries(pool.groups).map(([k, { ask, names }]) => [k, { ask, names }])) }));
-  write('index.html', finds(read('index.html'), { hidden: pool, groups: wiki.groups, question: QUESTION, span: weeks.length })); console.log('수풀', Object.entries(pool.groups).map(([k, g]) => `${k} ${g.names.length}`).join(', '));
-} else { console.error('수풀에 숨긴 이름이 옛 주의 것이에요. node scripts/fetch_hidden.mjs 를 먼저 돌려 주세요'); process.exitCode = 1; }
+// 첫 화면의 섬 구역: 센 수와, 아직 한 번도 안 나온 섬 이름 셋. 지금 적힌 이름이 아직 안 나왔으면 그대로 둔다
+if (wiki.week === latest && wiki.groups['섬']) {
+  const { total, found, hidden } = wiki.groups['섬'], home = read('index.html'), was = [...home.match(/<div class="duo-art isles[\s\S]*?<\/div>/)[0].matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]), next = hidden.filter((n) => !was.includes(n)), now = was.map((n) => (hidden.includes(n) ? n : next.shift() ?? n));
+  write('index.html', home.replace(/(<h2 data-isles>)[^<]*/, (_, a) => `${a}한국의 섬 이름 ${count(total)}개 중 ${count(found)}개만 들켰어요`).replace(/<div class="duo-art isles[\s\S]*?<\/div>/, (art) => art.replace(/<b>[^<]+<\/b>/g, () => `<b>${now.shift()}</b>`)));
+}
 // 첫 화면의 증서와 들킨 이름 구역: 실제 결과와 GenRank 의 그 질문
 if (named) {
   const sample = factsOf({ kinds: ['섬'] }).questions.find((q) => /여행지/.test(q.text)) ?? factsOf({ kinds: ['섬'] }).questions[0], home = proof(read('index.html'), { named, question: QUESTION, sample });

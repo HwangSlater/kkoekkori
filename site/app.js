@@ -1,6 +1,6 @@
-// 첫 페이지의 흐름: 수풀 들추기 → 나온 이름 → 하나 더, 이름 적기 → 찾기 → 결과 → 다른 것 찾기
+// 첫 페이지의 흐름: 적기 → 찾기 → 결과 → 다른 것 찾기
 (() => {
-  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, tagOf, kindName: nameOf, toQuestion } = window.Cards, { Db, Share, Trend, Life, Recall, Wiki, Rustle, KINDS } = window;
+  const { paint, make, leaves } = window.Art, { ORDER, crewOf, eun, eul, hid, stateText, passing, lines, count, certNo, certificate, caught, spot, whichOf, tagOf, kindName: nameOf, toQuestion } = window.Cards, { Db, Share, Trend, Life, Recall, Wiki, KINDS } = window;
   const LONG = 12, CLIP = 20; // 제목 글씨를 줄이는 글자 수, 이름 뒤를 자르는 글자 수
   const EXAMPLES = [['books-fiction-best-general', '한국 현대 소설 추천해 줘'], ['travel-islands-best-general', '국내 섬 여행지 추천해 줘'], ['film-japanese-best-general', '잔잔하고 따뜻한 일본 영화 추천해 줘']]; // 안 나온 이름에 보기로 보여 주는 GenRank 질문
   const DOCS = 4; // 이름이 같은 위키백과 문서를 보여 줄 만큼
@@ -8,9 +8,7 @@
 
   const SEEK_MS = calm ? 700 : 3300, AGAIN_MS = calm ? 400 : 1700; // 여섯이 한 바퀴 뒤지고 돌아오는 시간. 이어서 찾을 때는 빨리 돈다(scene.css 의 --lap)
   const HINT_MS = 3200;                // 적는 칸의 보기가 바뀌는 간격
-  const RUSTLE_MS = calm ? 400 : 1500; // 수풀을 들추는 시간
-  const SEEK_SAY = { panda: '여긴 없어요', cat: '수풀에도 없네요', puppy: '저쪽일까요?' }, RUSTLE_SAY = { panda: '여기도 있어요', cat: '바스락 소리가 나요', puppy: '이쪽이에요!' };
-  const SEEK_LEAD = $('.p-seek .lead').textContent, RUSTLE_LEAD = 'AI 답변에 안 나온 이름을 꺼내고 있어요', NEXT_ASK = $('.next label').textContent;
+  const SEEK_SAY = { panda: '여긴 없어요', cat: '수풀에도 없네요', puppy: '저쪽일까요?' };
   const SHOUT = ['못 찾겠다 꾀꼬리!', '어, 여기 있다!', '여기 있네!', '찾았다!'], SLIPPED = '어디 갔지?'; // SLIPPED 는 들켰다가 다시 숨은 이름
   // 못 찾은 까닭. 서버가 보낸 안내(e.say)가 있으면 그것을 보여 준다
   const LOST = '답변을 불러오지 못했어요. 인터넷을 확인하거나 잠시 후 다시 찾아보세요', why = (e, other = LOST) => e.say || other;
@@ -28,12 +26,6 @@
   const go = (state) => { if (state !== 'home') landed(); page.dataset.state = state; page.classList.remove('typing'); if (state === 'home') away(); }, move = (state) => Life.shift(() => go(state));
   const top = () => { const how = { top: 0, behavior: calm ? 'auto' : 'smooth' }; page.scrollTo(how); scrollTo(how); };
   const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
-  const asking = (on) => page.classList.toggle('asking', on); // 첫 화면은 수풀 들추기로 열리고, 「이름 찾아보기」를 누르면 이름 칸으로 바뀐다
-  // 찾는 장면으로 들어간다. 보던 결과가 있으면 방문 기록을 더하지 않고 바꿔 적는다
-  const enter = (what, near, { name, lead, say, quick }) => {
-    if (near || mark() === HERE) history.replaceState(...note(mark() === HERE ? HERE : NEARBY, what)); else history.pushState(...note(HERE, what)); page.classList.toggle('quick', quick);
-    $('.seek-name').textContent = name; $('.p-seek .lead').textContent = lead; Object.entries(say).forEach(([k, t]) => { $(`.a-${k} .say`).textContent = t; }); move('seek'); top();
-  };
   const acts = (...list) => { const d = make('div', '', 'acts'); d.append(...list); return d; };
 
   const hintOf = (name) => `예: ${name}`, TRIAL = `체험판에서는 ${Db.known.join(', ')}만 찾을 수 있어요`;
@@ -92,7 +84,7 @@
     $('.verdict').replaceChildren(...(d.typed ? [make('span', eul(called)), ' ', make('span', '찾고 있었나요?')] : unsure ? [make('span', '찾던 이름이 맞는지'), ' ', make('span', '봐 주세요')] : d.notMine ? [make('span', eun(called)), ' ', make('span', '다른 뜻으로만 나왔어요')] : safe ? [make('span', `${eul(called)} 찾아봤지만`), ' ', make('span', `AI ${ORDER.length}곳 모두 못 찾았어요`)] : [make('span', eun(called)), ' ', make('span', stateText(d))]));
     (safe ? certificate : caught)(box, d);
     if (unsure) box.append(acts(button('맞아요', 'solid', 'yes', 'check'), button('아니에요', 'plain', 'no', 'close')));
-    $('.next-list').replaceChildren(); $('.next label').textContent = NEXT_ASK;
+    $('.next-list').replaceChildren();
     // 제목과 카드를 먼저 그리고 그 아래는 다음 장면에 더한다. 한꺼번에 그리면 느린 휴대폰에서 화면이 멈춘다
     requestAnimationFrame(() => setTimeout(() => {
       if (now !== d) return; if (!unsure) box.append(boast(d), people(safe, d.unchecked));
@@ -106,7 +98,7 @@
 
   // 못 찾으면 첫 화면에 이름을 도로 적어 두고 까닭을 알린다. 손가락으로 누르는 기기에서는 자판이 튀어나오지 않게 제목으로 옮긴다
   const fail = (name, text) => {
-    asking(true); const q = $('#q'), f = q.form; q.value = name; $('.hint', f).textContent = text; q.setAttribute('aria-invalid', 'true');
+    const q = $('#q'), f = q.form; q.value = name; $('.hint', f).textContent = text; q.setAttribute('aria-invalid', 'true');
     (matchMedia('(pointer: fine)').matches ? q : $('h1')).focus({ preventScroll: true });
   };
   // 하나도 안 나왔으면 다르게 적힌 같은 이름이 있는지 한 번 더 본다. 있으면 그 결과를 보이며 되묻는다. typed 는 적은 그대로 찾은 결과
@@ -130,32 +122,22 @@
   const notMine = ({ typed, ...d }) => (typed && (!typed.spots || typed.sure !== false) ? typed : { ...(typed ?? d), spots: 0, kind: null, sure: true, notMine: true });
   const seek = async (name, typed = false, sense = '', near = false, not = false) => {
     if (leaving) await leaving; const mine = ++turn; busy = mine; now = null; own = typed; half = [name, typed, sense, true, not];
-    const what = [name, sense, not], quick = Boolean(last) || near || page.dataset.state !== 'home'; enter(what, near, { name: `${name} 찾는 중`, lead: SEEK_LEAD, say: SEEK_SAY, quick });
+    const what = [name, sense, not], quick = Boolean(last) || near; if (near || mark() === HERE) history.replaceState(...note(mark() === HERE ? HERE : NEARBY, what)); else history.pushState(...note(HERE, what)); page.classList.toggle('quick', quick);
+    $('.seek-name').textContent = `${name} 찾는 중`;
+    Object.entries(SEEK_SAY).forEach(([k, t]) => { $(`.a-${k} .say`).textContent = t; });
+    move('seek'); top();
     try {
       const [d] = await Promise.all([find(name, sense), wait(quick ? AGAIN_MS : SEEK_MS)]); if (mine !== turn) return;
       if (!d) throw Object.assign(new Error('sample'), { say: TRIAL }); shownFor = String(what); show(not && d.spots && d.sure === false ? notMine(d) : d);
     }
     catch (e) { if (mine === turn) { half = null; leave(); fail(name, why(e)); } }
   };
-  // ── 수풀 들추기: 이름은 rustle.js 가 고른다. kind 를 안 주면 아무 수풀이나, name 을 주면 전에 본 그 이름을 다시 꺼낸다 ──
-  const rummage = async (kind = '', name = '', near = false) => {
-    if (busy && busy === turn) return; if (leaving) await leaving; const mine = ++turn; busy = mine; now = null; last = null; half = null;
-    enter([name, '', false, kind], near, { name: kind ? `${Rustle.wordOf(kind)} 수풀 들추는 중` : '수풀 들추는 중', lead: RUSTLE_LEAD, say: RUSTLE_SAY, quick: true });
-    try {
-      const [it] = await Promise.all([Rustle.pick(kind, name), wait(RUSTLE_MS)]); if (mine !== turn) return; history.replaceState(...note(mark(), [it.name, '', false, it.kind])); busy = 0;
-      $('.shout').textContent = '여기 있었네!'; $('.verdict').classList.toggle('is-long', [...it.name].length > LONG); $('.verdict').replaceChildren(...Rustle.title(it));
-      Rustle.card($('.card-wrap'), it); $('.next-list').replaceChildren(...Rustle.others(it.kind)); $('.next label').textContent = '내가 아는 이름도 찾아볼까요?';
-      Life.shift(() => { away(); go('safe'); }); $('.verdict').focus({ preventScroll: true });
-    }
-    catch { if (mine === turn) { leave(); asking(false); $('.cta .hint').textContent = '숨은 이름을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요'; } }
-  };
-  const replay = (k) => (k[3] ? rummage(k[3], k[0], true) : seek(k[0], null, k[1], true, k[2])); // 방문 기록에 적힌 것을 다시 연다
   const home = () => { turn++; now = null; $$('dialog[open]').forEach((d) => d.close()); if (page.dataset.state !== 'home') { Life.shift(() => { go('home'); if (document.activeElement !== $('#q')) $('h1').focus({ preventScroll: true }); }); top(); } }; // 숨는 결과에 초점이 남지 않게 옮긴다
   // 화면을 첫 화면으로 돌리고, 방문 기록도 결과를 보기 전으로 되돌린다
   // 되돌리는 일은 조금 뒤에 끝난다. 그 전에 새로 찾으면 뒤늦은 popstate 가 새 결과를 지우므로, 끝날 때까지 seek 이 기다린다
   let leaving = null;
   const leave = () => { home(); if (mark() === NEARBY) history.replaceState(null, ''); if (mark() !== HERE || leaving) return; leaving = new Promise((r) => { addEventListener('popstate', () => { leaving = null; r(); }, { once: true }); }); history.back(); };
-  addEventListener('popstate', () => { if (mark() !== HERE) { home(); if (mark() === NEARBY) history.replaceState(null, ''); } else if (page.dataset.state === 'home') { const k = seen(); if (half) seek(...half); else if (last && shownFor === String(k)) { show(last); top(); } else replay(k); } });
+  addEventListener('popstate', () => { if (mark() !== HERE) { home(); if (mark() === NEARBY) history.replaceState(null, ''); } else if (page.dataset.state === 'home') { const k = seen(); if (half) seek(...half); else if (last && shownFor === String(k)) { show(last); top(); } else seek(k[0], null, k[1], true, k[2]); } });
 
   // ── 이름 적는 칸 ───────────────────────────────────────
   $$('.ask').forEach((f) => {
@@ -190,12 +172,10 @@
   };
   document.addEventListener('click', (e) => {
     const at = (s) => e.target.closest(s);
-    if (at('[data-rustle]')) { $('.cta .hint').textContent = ''; rummage(at('[data-rustle]').dataset.rustle); return; }
-    if (at('[data-ask]')) { const on = at('[data-ask]').dataset.ask === 'on'; asking(on); top(); $(on ? '#q' : '.cta button').focus({ preventScroll: true }); return; }
-    if (at('[data-pick]')) { const { pick, exact } = at('[data-pick]').dataset; seek(pick, false, '', false, exact !== undefined); return; } // exact: 수풀에서 꺼낸 이름. 소리가 비슷한 다른 이름을 되묻지 않는다
+    if (at('[data-pick]')) { seek(at('[data-pick]').dataset.pick); return; }
     if (at('[data-act]')) { DO[at('[data-act]').dataset.act](at('[data-act]')); return; }
     if (at('[data-do=close]') || e.target.matches('dialog')) { at('dialog').close(); return; }
-    if (at('[data-home]')) { e.preventDefault(); asking(false); leave(); top(); return; }
+    if (at('[data-home]')) { e.preventDefault(); leave(); top(); return; }
   });
   $('.share').addEventListener('close', () => page.append($('.toast')));
 
@@ -219,8 +199,7 @@
 
   // ── 받은 링크 ──────────────────────────────────────────
   // 친구가 숨긴 이름을 맞힌 뒤 「나도 이름 숨기기」로 온 사람에게 차례를 알려 준다
-  const query = new URLSearchParams(location.search), bush = query.get('bush'); // bush: 종류별 쪽의 「수풀 들춰 보기」에서 온 수풀
-  if (query.has('hide')) { asking(true); const p = $('.from'); p.textContent = '이름을 찾은 다음 친구에게 문제를 내 보세요'; p.hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
+  if (new URLSearchParams(location.search).has('hide')) { const p = $('.from'); p.textContent = '이름을 찾은 다음 친구에게 문제를 내 보세요'; p.hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
 
   // 이름이 붙은 주소로 오면 결과부터 보인다. 이름은 서버로 가지 않게 # 뒤에 둔다
   // 글자가 같은 것이 여럿일 때 고른 종류와 지역은 &in= 뒤에, 「아니에요」를 누른 결과에는 &not 이 붙어 온다
@@ -229,6 +208,6 @@
     if (name && no === TOO_LONG) { history.replaceState(null, '', location.pathname); fail(name, no); } else if (!no) { history.replaceState(null, '', location.pathname); seek(name, near ? false : null, Db.senseOf(sense) ? sense : '', near, not); } };
   // 결과를 보다가 새로 고쳤거나, 다른 쪽에 갔다가 뒤로 왔으면 보던 이름을 다시 찾는다. 주소를 새로 적어 열었으면 첫 화면부터
   const reborn = performance.getEntriesByType('navigation')[0]?.type !== 'navigate', kept = reborn && [HERE, NEARBY].includes(mark()) && location.hash.length < 2 && seen();
-  if (kept) replay(kept); else if (Rustle.wordOf(bush)) { history.replaceState(null, '', location.pathname); rummage(bush, '', document.referrer.startsWith(`${location.origin}/`)); } else { if (location.hash.length < 2) history.replaceState(null, ''); back(document.referrer.startsWith(`${location.origin}/`)); }
+  if (kept) seek(kept[0], null, kept[1], true, kept[2]); else { if (location.hash.length < 2) history.replaceState(null, ''); back(document.referrer.startsWith(`${location.origin}/`)); }
   addEventListener('hashchange', () => back(false)); window.Early.done();
 })();

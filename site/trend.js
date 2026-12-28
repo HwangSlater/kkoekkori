@@ -5,15 +5,15 @@ window.Trend = (() => {
   const ALL = 6, FEW = 5, NEXT = 5, ALIKE = 3, TOP = 3; // AI 수, 이보다 적으면 예시로 채움, 결과 아래 줄 수와 그중 같은 종류, 색을 넣는 순위
   const FACES = ['cat', 'puppy', 'seal', 'panda', 'hamster', 'capybara'];
   const tip = (name, kind = Db.kindOf(name)) => ({ name, kind, tip: true });
-  // 모자라면 찾아볼 만한 이름으로 채운다. 첫 화면에 실린 숨은 이름(build_pages.mjs 가 새 답으로 고쳐 넣는다)과 번갈아 넣는다
-  const hidden = $$('.finds [data-bush]').map((el) => ({ ...tip($('b', el.parentElement).textContent, KINDS[el.dataset.bush] ? el.dataset.bush : '섬'), quiet: true, what: window.Rustle.wordOf(el.dataset.bush) })), tips = Db.known.map((k) => tip(k)).flatMap((t, i) => [hidden[i], t]).filter(Boolean);
+  // 모자라면 찾아볼 만한 이름으로 채운다. 첫 화면에 실린 「아직 안 들킨 섬」(build_pages.mjs 가 새 답으로 고쳐 넣는다)과 번갈아 넣는다
+  const hidden = $$('.isles b').map((b) => ({ ...tip(b.textContent, '섬'), quiet: true })), tips = Db.known.map((k) => tip(k)).flatMap((t, i) => [hidden[i], t]).filter(Boolean);
   const filled = (list, n, skip = '') => [...list, ...tips.filter((t) => !Db.same(t.name, skip) && !list.some((x) => Db.same(x.name, t.name))).slice(0, Math.max(0, n - list.length))];
   let items = filled([], FEW), at = 0, lost = false; // 다 받기 전에 결과가 먼저 나와도 이어서 찾아볼 이름이 있게
 
   const isSafe = (x) => !x.tip && x.spots === 0;
   const mood = (x) => (x.quiet ? ' is-tip is-quiet' : x.tip ? ' is-tip' : isSafe(x) ? ' is-safe' : '');
   const found = (x) => (x.spots === ALL ? `AI ${ALL}곳 모두에 들켰어요` : `AI ${x.spots}곳에 들켰어요`);
-  const ask = (x) => (x.quiet ? `아직 안 들킨 ${window.Cards.ieyo(x.what)}` : `${KINDS[x.kind]?.too ?? '이 이름도'} 찾아볼까요?`);
+  const ask = (x) => (x.quiet ? `아직 안 들킨 ${x.noun ?? '섬이에요'}` : `${KINDS[x.kind]?.too ?? '이 이름도'} 찾아볼까요?`);
   const when = (s) => (s < 60 ? '방금' : s < 3600 ? `${Math.floor(s / 60)}분 전` : s < 86400 ? `${Math.floor(s / 3600)}시간 전` : `${Math.floor(s / 86400)}일 전`);
   const sign = (k) => { const i = make('i'); paint(i, icon(k)); return i; };
 
@@ -22,7 +22,7 @@ window.Trend = (() => {
   now.append(win, sign('down')); $('.top nav').prepend(now);
   const line = (x, i) => {
     const row = make('span', '', `now-row${mood(x)}`);
-    row.append(make('span', x.tip ? '' : String(i + 1), 'now-no'), make('b', x.name), make('span', x.quiet ? `아직 안 들킨 ${x.what}` : x.tip ? '찾아볼까요?' : isSafe(x) ? '안 들킴' : `AI ${x.spots}곳에 들킴`, 'now-say')); return row;
+    row.append(make('span', x.tip ? '' : String(i + 1), 'now-no'), make('b', x.name), make('span', x.quiet ? '아직 안 들킨 섬' : x.tip ? '찾아볼까요?' : isSafe(x) ? '안 들킴' : `AI ${x.spots}곳에 들킴`, 'now-say')); return row;
   };
   const turnTo = (i, still) => {
     if (!items.length) return;
@@ -64,7 +64,7 @@ window.Trend = (() => {
   // ── 결과 아래: 이어서 찾게 ────────────────────────────
   // 찾은 이름의 종류를 알면 같은 종류부터, 모르면 사람들이 올린 이름부터 권한다. 모자라면 다른 종류에서 하나씩. 이미 찾아본 이름은 다시 권하지 않는다
   // 들킨 이름 뒤에는 같은 종류의 아직 안 들킨 이름을 권한다(「이 영화도」의 영화를 떼어 「아직 안 들킨 영화예요」)
-  const hiddenOne = (kind) => ({ quiet: true, what: KINDS[kind].too.match(/^이 (.+)도$/)?.[1] ?? kind });
+  const hiddenOne = (kind) => ({ quiet: true, noun: window.Cards.ieyo(KINDS[kind].too.match(/^이 (.+)도$/)?.[1] ?? kind) });
   const done = [], fresh = (kind, quiet) => (KINDS[kind]?.[quiet ? 'quiet' : 'names'] ?? []).filter((n) => !done.some((x) => Db.same(x, n))).map((n) => ({ ...tip(n, kind), ...(quiet && hiddenOne(kind)) }));
   const next = (box, name, kind, spots = 0) => {
     done.push(name); const out = spots > 0, kinds = Object.keys(KINDS), from = Math.floor(Math.random() * kinds.length);
