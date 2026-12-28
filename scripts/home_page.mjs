@@ -1,7 +1,7 @@
 // 첫 화면(site/index.html)의 소개 구역을 받은 답으로 고쳐 쓴다. 스크립트가 돌기 전에도 실제 결과와 GenRank 의 그 질문으로 가는 링크가 보이게 HTML 에 적어 둔다
 import { PALS, html } from './news_page.mjs';
 
-const SAID = 2, MORE = 3; // 대화로 보일 AI 수, 함께 적는 이름 수
+const SAID = 2, MORE = 3, WHO = 3; // 대화로 보일 AI 수, 함께 적는 이름 수, 추천한 AI 이름을 모두 적는 한도
 const TITLED = new Set(['책', '영화']);
 const day = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}월&nbsp;${d}일`; };
 const eun = (s) => ((s.charCodeAt(s.length - 1) - 0xac00) % 28 > 0 ? '은' : '는'); // 이름은 한글로 끝나는 것만 싣는다
@@ -14,7 +14,8 @@ export const told = (text, { news, named, question, to }) => {
   const { lead, briefs, week } = news, d = named.find((x) => x.name === lead.name); if (!d?.says?.length) return text;
   const ask = (slug, words) => `<a class="link" href="${question}${html(slug)}" target="_blank" rel="noopener">${words}</a>`, since = lead.ask.weeks > 1 ? `지난 ${lead.ask.weeks}주 동안` : '그 전 주에는';
   const said = d.says.slice(0, SAID).map(({ ai, line: [before, hit, after] }) => `\n          <li><span class="pet" data-animal="${PALS[ai][0]}" aria-hidden="true"></span><div><b>${PALS[ai][1]}</b><p>${html(before)}<mark>${html(hit)}</mark>${html(after)}</p></div></li>`).join('');
-  const say = `${called(d)}${eun(d.name)} ${since} 안 나오다가 ${day(week)}에 AI&nbsp;${d.spots}곳이 추천했어요. ${ask(d.slug, 'GenRank.com에서 이 질문 보기')}`;
+  const who = d.ais.length <= WHO ? `(${d.ais.map((ai) => PALS[ai][1].replaceAll(' ', '&nbsp;')).join(', ')})` : ''; // 대화에는 일부만 보이므로 어느 곳인지 적는다
+  const say = `${called(d)}${eun(d.name)} ${since} 안 나오다가 ${day(week)}에 AI&nbsp;${d.spots}곳${who}이 추천했어요. ${ask(d.slug, 'GenRank.com에서 이 질문 보기')}`;
   const more = briefs.slice(0, MORE).map((b) => `\n          <li><a href="${to(b.name)}"><b>${html(b.name)}</b> <span>${html(b.what)}, AI&nbsp;${b.ais.length}곳</span></a> ${ask(b.ask.slug, `“${html(b.ask.text)}”`)}</li>`).join('');
   return [['data-told-ask', html(d.question)], ['data-told-said', `${said}\n        `], ['data-told-say', say], ['data-told-day', `${day(week)}에 새로 들킨 이름`], ['data-told-more', `${more}\n        `]].reduce((t, [mark, body]) => swap(t, mark, body), text);
 };

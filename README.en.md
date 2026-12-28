@@ -16,7 +16,7 @@ We look for it in what six AI services recommended recently and show you what th
 
 <a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="While you type, six animal detectives shut their eyes tight. They search with magnifying glasses, find nothing, and an oriole pops out with a certificate" width="820"></a>
 
-<sub>Looking for Seungbongdo, a small Korean island. In the four weeks up to December 20, 2026, none of the six recommended it. The site is in Korean.</sub>
+<sub>Looking for Seungbongdo, a small Korean island. None of the answers we hold from the six, up to December 20, 2026, mention it. The site is in Korean.</sub>
 
 </div>
 
@@ -29,14 +29,16 @@ We look for it in what six AI services recommended recently and show you what th
 
 People ask AI where to go and what to read. Sooner or later, the café only you knew about shows up as a "trending spot". *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is your favourite thing, and the six animals in detective coats are the AI services. You don't check to get famous. You check **to be glad nobody found it**.
 
-- Before you post your favourite café, check whether AI already recommends it
-- Pick a place few people know. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
-- Send a friend a link with the name masked and let them guess, or play [today's puzzle](https://kkoekkori.vercel.app/quiz)
-- Come back later and the oriole tells you whether the names you looked up have been found since
+Open it when
+
+- you're about to post your favourite café and wonder if AI already recommends it
+- you want a place AI hasn't recommended yet. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
+- you and a friend want to see who knows the better-hidden name. Send a link with the name masked, or play [today's puzzle](https://kkoekkori.vercel.app/quiz)
+- you wonder whether a name you looked up has been found since. Come back and the oriole tells you
 
 ## What you get
 
-Real results from the answers of the four weeks up to December 20, 2026.
+Real results from the answers we hold up to December 20, 2026. Depending on the category, that is up to four weeks.
 
 | Name | Recommended by | Result | Question on GenRank |
 | --- | --- | --- | --- |
@@ -45,9 +47,11 @@ Real results from the answers of the four weeks up to December 20, 2026.
 | *일의 기쁨과 슬픔*, a book | 3 of 6 | First spotted on December 20 | [Recommend an easy read for someone who rarely reads](https://www.genrank.com/ko-kr/q/books-best-general-2) |
 | *House of Hummingbird* (벌새), a film | 6 of 6 | Widely spotted, in all four weeks | [Recommend Korean indie films](https://www.genrank.com/ko-kr/q/film-indie-best-general-2) |
 
-AI gives a different answer to the same question each week. Of the names only one AI service recommended, 74% turned up in just one of the four weeks. So we search up to four weeks, not one.
+You can carry on straight from the result: save the certificate as an image or send a link, set a friend a puzzle with the name masked, see since when Wikipedia has had the name, post it to the live board everyone sees, or look up the next name.
 
-This is how it looks on a phone.
+AI gives a different answer to the same question each week. In the book, film, music, island and café answers, 74% of the names only one AI service recommended turned up in just one of the four weeks. So we search up to four weeks, not one.
+
+This is how it looks on a phone. Nothing overflows on a screen 360px wide, and the introduction turns one page at a time.
 
 <table>
 <tr>
@@ -79,12 +83,12 @@ GenRank API   answers from six AI services asked the same questions every week
 | `/questions/results` | reading the latest week's answers |
 | `/questions/{slug}/results` | reading earlier weeks' answers |
 
-- Results, [Oriole News](https://kkoekkori.vercel.app/news) and the name and question pages all link to the GenRank question the answer came from, with its date.
+- Results, [Oriole News](https://kkoekkori.vercel.app/news) and the [name](https://kkoekkori.vercel.app/name/승봉도) and [question](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) pages all link to the GenRank question the answer came from, with its date.
 - When a new week is out, `scripts/update.mjs` renews the answers, the pages and the pictures in one go.
 
 ## Run it yourself
 
-There is no build step, and Node 18 or later is all you need.
+There is no build step, and Node 18 or later is all you need to run it.
 
 ```bash
 git clone https://github.com/HwangSlater/kkoekkori.git
@@ -92,7 +96,9 @@ cd kkoekkori
 node scripts/serve.mjs    # http://localhost:8000
 ```
 
-Set `url` and `key` in `site/config.js` to empty strings to get an offline demo with seven searchable names. This is the command for a new week. For the first-time setup, see [Run it on your own data](#run-it-on-your-own-data).
+Set `url` and `key` in `site/config.js` to empty strings to get an offline demo with seven searchable names. The `key` in the repository is a publishable one, and secret keys are kept out of it.
+
+The command below renews everything for a new week. It also takes pictures, so it needs Node 22 or later and Edge or Chrome. For the first-time setup, see [Run it on your own data](#run-it-on-your-own-data).
 
 ```bash
 node scripts/update.mjs <API key file> <output folder> <DB key file>
@@ -104,11 +110,11 @@ node scripts/update.mjs <API key file> <output folder> <DB key file>
 | --- | --- | --- |
 | The box is empty or the text can't be a name | a line under the box says what to fix | `site/shell.js` |
 | The name isn't in any answer | if a name that sounds like it exists, we ask if that is the one. Otherwise you get the certificate | `site/db.js` |
-| Server error | we ask up to three times, then keep what you typed and tell you to try again | `site/db.js` |
+| Server error | we send the request up to three times, then keep what you typed and tell you to try again | `site/db.js` |
 | No answer for 8 seconds, or you are offline | we stop waiting and ask you to check your connection | `site/db.js`, `site/app.js` |
 | More than 30 searches a minute | we ask you to wait a moment | `supabase/migrations/` |
-| The GenRank API is busy or the daily limit is used up | the script waits as long as it is told to. At the limit it stops and picks up the next day | `scripts/fetch_answers.mjs` |
-| A new week isn't fully fetched | it isn't loaded, and searches keep using the earlier weeks | `scripts/load_answers.mjs` |
+| The GenRank API is busy or the daily limit is used up | the script waits as long as it is told to. At the limit it saves what it has and stops, and the same command picks up the next day | `scripts/fetch_answers.mjs` |
+| A new week isn't fully fetched | if any category has under 80% of the previous week's questions, that week isn't used and searches keep using the earlier ones | `finish_week` in `supabase/migrations/` |
 
 ## More details
 
