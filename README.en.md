@@ -2,10 +2,10 @@
 
 # 못 찾겠다 꾀꼬리!
 
-### The things you love: has AI caught on too?
+### Which of these did none of six AI services recommend?
 
-Type the name of a book, café, musician, game or island you like.<br>
-We look for it in what six AI services recommended recently and show you what they said. If none of them said it, you get a certificate.
+Three names every Korean knows, and one of them never came up in any of the answers.<br>
+Pick one, then tap each name to see what the AI services actually said. You can also try to beat them with a name of your own.
 
 [![Try it](https://img.shields.io/badge/try_it-kkoekkori.vercel.app-e97f4a.svg)](https://kkoekkori.vercel.app)
 [![Data: GenRank.com](https://img.shields.io/badge/data-GenRank.com-607b8f.svg)](https://www.genrank.com)
@@ -14,9 +14,9 @@ We look for it in what six AI services recommended recently and show you what th
 
 [한국어](README.md) · **English**
 
-<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="While you type, six animal detectives shut their eyes tight. They search with magnifying glasses, find nothing, and an oriole pops out with a certificate" width="820"></a>
+<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="A puzzle with three board games. After picking, Blue Marble turns out to be the one no AI service recommended, and tapping Halli Galli shows what each AI said" width="820"></a>
 
-<sub>Looking for Seungbongdo, a small Korean island. None of the answers we hold from the six, up to December 20, 2026, mention it. The site is in Korean.</sub>
+<sub>The board game puzzle, based on the answers we hold up to December 20, 2026. The site is in Korean.</sub>
 
 </div>
 
@@ -25,20 +25,34 @@ We look for it in what six AI services recommended recently and show you what th
 > **Built for the developer track of the [GenRank.com Contest 2027](https://www.genrank.com/ko-kr/contest).**<br>
 > If you enjoyed it, a star would mean a lot.
 
-## Before everyone knows about it
+## Names everyone knows and AI doesn't recommend
 
-People ask AI where to go and what to read. Sooner or later, the café only you knew about shows up as a "trending spot". *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is your favourite thing, and the six animals in detective coats are the AI services. You don't check to get famous. You check **to be glad nobody found it**.
+More and more people ask AI what to watch and where to go. Yet some names everyone knows never come up. *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is that name, and the six animals in detective coats are the AI services.
+
+<details>
+<summary><b>See the answers to 4 of the 22 puzzles</b></summary>
+
+| Puzzle | Recommended by AI | Never came up | Question asked |
+| --- | --- | --- | --- |
+| Board games | Halli Galli (6 of 6), Rummikub (5) | **Blue Marble** (부루마불) | [Recommend a board game to play with a schoolchild](https://www.genrank.com/ko-kr/q/baby-boardgames-best-general) and 3 more |
+| Idol groups | Fin.K.L (6), Wonder Girls (6) | **T-ara** (티아라) | [Who are the all-time legendary idol groups?](https://www.genrank.com/ko-kr/q/music-kpop-best-general-3) and 1 more |
+| Manga | Dragon Ball (6), Slam Dunk (6) | **Sailor Moon** (세일러문) | [What is the best manga series of all time?](https://www.genrank.com/ko-kr/q/manga-series-all-time-ko) and 3 more |
+| Fried chicken | BBQ (6), Goobne (5) | **Mexicana** (멕시카나) | [Rank the fried chicken chains](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general) |
+
+</details>
 
 Open it when
 
-- you're about to post your favourite café and wonder if AI already recommends it
+- your group chat can't decide what to watch or eat and you want to throw in a puzzle. "Send to a friend" (친구에게 보내기) opens the same one for them
+- you want to beat the AI services with a name you know. You win if none of them recommended it and Wikipedia has an article on it
+- you're about to post your favourite café and wonder if AI already recommends it. If not, you get a certificate
 - you want a place AI hasn't recommended yet. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
-- you and a friend want to see who knows the better-hidden name. Send a link with the name masked, or play [today's puzzle](https://kkoekkori.vercel.app/quiz)
-- you wonder whether a name you looked up has been found since. Come back and the oriole tells you
+
+Come back and you get a puzzle you haven't solved, and the oriole tells you if a name you looked up has been found since. There is also [today's puzzle](https://kkoekkori.vercel.app/quiz), a new one every day.
 
 ## What you get
 
-Real results from the answers we hold up to December 20, 2026. Depending on the category, that is up to four weeks.
+This is what comes back when you type a name under "Search yourself" (직접 찾아보기). Real results from the answers we hold up to December 20, 2026. Depending on the category, that is up to four weeks.
 
 | Name | Recommended by | Result | Question on GenRank |
 | --- | --- | --- | --- |
@@ -84,7 +98,7 @@ GenRank API   answers from six AI services asked the same questions every week
 | `/questions/{slug}/results` | reading earlier weeks' answers |
 
 - Results, [Oriole News](https://kkoekkori.vercel.app/news) and the [name](https://kkoekkori.vercel.app/name/승봉도) and [question](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) pages all link to the GenRank question the answer came from, with its date.
-- When a new week is out, `scripts/update.mjs` renews the answers, the pages and the pictures in one go.
+- When a new week is out, `scripts/update.mjs` renews the answers, the puzzles, the pages and the pictures in one go. If a hidden name gets recommended, its puzzle is dropped (`scripts/picks.mjs`).
 
 ## Run it yourself
 
@@ -129,6 +143,8 @@ We counted these rates ourselves from the 11,982 names in the 249 book, film, mu
 
 The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. We search the questions GenRank asks nationwide (books, films, music, islands, games, shows, people, travel, brands, apps, services and more) and the café and restaurant questions for 75 areas of Korea. Spacing, letter case and Korean particles don't matter. The [how-to page](https://kkoekkori.vercel.app/how#where) lists how many questions each category has and how many weeks of answers we hold, and it is updated whenever new answers go in. Nothing is sent to an AI when you search. We look through answers already collected, so results come back quickly.
 
+- The first page shows three well-known names, one of which none of the six recommended. After you pick, tap a name to see what each AI said about it, or open the full list of questions we looked at, with how many AI services named each one.
+- "Beat them" (이겨 보기) lets you hide a name of the same kind. Made-up names can't win: Wikipedia must have an article of that kind.
 - If your name was found, you see what each AI said to the same question, laid out as a chat, with a link to that question on GenRank. If other questions turned it up too, those are listed as well. When some of the AIs only mention the name in passing, the page says it "appeared in the answers" rather than that they recommended it.
 - You also see which AI recommended it on each date. If one that had dropped it recommends it again, or it has since dropped out of the answers, we say so. We only compare AI services that answered that question on both dates.
 - Different things that share a name, such as the singer 하루 and a restaurant called 하루, are counted separately. You see the one more AI services recommended first, with a link to the other. A novel and its film, or a singer and their song, count together, while works that only share a title, such as the manga 킹덤 and the TV series 킹덤, are counted separately. Two films with the same title fall in one category, so those can't be told apart. Shops in different cities, such as 하루 in Seoul and 하루 in Jinju, are counted separately too, but chains with branches in several cities count together.
@@ -149,7 +165,7 @@ The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and 
 
 You typed it because you want to keep it to yourself, so you decide whether anyone sees it.
 
-- **Searching doesn't store the name on the server.** Only your last five searched names are kept, on your own device, so the oriole can tell you what changed when you come back. Close the speech bubble to erase that name. Other people see a name and its result only if you press "Show it off" (자랑하기) or "Post the result" (결과 올리기).
+- **Searching doesn't store the name on the server.** Only your last five searched names and the puzzles you solved are kept, on your own device, so the oriole can tell you what changed when you come back. Close the speech bubble to erase that name. Other people see a name and its result only if you press "Show it off" (자랑하기) or "Post the result" (결과 올리기).
 - You can take it down any time from the same device, and it disappears after seven days.
 - Names containing phone numbers, web addresses or swear words can't be posted.
 - IP addresses are used only to stop repeat posting and excessive searching, and are kept only as a scrambled value.
@@ -177,7 +193,7 @@ To run it on your own data, you need a [GenRank API key](https://www.genrank.com
    ```bash
    node scripts/fetch_wiki.mjs <output folder>
    ```
-5. Rebuild the category, neighborhood, name and question pages and the news page from the new answers. The name pages are looked up in the Supabase project set in `site/config.js`, so run this after loading the answers. Names to feature first or leave out of the news go in `scripts/news.json`. The site address is read from `canonical` in `site/index.html`.
+5. Rebuild the category, neighborhood, name and question pages and the news page from the new answers. The name pages are looked up in the Supabase project set in `site/config.js`, so run this after loading the answers. Names to feature first or leave out of the news go in `scripts/news.json`. The puzzles on the first page come from `scripts/picks.json`. Each name is looked up again in the new answers, and a puzzle whose hidden name was found is dropped with a notice. The site address is read from `canonical` in `site/index.html`.
    ```bash
    node scripts/build_pages.mjs <output folder>
    ```

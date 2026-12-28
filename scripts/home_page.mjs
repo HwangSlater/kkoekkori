@@ -7,7 +7,7 @@ const day = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}
 const eun = (s) => ((s.charCodeAt(s.length - 1) - 0xac00) % 28 > 0 ? '은' : '는'); // 이름은 한글로 끝나는 것만 싣는다
 const called = (d) => html(TITLED.has(d.kind) ? `「${d.name}」` : d.name);
 // mark 가 붙은 요소의 속을 바꾼다. 안에 같은 태그가 없는 요소에만 쓴다
-const swap = (text, mark, body) => { const at = new RegExp(`(<(\\w+)[^>]* ${mark}(?=[ >])[^>]*>)[\\s\\S]*?(</\\2>)`); if (!at.test(text)) throw new Error(`첫 화면에 ${mark} 자리가 없어요`); return text.replace(at, (_, a, tag, b) => a + body + b); };
+export const swap = (text, mark, body) => { const at = new RegExp(`(<(\\w+)[^>]* ${mark}(?=[ >])[^>]*>)[\\s\\S]*?(</\\2>)`); if (!at.test(text)) throw new Error(`첫 화면에 ${mark} 자리가 없어요`); return text.replace(at, (_, a, tag, b) => a + body + b); };
 
 /** 새로 들킨 이름 하나(머리기사)를 AI 가 한 말 그대로 보여 주고, 같은 날 새로 들킨 이름을 이어 적는다 */
 export const told = (text, { news, named, question, to }) => {

@@ -88,7 +88,7 @@
 .t-page { fill: var(--c-bg); } .t-mark { fill: var(--c-accent); } .t-dark { fill: color-mix(in oklab, var(--c-text) 74%, var(--c-bg)); } .t-panel { fill: color-mix(in oklab, var(--c-accent) 46%, var(--c-bg)); }
 .t-green { fill: var(--bush); } .t-sand { fill: color-mix(in oklab, var(--c-accent) 70%, var(--c-bg)); } .t-sea { fill: color-mix(in oklab, var(--c-text) 27%, var(--c-surface)); }
 .t-trunk { fill: none; stroke: color-mix(in oklab, var(--c-action) 50%, var(--c-text)); stroke-width: 5; stroke-linecap: round; }
-.t-teeth { fill: none; stroke: var(--c-bg); stroke-width: 2.4; stroke-linecap: round; }
+.t-sticks.thin { stroke-width: 2.4; } .t-teeth { fill: none; stroke: var(--c-bg); stroke-width: 2.4; stroke-linecap: round; }
 .t-ring { fill: none; stroke: color-mix(in oklab, var(--c-action) 72%, var(--c-bg)); stroke-width: 9; stroke-linecap: round; }
 .t-sticks { fill: none; stroke: color-mix(in oklab, var(--c-action) 50%, var(--c-text)); stroke-width: 4.5; stroke-linecap: round; } .t-grain { fill: none; stroke: color-mix(in oklab, var(--c-text) 20%, var(--c-bg)); stroke-width: 2.4; stroke-linecap: round; }
 .t-steam { fill: none; stroke: var(--c-bg); stroke-width: 5; stroke-linecap: round; }

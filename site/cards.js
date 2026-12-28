@@ -153,5 +153,5 @@ window.Cards = (() => {
   const lettersText = (n) => (NUM[n] ? `${NUM[n]} 글자` : `${n}글자`);
   const sizeOf = (d) => `${lettersText(window.Secret.lettersOf(d.name).length)} ${window.KINDS[d.kind]?.word ?? '이름'}`;
 
-  return { ORDER, aiName, saysOf, askedAt, toQuestion, pet, crewOf, sizeOf, lettersText, batchim, eun, eul, ieyo, count, hid, stateText, passing, lines, whichOf, tagOf, kindName, foundText, dateText, fromText, certBody, certNo, certificate, caught, spot };
+  return { ORDER, aiName, saysOf, askedAt, toQuestion, pet, crewOf, sizeOf, lettersText, batchim, eun, eul, iga, ieyo, count, hid, stateText, passing, lines, whichOf, tagOf, kindName, foundText, dateText, fromText, certBody, certNo, certificate, caught, spot };
 })();

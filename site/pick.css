@@ -1,0 +1,36 @@
+/* 첫 화면의 문제: 수풀 뒤에 숨은 이름 셋 */
+.page[data-turn=free] :is(.trio, .trio-end, [data-act=free]), .page:not([data-turn=free]) :is(.p-home .ask, .more [data-act=puzzle]), .page[data-turn=told] .p-home .more { display: none; }
+.trio { display: grid; grid-template: repeat(6, auto) / repeat(3, minmax(0, 1fr)); gap: 0 14px; width: min(100%, 512px); margin: 26px auto 0; }
+.pick { position: relative; display: grid; grid-row: 1 / span 6; grid-template-rows: subgrid; justify-items: center; align-content: start; padding: 0 0 4px; background: none; color: inherit; } .pick i { display: block; } .pick svg { display: block; width: 100%; overflow: visible; }
+.pick-art { width: 46%; margin: auto auto -13%; transform: translateY(8%) rotate(-3deg); transform-origin: 50% 100%; transition: transform .4s var(--boing); } .pick:nth-child(2) .pick-art { transform: translateY(8%) rotate(4deg); } .pick-art .shrub { display: none !important; } .pick-art:empty { aspect-ratio: 120 / 116; } .pick-bush:empty { aspect-ratio: 150 / 84; } /* 그림이 오기 전에도 자리를 비워 두어 글이 밀리지 않게 */
+.pick-bush { position: relative; width: 84%; margin: 0 auto; } :is(.pick-bush, .tally) svg { position: static !important; width: 100% !important; margin: 0 !important; }
+.pick > b { position: relative; display: grid; place-items: center; width: 100%; min-height: 56px; margin-top: -16px; padding: 8px 12px; border-radius: 20px; background: var(--c-bg); box-shadow: var(--shade); font-size: var(--fs-lead); line-height: 1.25; text-wrap: balance; }
+.pick:is(:hover, :focus-visible) .pick-art { transform: translateY(-14%) rotate(3deg); } .pick:active > b { transform: scale(.97); }
+.pick.is-out .pick-art { transform: translateY(46%) scale(.8); } .pick.is-in .pick-art { transform: translateY(-22%) scale(1.12); animation: hop .6s var(--boing) 2; } .pick.is-in > b { background: var(--c-action); color: var(--c-on-action); } .pick.is-mine > b { outline: 3px solid var(--c-text); }
+.pick-sum { display: block; margin-top: 4px; font-weight: 700; font-size: var(--fs-small); } .pick-more { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: color-mix(in oklab, var(--c-action) 70%, transparent); } .pick:is(:hover, :focus-visible) .pick-more { text-decoration-color: currentcolor; }
+.trio.is-busy .pick { cursor: default; } .trio.is-busy .pick-more, .is-wait > * { visibility: hidden; } .pick.is-wait > :is(b, .pick-art, .pick-bush) { visibility: visible; } .pick:not(.is-wait) :is(.tally, .pick-sum), .trio-end:not(.is-wait) > * { animation: rise .35s var(--ease) both; }
+
+/* 여섯 자리: 추천한 AI 자리에는 동물, 추천하지 않은 자리에는 수풀 */
+.tally { --s: 24px; display: flex; justify-content: center; align-items: flex-end; gap: calc(var(--s) * .1); margin-top: 12px; } .tally i { flex: none; display: flex; align-items: flex-end; width: var(--s); height: calc(var(--s) * 1.12); } .tally svg { display: block; overflow: visible; } .tally .say { display: none; } .tally svg, .tally svg * { animation: none !important; }
+
+.trio-end { margin-top: 14px; } .trio-end:empty { display: none; } .pick-asked { max-width: 42em; margin-inline: auto; text-wrap: balance; } .pick-asked button.link { display: flex; align-items: center; min-height: 32px; margin-inline: auto; font-weight: 700; } .trio-end .acts { margin-top: 12px; } .trio-end .plain { box-shadow: var(--shade); } .pick-score { margin-top: 10px; font-size: var(--fs-small); color: var(--quiet); }
+[data-turn]:not([data-turn=free]) .p-home .lead > span:first-child { font-size: var(--fs-shout); } .page .p-home .lead.is-told > span:first-child { font-family: var(--f-heading); font-size: var(--fs-h3); }
+/* 정답이 보이는 동안에는 글과 겹치는 게시판과 꾀꼬리의 말을 감춘다 */
+[data-turn=told][data-state=home] :is(.bulletin, .recall, .nut .say) { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+
+/* 자세히 보기 창. 창이 이미 카드라 결과 카드의 바탕과 테이프는 뺀다 */
+.pick-sheet { width: min(100% - 32px, 520px); padding-top: 30px; } .pick-sheet h2:focus { outline: 0; } .pick-sheet h2 { padding: 0 44px; font-size: var(--fs-h3); overflow-wrap: anywhere; } .pick-sheet h3 { margin-top: 22px; font-size: var(--fs-count); } .pick-sheet .tally { --s: 44px; margin-top: 14px; }
+.pick-state { margin-top: 8px; font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-count); } .pick-note { margin-top: 10px; font-size: var(--fs-small); line-height: 1.6; } .pick-note span { display: block; text-wrap: balance; } .pick-found { min-height: 200px; }
+.pick-found .found { margin: 0; padding: 14px 0 0; background: none; box-shadow: none; } .pick-found .found::before { display: none; }
+.pick-asks { margin: 14px 0 0; padding: 0; list-style: none; text-align: left; } .pick-asks li { padding: 11px 2px 12px; } .pick-asks li + li { border-top: 2px dashed color-mix(in oklab, var(--c-text) 16%, var(--c-bg)); } .pick-asks a { display: block; padding: 4px 0; font-weight: 700; } .pick-asks span { display: block; font-size: var(--fs-small); color: var(--quiet); }
+.pick-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 700; } .pick-sheet .acts { margin-top: 16px; }
+
+@media (min-width: 641px) { [data-turn][data-state=home] .center { padding-top: 96px; } [data-turn][data-state=home] h1 { font-size: 60px; } [data-turn=ask][data-state=home] .stage { min-height: max(900px, 100svh); } .has-recall[data-turn=ask][data-state=home] .stage { min-height: max(936px, 100svh); } [data-turn=told][data-state=home] .p-home { padding-bottom: 384px; } }
+@media (max-width: 640px) {
+  .trio { column-gap: 10px; margin-top: 18px; } .pick > b { min-height: 58px; padding: 6px; font-size: var(--fs-body); } .pick .tally { --s: 32px; flex-wrap: wrap; width: 106px; margin-inline: auto; } .pick-sum { font-size: var(--fs-tiny); } .pick-more { min-height: 36px; }
+  .trio-end .acts > .solid { flex: 1 1 100%; } .trio-end .acts > .plain { flex: 1 1 0; padding: 0 12px; } .pick-sheet { width: 100%; } .pick-sheet .tally { --s: 40px; }
+  [data-turn=ask][data-state=home] .p-home { padding-bottom: calc(446px + var(--room)); } [data-turn=told][data-state=home] .p-home { padding-bottom: 356px; }
+}
+@media (max-width: 359px) { .trio-end .acts > .plain { padding: 0 8px; } .trio-end .plain .ico { display: none; } }
+/* 눕힌 휴대폰: 문제와 이름 셋이 한 화면에 들어오게 */
+@media (min-width: 641px) and (max-height: 480px) { [data-turn][data-state=home] .center { padding-top: 66px; } [data-turn][data-state=home] h1 { font-size: 38px; } [data-turn=ask] .p-home .lead > span:last-child { display: none; } [data-turn]:not([data-turn=free]) .p-home .lead { margin-top: 8px; } .trio { margin-top: 12px; } .pick-art { width: 34%; } .pick-bush { width: 62%; } }

@@ -15,7 +15,7 @@
   next.addEventListener('click', () => {
     const from = performance.now() - moved < MOVE_MS ? want : at();
     if (from < dots.children.length - 1) { want = from + 1; moved = performance.now(); pages.scrollTo({ left: want * pages.clientWidth, behavior: calm ? 'auto' : 'smooth' }); return; }
-    talk.close(); $('#q').focus();
+    talk.close(); window.Pick.acts.free();
   });
 
   $('[data-open=talk]').addEventListener('click', () => { fillTalk(); talk.showModal(); pages.scrollLeft = 0; moved = -MOVE_MS; mark(); next.focus({ preventScroll: true }); });

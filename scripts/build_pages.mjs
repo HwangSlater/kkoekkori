@@ -10,6 +10,7 @@ import { PALS, about, html, newsMain, pick } from './news_page.mjs';
 import { words } from './nicknames.mjs';
 import { HOME, count, frame, korean, landing, moreLinks, read, site, write } from './page_frame.mjs';
 import { KINDS, KKO_DB, PAGES, menuOf } from './page_table.mjs';
+import { firstPick, makePicks, picksFile } from './picks.mjs';
 import { questionPage, questionsOf } from './question_pages.mjs';
 import { enrich, spellings, tidy } from './spellings.mjs';
 import { townOf, townPages } from './town_pages.mjs';
@@ -109,7 +110,7 @@ const whereText = () => {
   return `GenRank는 매주 AI ${AI_COUNT}곳에 같은 질문을 하고 답변을 모으는 서비스예요. 그중 질문 ${count(all.size)}개의 답변에서 찾아요. ${lines.join(', ')} 답변이 있어요. 카페와 맛집은 성수, 강릉, 전주 같은 <a class="link" href="town.html">${count(towns.length)}개 지역</a>에서 물어봤어요. ${korean(latest)}까지의 답변 기준이에요.`;
 };
 // 바닥글 메뉴는 종류별 쪽이 늘 때마다 함께 바뀐다. 없는 주소에서 열리는 404 는 주소가 / 로 시작해야 한다
-const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['news', '꾀꼬리 소식'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };
+const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['news', '꾀꼬리 소식'], ['quiz', '오늘의 문제'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };
 for (const [file, at] of [['index.html', ''], ['how.html', ''], ['404.html', '/']]) write(file, read(file).replace(/(<nav aria-label="아래 메뉴">)[\s\S]*?(<\/nav>)/, (_, a, b) => a + foot(at) + b));
 for (const file of ['index.html', 'how.html', '404.html']) write(file, read(file).replace(/(<span data-until>)[^<]*/, (_, a) => `${a}${korean(latest)}까지의 AI 답변`));
 // 첫 화면의 섬 구역: 센 수와, 아직 한 번도 안 나온 섬 이름 셋. 지금 적힌 이름이 아직 안 나왔으면 그대로 둔다
@@ -122,6 +123,9 @@ if (named) {
   const sample = factsOf({ kinds: ['섬'] }).questions.find((q) => /여행지/.test(q.text)) ?? factsOf({ kinds: ['섬'] }).questions[0], home = proof(read('index.html'), { named, question: QUESTION, sample });
   write('index.html', news ? told(home, { news, named, question: QUESTION, to: toName }) : home);
 }
+// 첫 화면의 문제. 찾기에 물어보지 못하면 전에 만든 문제를 그대로 둔다
+const picks = await makePicks(every, { url: lookAt ?? KKO_DB.url, key: KKO_DB.key, file: join(source, 'picks.json'), week: latest, again }).catch((e) => { console.error(`첫 화면의 문제는 그대로 두어요. ${e.message}`); process.exitCode = 1; });
+if (picks) { write('picks.js', picksFile(picks)); write('index.html', firstPick(read('index.html'), picks, { question: QUESTION, korean })); console.log('문제', picks.sets.length); }
 write('how.html', read('how.html').replace(/(<p data-kinds>)[\s\S]*?(<\/p>)/, (_, a, b) => a + whereText() + b));
 
 // 답을 받지 않은 종류와 지역의 쪽은 전에 만든 것을 그대로 둔다
