@@ -48,7 +48,7 @@ Open it when
 - you're about to post your favourite café and wonder if AI already recommends it. If not, you get a certificate
 - you want a place AI hasn't recommended yet. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
 
-Come back and you get a puzzle you haven't solved, and the oriole tells you if a name you looked up has been found since. There is also [today's puzzle](https://kkoekkori.vercel.app/quiz), a new one every day.
+Puzzles come up at random from the ones you haven't solved. When you come back, the oriole tells you if a name you looked up has been found since. There is also [today's puzzle](https://kkoekkori.vercel.app/quiz), a new one every day.
 
 ## What you get
 
