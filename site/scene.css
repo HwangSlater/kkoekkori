@@ -115,7 +115,7 @@
 }
 
 @media (max-width: 640px) {
-  .page:is([data-state=safe], [data-state=caught]) .stage { min-height: 516px; } :is([data-state=safe], [data-state=caught]) .lone { display: none; } :is([data-state=safe], [data-state=caught]) .on-far:nth-of-type(7) { --b: 214px; --w: 84px; }
+  .page:is([data-state=safe], [data-state=caught]) .stage { min-height: 516px; } :is([data-state=safe], [data-state=caught]) .lone { display: none; } :is([data-state=safe], [data-state=caught]) .on-far:nth-of-type(7) { left: 99%; bottom: 196px; width: 86px; margin-left: -43px; }
   .hills { height: 380px; } .actor { width: 102px; margin-left: -51px; }
   .a-puppy { --x: 18%; --b: 190px; --go: 50px; --back: -20px; } .a-panda { --x: 82%; --b: 184px; --go: -60px; --back: 10px; }
   .a-cat { --x: 32%; --b: 104px; --go: -50px; --back: 60px; } .a-seal { --x: 71%; --b: 82px; --go: 40px; --back: -60px; }
@@ -123,7 +123,7 @@
   .b1 { --x: 6%; --b: 134px; --w: 96px; } .b2 { --x: 97%; --b: 110px; --w: 92px; } .b3 { --b: 92px; --w: 134px; } .stump { left: 37%; bottom: 4px; width: 84px; } .grass { width: 22px; }
   .nut { width: 90px; margin-left: -45px; bottom: 82px; }
   [data-state=safe] .nut { width: 116px; margin-left: -58px; bottom: 92px; } [data-state=caught] .nut { width: 104px; margin-left: -52px; bottom: 94px; }
-  .sun { width: 66px; top: 432px; right: 40%; } .page[data-state=seek] .sun { top: 84px; right: 4%; } .page:is([data-state=safe], [data-state=caught]) .sun { top: 196px; right: 33%; width: 54px; } .cloud { scale: .5; } .c1 { left: -21%; top: 34px; } .c4, .sign { display: none; } .c2 { right: -16%; top: 440px; } .c3 { left: -4%; top: 428px; }
+  .sun { width: 66px; top: 432px; right: 40%; } .page[data-state=seek] .sun { top: 84px; right: 4%; } .page:is([data-state=safe], [data-state=caught]) .sun { top: 212px; right: 35%; width: 50px; } .cloud { scale: .5; } .c1 { left: -21%; top: 34px; } .c4, .sign { display: none; } .c2 { right: -16%; top: 440px; } .c3 { left: -4%; top: 428px; }
   /* 첫 화면은 단추까지 담고, 해는 게시판 왼쪽으로 내려온다 */
   [data-state=home] .stage { min-height: max(816px + var(--room) + var(--pill), 100svh); } [data-state=home] .sun { top: auto; bottom: 330px; right: auto; left: 3%; }
   .stage .tree { scale: .72; } .butterfly { width: 24px; }
@@ -134,4 +134,3 @@
 
 @media (prefers-reduced-motion: reduce) { .stage .nut { transform: translateY(-10px); } }
 
-@media (max-width: 359px) { :is([data-state=safe], [data-state=caught]) .on-far:nth-of-type(7) { --b: 196px; --w: 66px; } }

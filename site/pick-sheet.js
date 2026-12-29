@@ -1,6 +1,6 @@
 // 문제의 자세히 보기 창: 이름마다 AI 가 뭐라고 했는지, 실제로 어떤 질문을 했는지. 문제를 푸는 흐름은 pick.js 에 있다
 window.PickSheet = (() => {
-  const { make, animal, fill, paint } = window.Art, { page, $, button } = window.Shell, { ORDER, eun, toQuestion, caught, count, dateText } = window.Cards, { Db, KINDS } = window, { questions: texts, until, asked } = window.PICKS;
+  const { make, animal, fill, paint } = window.Art, { page, $, button, toast } = window.Shell, { ORDER, eun, toQuestion, caught, count, dateText } = window.Cards, { Db, KINDS } = window, { questions: texts, until, asked, fact } = window.PICKS;
   const SIX = 'AI 여섯', LOST = '답변을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요';
   const acts = (...l) => { const d = make('div', '', 'acts'); d.append(...l); return d; }, spans = (p, ...l) => { p.replaceChildren(...l.flatMap((t) => [t.nodeType ? t : make('span', t), ' '])); return p; }, line = (...l) => { const x = make('span'); x.append(...l); return x; };
   const hiddenOf = (s) => s.names.find(([, ais]) => !ais)[0];
@@ -16,6 +16,17 @@ window.PickSheet = (() => {
   const when = (s) => `${dateText(until)}까지${s.weeks > 1 ? ` ${s.weeks}주 동안` : ''}`, never = (s) => `${eun(hiddenOf(s))} 다른 질문까지 모두 ${count(asked)}개의 답변에도 안 나왔어요.`;
   const questions = (s) => show(`${s.short ?? s.word}, 이렇게 물었어요`, spans(make('p', '', 'pick-note'), `${SIX}에게 똑같이 물었어요.`, '질문을 누르면 GenRank.com에서 답변을 볼 수 있어요.'), asksList(s, s.asks), ...(s.more.length ? [make('h3', '다른 질문에서도 나왔어요'), asksList(s, s.more)] : []), make('p', never(s), 'pick-note'), make('p', `${when(s)} 모은 답변이에요.`, 'pick-note is-quiet'), pageLink(s));
 
+  // 공유 창으로 보내고, 못 여는 브라우저에서는 복사한다
+  const paste = async (text, done, lost) => { try { await navigator.clipboard.writeText(text); toast(done); } catch { toast(lost); } };
+  const pass = async (text, url, what) => {
+    try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    await paste(`${text}\n${url}`, `${what} 복사했어요. 원하는 곳에 붙여넣으세요`, `복사하지 못했어요. 이 주소를 보내 주세요: ${url}`);
+  };
+  // 안 나온 드라마를 본 다음에 할 일: 시청률을 넣어 AI에게 다시 묻기, 단톡방에 목록 보내기
+  const TEN = 10, floor = Math.floor(Math.min(...fact.hidden.map(([, rate]) => rate)) / TEN) * TEN, [[one], [two]] = fact.hidden;
+  const words = () => { const text = `시청률 ${floor}%를 넘긴 한국 드라마를 모두 알려 줘. ${one}, ${two}처럼 오래된 드라마도 빼지 말고.`; return paste(text, '복사했어요. 쓰는 AI에 붙여넣어 물어보세요', `복사하지 못했어요. AI에게 이렇게 물어보세요: ${text}`); };
+  const passFact = () => pass(`${SIX}이 한 번도 추천하지 않은 국민 드라마 ${fact.hidden.length}편\n${fact.hidden.map(([name, rate]) => `- ${name} ${rate}%`).join('\n')}\n이 중에 뭐 봤어요?`, new URL('./', location.href).href, '목록을');
+
   const looks = new Map(); let seen = []; // 한 번 본 결과는 다시 묻지 않는다. seen 은 지금 열어 본 문제와 이름
   const detail = async (s, name) => {
     const ais = s.names.find(([n]) => n === name)[1]; seen = [s, name];
@@ -25,5 +36,5 @@ window.PickSheet = (() => {
     if (!card.isConnected) return; if (!d) { say.textContent = why; card.append(acts(button('다시 불러오기', 'plain', 'set-again', 'undo'))); return; }
     looks.set(name, d); caught(card, { ...d, kin: [], twin: undefined }); if ($('.found-also', card)) $('.found-also', card).open = true; // 이름이 같은 다른 것으로 가는 단추는 이름 찾기 결과에만 둔다
   };
-  return { SIX, acts, spans, line, hiddenOf, tally, questions, detail, again: () => detail(...seen) };
+  return { SIX, acts, spans, line, hiddenOf, tally, questions, pass, words, passFact, detail, again: () => detail(...seen) };
 })();

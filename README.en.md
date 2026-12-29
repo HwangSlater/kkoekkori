@@ -32,39 +32,53 @@ Ask AI what to watch or where to go and you only see the names it picked. A name
 We searched every answer six AI services gave to 1,378 recommendation questions collected by GenRank.com.
 
 - **12 of the 20 highest-rated Korean dramas never came up.** There are nine drama questions, such as [What are the best Korean dramas of all time?](https://www.genrank.com/ko-kr/q/korean-dramas-all-time-ko), yet *You and I* (그대 그리고 나, 66.9% of households), *Sons and Daughters* (아들과 딸, 61.1%) and *Eyes of Dawn* (여명의 눈동자, 58.4%) are in none of the answers. Eight did come up: *First Love*, *What Is Love*, *Sandglass*, *Hur Jun*, *A Sunny Place of the Young*, *Taejo Wang Geon*, *Jewel in the Palace* and *Jealousy*.
-- **449 of 510 Korean island names never came up.** These are all the islands Korean Wikipedia has articles on ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands)).
+- **Asking pointedly changed that.** All 25 Korean films with over ten million admissions came up in the answers to [Which Korean films passed ten million admissions?](https://www.genrank.com/ko-kr/q/film-korean-best-general) Yet seven of them, including *The King and the Clown* (왕의 남자), *The Attorney* (변호인) and *Haeundae* (해운대), are in none of the answers to the other 48 film questions.
 - Household names such as Blue Marble, T-ara and Sailor Moon were missing too. We turned 158 of them into puzzles.
 
-<details>
-<summary><b>See the answers to 4 of the other 158 puzzles</b></summary>
-
-| Puzzle | Recommended by AI | Never came up | Question asked |
-| --- | --- | --- | --- |
-| Board games | Halli Galli (6 of 6), Rummikub (5) | **Blue Marble** (부루마불) | [Recommend a board game to play with a schoolchild](https://www.genrank.com/ko-kr/q/baby-boardgames-best-general) and 3 more |
-| Idol groups | Fin.K.L (6), Wonder Girls (6) | **T-ara** (티아라) | [Who are the all-time legendary idol groups?](https://www.genrank.com/ko-kr/q/music-kpop-best-general-3) and 1 more |
-| Manga | Dragon Ball (6), Slam Dunk (6) | **Sailor Moon** (세일러문) | [What is the best manga series of all time?](https://www.genrank.com/ko-kr/q/manga-series-all-time-ko) and 3 more |
-| Fried chicken | BBQ (6), Goobne (5) | **Mexicana** (멕시카나) | [Rank the fried chicken chains](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general) |
-
-</details>
-
 <sub>Ratings are the peak Nielsen nationwide figures listed in Wikipedia's [Korean drama](https://en.wikipedia.org/wiki/Korean_drama) article. "Never came up" means the name is not in the answers we hold, not that AI has never heard of it.</sub>
+
+## Open it when your group chat is picking a drama for the weekend
+
+It is for the person who, on a Friday evening, asks AI what to watch and keeps getting the shows they already know. Everything you might do next is on the same screen as the result.
+
+| When | What you do right there |
+| --- | --- |
+| You can't settle on a drama | see the 12 dramas AI left out, with their ratings, and send the list to your chat (목록 보내기) |
+| AI keeps recommending the same things | copy a ready-made question that asks by viewer rating (AI에게 물을 말 복사) and paste it into the AI you use |
+| You want a quick match | solve five puzzles and send the same five to a friend (친구와 겨루기) |
+| You're about to post your favourite café | check under [Name search](https://kkoekkori.vercel.app/find) whether AI already recommends it |
+
+New answers come in every week. If the answer to a puzzle you solved, or a name you looked up, has been recommended since, the oriole tells you on your next visit. There are 159 puzzles, and "Another round" (한 판 더) starts with the ones you haven't solved.
 
 ## Five puzzles against a friend
 
 *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is the name AI left out, and the six animals in detective coats are the AI services.
 
 1. The first puzzle is there as soon as the page opens. No sign-up, no typing: tap one of three.
-2. You then see how many AI services recommended each name. Tap a name to read what each AI said, or "See all questions" (질문 모두 보기) for the actual questions, each linked to GenRank.com. In the drama puzzle's answer, tap a TV hiding in the bushes and it tells you the title and rating of a drama that never came up.
-3. After five puzzles you get a scoreboard. "Challenge a friend" (친구와 겨루기) sends a link with **the same five puzzles**, and the two scores appear side by side. The score lives only in the link, not on a server.
-4. "Another round" (한 판 더) deals five more from the ones you haven't solved. There are 159 in all, from TV shows and snacks to webtoons and travel spots.
+2. You then see how many AI services recommended each name. Tap a name to read what each AI said, or "See all questions" (질문 모두 보기) for the actual questions, each linked to GenRank.com.
+3. After five puzzles you get a scoreboard. A friend who opens your link solves **the same five puzzles**, and the two scores appear side by side. The score lives only in the link, not on a server.
 
-<p align="center"><img src="docs/images/round.jpg" alt="Three phone screens: the drama puzzle, the answer with 12 dramas hiding in the bushes and 8 on the hill, and the scoreboard showing 4 to 3 against a friend" width="760"></p>
+## Made to play one-handed on a phone
 
-Open it when
+<p align="center"><img src="docs/images/round.jpg" alt="Three phone screens: the drama puzzle, the answer showing how many AI services recommended each name, and the scoreboard showing 4 to 3 against a friend" width="760"></p>
 
-- your group chat can't decide what to watch or eat and you want a quick match
-- AI keeps recommending the same things and you want a classic it leaves out. The 12 missing dramas are listed with their ratings
-- you're about to post your favourite café and wonder if AI already recommends it. Check it under [Name search](https://kkoekkori.vercel.app/find)
+- The puzzle and all three names fit on the first screen. We checked for overflow at widths of 320, 360, 390 and 430px and in landscape.
+- Apart from links inside sentences, every button and link is at least 44px in both directions.
+- On short screens the page moves up by itself after you answer, just enough to show the next button.
+- Details open in a sheet from the bottom, and the page behind it stays still. The introduction turns one page at a time.
+- If the device is set to reduce motion, the animations stop.
+
+## When there is no result, or it is slow
+
+| When | What happens | Code |
+| --- | --- | --- |
+| The box is empty or the text can't be a name | a line under the box says what to fix | `site/shell.js` |
+| The name isn't in any answer | if a name that sounds like it exists, we ask if that is the one. Otherwise you get the certificate | `site/db.js` |
+| Server error | we send the request up to three times, then keep what you typed and tell you to try again | `site/db.js` |
+| No answer for 8 seconds, or you are offline | we stop waiting and ask you to check your connection | `site/db.js`, `site/app.js` |
+| More than 30 searches a minute | we ask you to wait a moment | `supabase/migrations/` |
+| The GenRank API is busy or the daily limit is used up | the script waits as long as it is told to. At the limit it saves what it has and stops, and the same command picks up the next day | `scripts/fetch_answers.mjs` |
+| A new week isn't fully fetched | if any category has under 80% of the previous week's questions, that week isn't used and searches keep using the earlier ones | `finish_week` in `supabase/migrations/` |
 
 ## How we use GenRank data
 
@@ -100,9 +114,11 @@ Type a book, café, singer or game into [Name search](https://kkoekkori.vercel.a
 
 You can carry on straight from the result: save the certificate as an image or send a link, set a friend a puzzle with the name masked, see since when Wikipedia has had the name, post it to the live board everyone sees, or look up the next name.
 
+We looked up all 510 Korean islands that have an article on Korean Wikipedia, and 449 never came up. The names still in hiding are listed under [islands and mountains](https://kkoekkori.vercel.app/islands).
+
 AI gives a different answer to the same question each week. In the book, film, music, island and café answers, 74% of the names only one AI service recommended turned up in just one of the four weeks. So we search up to four weeks, not one.
 
-This is how it looks on a phone. Nothing overflows on a screen 360px wide, and the introduction turns one page at a time.
+This is how a search looks on a phone.
 
 <table>
 <tr>
@@ -135,19 +151,19 @@ The command below renews everything for a new week. It also takes pictures, so i
 node scripts/update.mjs <API key file> <output folder> <DB key file>
 ```
 
-## When there is no result, or it is slow
-
-| When | What happens | Code |
-| --- | --- | --- |
-| The box is empty or the text can't be a name | a line under the box says what to fix | `site/shell.js` |
-| The name isn't in any answer | if a name that sounds like it exists, we ask if that is the one. Otherwise you get the certificate | `site/db.js` |
-| Server error | we send the request up to three times, then keep what you typed and tell you to try again | `site/db.js` |
-| No answer for 8 seconds, or you are offline | we stop waiting and ask you to check your connection | `site/db.js`, `site/app.js` |
-| More than 30 searches a minute | we ask you to wait a moment | `supabase/migrations/` |
-| The GenRank API is busy or the daily limit is used up | the script waits as long as it is told to. At the limit it saves what it has and stops, and the same command picks up the next day | `scripts/fetch_answers.mjs` |
-| A new week isn't fully fetched | if any category has under 80% of the previous week's questions, that week isn't used and searches keep using the earlier ones | `finish_week` in `supabase/migrations/` |
-
 ## More details
+
+<details>
+<summary><b>See the answers to 4 of the other 158 puzzles</b></summary>
+
+| Puzzle | Recommended by AI | Never came up | Question asked |
+| --- | --- | --- | --- |
+| Board games | Halli Galli (6 of 6), Rummikub (5) | **Blue Marble** (부루마불) | [Recommend a board game to play with a schoolchild](https://www.genrank.com/ko-kr/q/baby-boardgames-best-general) and 3 more |
+| Idol groups | Fin.K.L (6), Wonder Girls (6) | **T-ara** (티아라) | [Who are the all-time legendary idol groups?](https://www.genrank.com/ko-kr/q/music-kpop-best-general-3) and 1 more |
+| Manga | Dragon Ball (6), Slam Dunk (6) | **Sailor Moon** (세일러문) | [What is the best manga series of all time?](https://www.genrank.com/ko-kr/q/manga-series-all-time-ko) and 3 more |
+| Fried chicken | BBQ (6), Goobne (5) | **Mexicana** (멕시카나) | [Rank the fried chicken chains](https://www.genrank.com/ko-kr/q/restaurant-brands-best-general) |
+
+</details>
 
 | Mentioned by | Result | Seen in only one of the four weeks |
 | --- | --- | --- |

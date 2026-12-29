@@ -63,11 +63,14 @@
 .tell-nut .hop-in { width: 132px; margin: 0 auto; } .tell-nut .bush { --x: 50%; --b: 0px; --w: 214px; }
 .crowd { position: relative; aspect-ratio: 1.36; }
 .crowd::before { content: ""; position: absolute; inset: 40% 0 0; border-radius: 48% 52% 46% 54% / 62% 56% 44% 38%; background: var(--hill-front); }
-.crowd span { position: absolute; left: var(--l); bottom: var(--u); width: var(--w); }
+.crowd > span { position: absolute; left: var(--l); bottom: var(--u); width: var(--w); }
 .crowd .tree { bottom: 52%; } .crowd .tree:nth-of-type(1) { left: 5%; } .crowd .tree:nth-of-type(2) { left: 84%; scale: .8; } .crowd .cloud { top: 2%; left: 62%; scale: .6; } .crowd .puff { fill: var(--c-surface); } .crowd .puff-low { fill: color-mix(in oklab, var(--c-surface) 82%, var(--c-text)); opacity: .5; }
-.crowd span .say { display: none; }
-.crowd span:nth-of-type(1) { --l: 34%; --u: 42%; --w: 32%; } .crowd span:nth-of-type(2) { --l: 8%; --u: 32%; --w: 27%; } .crowd span:nth-of-type(3) { --l: 65%; --u: 31%; --w: 27%; }
-.crowd span:nth-of-type(4) { --l: 22%; --u: 10%; --w: 27%; } .crowd span:nth-of-type(5) { --l: 45%; --u: 4%; --w: 23%; } .crowd span:nth-of-type(6) { --l: 65%; --u: 7%; --w: 25%; }
+.crowd > span .say { display: none; }
+.crowd > span:nth-of-type(1) { --l: 34%; --u: 42%; --w: 32%; } .crowd > span:nth-of-type(2) { --l: 8%; --u: 32%; --w: 27%; } .crowd > span:nth-of-type(3) { --l: 65%; --u: 31%; --w: 27%; }
+.crowd > span:nth-of-type(4) { --l: 22%; --u: 10%; --w: 27%; } .crowd > span:nth-of-type(5) { --l: 45%; --u: 4%; --w: 23%; } .crowd > span:nth-of-type(6) { --l: 65%; --u: 7%; --w: 25%; }
+/* 겨루기 소개: 나무 점수판을 둘러싼 넷 */
+.rivals .score { position: absolute; left: 50%; top: 17%; width: 58%; margin: 0; padding: 14px 14px 16px; translate: -50% 0; } .rivals .score-side { padding: 8px 6px 6px; } .rivals .score::before, .rivals .score::after { height: 46%; } .rivals .score .is-me b { animation: none; }
+.rivals > span:nth-of-type(1) { --l: 1%; --u: 24%; --w: 26%; } .rivals > span:nth-of-type(2) { --l: 74%; --u: 25%; --w: 26%; } .rivals > span:nth-of-type(3) { --l: 19%; --u: 3%; --w: 27%; } .rivals > span:nth-of-type(4) { --l: 54%; --u: 2%; --w: 26%; }
 .proof { position: relative; padding: 40px 10px 20px; } .proof-cert { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; rotate: -3deg; transition: rotate .5s var(--boing); } .proof:hover .proof-cert { rotate: 1deg; }
 .proof-nut { position: absolute; right: calc(50% - 172px); top: -52px; width: 112px; transform-origin: 50% 100%; animation: bounce 2.6s ease-in-out infinite; }
 /* AI 가 한 말: 결과 카드의 대화(cert.css)를 그대로 쓰고, 보일 때 차례로 나온다 */

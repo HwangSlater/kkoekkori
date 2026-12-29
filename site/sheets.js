@@ -3,7 +3,7 @@
   const { make, fill } = window.Art, { page, $, $$, calm } = window.Shell;
   const talk = $('.talk'), pages = $('.talk-pages'), dots = $('.talk-dots'), next = $('.talk-next');
 
-  const leaf = (from) => { const p = make('div', '', 'talk-page'), top = make('div', '', 'talk-art'), say = make('div', '', 'talk-say'), art = $('.duo-art', from).cloneNode(true); art.classList.remove('off'); art.classList.add('seen'); top.append(art); say.append(...$$('h2, p', $('.duo-text', from)).map((x) => x.cloneNode(true))); p.append(top, say); return p; };
+  const leaf = (from) => { const p = make('div', '', 'talk-page'), top = make('div', '', 'talk-art'), say = make('div', '', 'talk-say'), art = $('.duo-art', from).cloneNode(true); art.classList.remove('off'); art.classList.add('seen'); top.append(art); say.append(...$$('h2, p:not(.only-wide)', $('.duo-text', from)).map((x) => x.cloneNode(true))); p.append(top, say); return p; };
   const fillTalk = () => {
     const first = $('template', talk).content.cloneNode(true); fill(first);
     pages.replaceChildren(first, ...$$('main > .duo').map(leaf)); dots.replaceChildren(...$$('.talk-page', pages).map(() => make('i')));
