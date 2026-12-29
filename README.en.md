@@ -2,9 +2,9 @@
 
 # 못 찾겠다 꾀꼬리!
 
-### Of the 20 highest-rated Korean dramas ever, how many did six AI services never recommend?
+### *Sandglass*, *Jewel in the Palace*, *Lovers in Paris*: which one did six AI services never recommend?
 
-Twelve. Neither *Eyes of Dawn* nor *Lovers in Paris* came up in any recommendation.<br>
+*Lovers in Paris*. Of the 20 highest-rated Korean dramas ever, 12 never came up in any recommendation.<br>
 Guess the names everyone knows but AI leaves out, five puzzles a round, then send the same five to a friend.
 
 [![Try it](https://img.shields.io/badge/try_it-kkoekkori.vercel.app-e97f4a.svg)](https://kkoekkori.vercel.app)
@@ -14,7 +14,7 @@ Guess the names everyone knows but AI leaves out, five puzzles a round, then sen
 
 [한국어](README.md) · **English**
 
-<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="The first puzzle asks how many of 20 dramas no AI service recommended. Twelve appear as televisions hiding in the bushes, the eight that were recommended stand on a hill with their titles lit, and the next puzzle follows" width="820"></a>
+<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="The first puzzle asks which of three hit dramas no AI service recommended. Cards then show how many services named each title, and a puzzle about fried chicken chains follows" width="820"></a>
 
 <sub>The first puzzle a new visitor sees, based on the answers we hold up to December 20, 2026. The site is in Korean.</sub>
 

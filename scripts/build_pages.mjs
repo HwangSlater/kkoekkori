@@ -114,19 +114,14 @@ const whereText = () => {
 const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['find', '이름 찾기'], ['news', '꾀꼬리 소식'], ['quiz', '오늘의 문제'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };
 for (const [file, at] of [['index.html', ''], ['find.html', ''], ['how.html', ''], ['404.html', '/']]) write(file, read(file).replace(/(<nav aria-label="아래 메뉴">)[\s\S]*?(<\/nav>)/, (_, a, b) => a + foot(at) + b));
 for (const file of ['index.html', 'find.html', 'how.html', '404.html']) write(file, read(file).replace(/(<span data-until>)[^<]*/, (_, a) => `${a}${korean(latest)}까지의 AI 답변`));
-// 이름 찾기의 섬 구역: 센 수와, 아직 한 번도 안 나온 섬 이름 셋. 지금 적힌 이름이 아직 안 나왔으면 그대로 둔다
-if (wiki.week === latest && wiki.groups['섬']) {
-  const { total, found, hidden } = wiki.groups['섬'], home = read('find.html'), was = [...home.match(/<div class="duo-art isles[\s\S]*?<\/div>/)[0].matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]), next = hidden.filter((n) => !was.includes(n)), now = was.map((n) => (hidden.includes(n) ? n : next.shift() ?? n));
-  write('find.html', home.replace(/(<h2 data-isles>)[^<]*/, (_, a) => `${a}한국의 섬 이름 ${count(total)}개 중 ${count(found)}개만 들켰어요`).replace(/<div class="duo-art isles[\s\S]*?<\/div>/, (art) => art.replace(/<b>[^<]+<\/b>/g, () => `<b>${now.shift()}</b>`)));
-}
 // 증서(첫 화면과 이름 찾기)와 들킨 이름 구역(이름 찾기): 실제 결과와 GenRank 의 그 질문
 if (named) {
-  const sample = factsOf({ kinds: ['섬'] }).questions.find((q) => /여행지/.test(q.text)) ?? factsOf({ kinds: ['섬'] }).questions[0], given = { named, question: QUESTION, sample }, home = proof(read('find.html'), given);
-  write('index.html', proof(read('index.html'), given)); write('find.html', news ? told(home, { news, named, question: QUESTION, to: toName }) : home);
+  const asked = factsOf({ kinds: ['방송'] }).questions, sample = asked.find((q) => /한국 드라마/.test(q.text)) ?? asked[0], given = { named, question: QUESTION, sample }, home = proof(read('find.html'), given);
+  write('index.html', proof(read('index.html'), given)); write('find.html', news ? told(home, { news, named, question: QUESTION }) : home);
 }
-// 첫 화면의 문제. 첫 문제(드라마)는 답에서 바로 세고, 나머지는 찾기에 물어보지 못하면 전에 만든 문제를 그대로 둔다
+// 첫 화면의 문제. 찾기에 물어보지 못하면 전에 만든 문제를 그대로 둔다. 첫 문제의 정답에 쓰는 드라마 스무 편은 답에서 바로 센다
 const picks = await makePicks(every, { url: lookAt ?? KKO_DB.url, key: KKO_DB.key, file: join(source, 'picks.json'), week: latest, again }).catch((e) => { console.error(`첫 화면의 문제는 그대로 두어요. ${e.message}`); process.exitCode = 1; });
-if (picks) { const fact = makeFact(every); write('picks.js', picksFile(picks, factFile(fact))); write('index.html', swap(factPage(read('index.html'), fact, { ...picks, question: QUESTION, korean }), 'data-set-count', String(picks.sets.length + 1))); console.log('문제', picks.sets.length, '드라마', fact.hidden.length, '/', fact.total); }
+if (picks) { const fact = makeFact(every, picks.sets); write('picks.js', picksFile(picks, factFile(fact))); write('index.html', swap(factPage(read('index.html'), fact, { ...picks, question: QUESTION, korean }), 'data-set-count', String(picks.sets.length))); console.log('문제', picks.sets.length, '드라마', fact.hidden.length, '/', fact.total); }
 write('how.html', read('how.html').replace(/(<p [^>]*data-kinds>)[\s\S]*?(<\/p>)/, (_, a, b) => a + whereText() + b));
 
 // 답을 받지 않은 종류와 지역의 쪽은 전에 만든 것을 그대로 둔다

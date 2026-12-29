@@ -35,7 +35,9 @@
 
 @media (min-width: 641px) { [data-turn][data-state=home] .center { padding-top: 86px; } [data-turn][data-state=home] h1 { font-size: 60px; } [data-turn=ask][data-state=home] .stage { min-height: max(952px, 100svh); } .has-recall[data-turn=ask][data-state=home] .stage { min-height: max(988px, 100svh); } [data-turn]:not([data-turn=ask])[data-state=home] .p-home { padding-bottom: 384px; } }
 /* 태블릿에서는 게시판이 가운데로 와서 보기 카드와 겹치므로 무대를 늘린다. 친구 링크로 온 알림이 있으면 그만큼 더 */
-@media (min-width: 641px) and (max-width: 1000px) { [data-turn=ask][data-state=home] .stage { min-height: max(1020px, 100svh); } [data-turn=ask][data-state=home]:has(.from:not([hidden])) .stage { min-height: max(1138px, 100svh); } }
+@media (min-width: 641px) and (max-width: 1000px) { .page[data-turn=ask][data-state=home] .stage { min-height: max(1056px + var(--lift, 0px) + var(--lines, 0px) + var(--pill-room, 0px), 100svh); } [data-turn=ask]:has(.from:not([hidden])) .stage { --pill-room: 64px; } }
+@media (min-width: 641px) and (max-width: 1000px) and (min-height: 860px) { .stage { --lift: 52px; } } /* 언덕이 커지는 만큼 */
+@media (min-width: 641px) and (max-width: 800px) { .stage { --lines: 46px; } } /* 문제가 두 줄이 되는 만큼 */
 @media (max-width: 640px) {
   .page[data-turn] .p-home .lead > span + span { font-size: var(--fs-lead); }
   .trio { column-gap: 8px; margin-top: 20px; } .pick > b { min-height: 58px; padding: 6px; font-size: var(--fs-body); } .pick .tally { --s: 30px; width: 100px; margin-top: 4px; } .pick-sum { margin-top: 6px; font-size: var(--fs-small); } .pick-more { margin: 6px 0 10px; padding: 0 12px; font-size: var(--fs-tiny); } .trio-end { margin-top: 16px; } .pick-asked a { font-size: var(--fs-lead); } .trio-end .acts { margin-top: 14px; }

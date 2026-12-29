@@ -1,7 +1,9 @@
 /* 다섯 문제 한 판: 도토리 다섯 알, 정답 장면, 나무 점수판, 아래의 드라마 구역과 자세히 보는 창 */
 .round { display: flex; justify-content: center; align-items: flex-end; gap: 2px; margin-top: 20px; } .five-one { display: block; width: 38px; } .round i, .score i { display: block; } .round svg, .score-list svg, .score-nut svg { display: block; width: 100%; overflow: visible; } :is(.round, .score-list) svg + svg { display: none; }
 .five-one:not(.is-hit) > i { filter: grayscale(1) opacity(.32); } .five-one.is-now > i { transform-origin: 50% 90%; animation: nod 1.6s ease-in-out infinite; } .five-one.is-hit > i { animation: hop .6s var(--boing) 2; } .five-one > i:empty { aspect-ratio: 120 / 116; }
-.p-home .hunt { width: min(100%, 760px); margin: 22px auto 0; }
+.p-home .hunt { width: min(100%, 760px); margin: 16px auto 0; }
+/* 첫 문제의 정답 아래에 붙는 드라마 스무 편. 이 문제를 푸는 동안에는 답이 미리 보이지 않게 아래의 같은 구역을 감춘다 */
+.pick-fact { margin-top: 40px; animation: rise .5s .2s var(--ease) both; } .pick-fact h2 { font-size: var(--fs-h3); text-wrap: balance; } .pick-fact .acts { margin-top: 16px; } .pick-fact .plain { box-shadow: var(--shade); } .page.is-first .fact { display: none; }
 
 /* 점수판. 소식 게시판과 같은 나무 */
 .end { animation: rise .5s var(--ease) both; } .end-title:focus { outline: 0; } .end-title > span { display: block; } .end-title > span:first-child { font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-h2); line-height: 1.25; paint-order: stroke fill; -webkit-text-stroke: .16em var(--c-bg); text-wrap: balance; } .end-title > span + span { margin-top: 8px; font-size: var(--fs-lead); }

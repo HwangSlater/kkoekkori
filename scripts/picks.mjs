@@ -27,7 +27,7 @@ export const makePicks = async (rows, at) => {
     const row = (slug) => [slug, text.get(slug), three.map((d) => spotsIn(d, slug).length)], sum = ([, , n]) => n[0] + n[1] + n[2], best = (list) => list.map(row).sort((a, b) => sum(b) - sum(a)), asks = s.asks.filter((q) => text.has(q)), more = [...new Set(three.flatMap((d) => (d.spots ? [d.slug, ...d.also.map((q) => q.slug)] : [])))].filter((q) => !asks.includes(q) && text.has(q));
     if (!asks.length) return drop(s, '이 주제의 질문이 없어요');
     for (const d of three) { const all = new Set([...asks, ...more].flatMap((q) => spotsIn(d, q))).size; if (d.spots && all !== d.spots) console.warn(`${d.name}: 질문마다 센 AI ${all}곳, 찾기 결과 ${d.spots}곳`); }
-    return [{ id: s.id, word: s.word, ...(s.short && { short: s.short }), kind: s.kind, art: s.art, hint: s.hint, weeks: hidden[0].checked[s.kind]?.[1] ?? 1, names: three.map((d) => [d.name, d.spots ? AIS.flatMap((a, i) => (d.ais.includes(a) ? [i] : [])).join('') : '']), asks: best(asks), more: best(more).filter(sum) }];
+    return [{ id: s.id, word: s.word, ...(s.short && { short: s.short }), kind: s.kind, art: s.art, ...(s.note && { note: s.note }), weeks: hidden[0].checked[s.kind]?.[1] ?? 1, names: three.map((d) => [d.name, d.spots ? AIS.flatMap((a, i) => (d.ais.includes(a) ? [i] : [])).join('') : '']), asks: best(asks), more: best(more).filter(sum) }];
   });
   if (!sets.length) throw new Error('낼 수 있는 문제가 없어요'); const [one] = found.values(); return { until: one.week, asked: one.asked, sets };
 };
@@ -36,7 +36,7 @@ export const makePicks = async (rows, at) => {
 export const picksFile = ({ sets, ...head }, fact) => {
   const table = new Map(), rowsOf = (list) => list.map(([slug, text, spots]) => { if (!table.has(slug)) table.set(slug, [table.size, text]); return [table.get(slug)[0], ...spots]; });
   const lines = sets.map((s) => JSON.stringify({ ...s, asks: rowsOf(s.asks), more: rowsOf(s.more) })), questions = [...table].map(([slug, [, text]]) => JSON.stringify([slug, text]));
-  return `// scripts/picks.mjs 가 받은 답으로 만든다. 고칠 때는 scripts/picks.json 을 고친다. questions 는 [GenRank 질문, 글], names 는 [이름, 추천한 AI 의 차례(cards.js 의 ORDER)], asks 와 more 는 [questions 의 차례, 이름마다 추천한 AI 수 셋]. fact 는 첫 문제(scripts/fact.mjs)
+  return `// scripts/picks.mjs 가 받은 답으로 만든다. 고칠 때는 scripts/picks.json 을 고친다. questions 는 [GenRank 질문, 글], names 는 [이름, 추천한 AI 의 차례(cards.js 의 ORDER)], asks 와 more 는 [questions 의 차례, 이름마다 추천한 AI 수 셋]. fact 는 첫 문제의 정답에서 보여 주는 드라마 스무 편(scripts/fact.mjs)
 window.PICKS = ${JSON.stringify({ ...head, fact }).slice(0, -1)},"questions":[${questions.join(',')}],"sets":[
 ${lines.join(',\n')}
 ]};

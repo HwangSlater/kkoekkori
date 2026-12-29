@@ -65,5 +65,9 @@
 
 /* 이름 찾기: 처음에는 적는 칸이 있는 쪽, 찾기 시작하면 언덕(stage)으로 바뀐다 */
 .p-find[data-state=home] .stage { display: none; } .p-find .p-kind h1 { text-wrap: balance; } .p-find .hide { padding-top: 56px; }
-@media (min-width: 641px) { .p-find .hide { padding-bottom: 104px; } }
-@media (max-width: 640px) { .page.p-find .hide { display: block; padding: 40px 20px 60px; } .page.p-find .duo { display: grid; padding: 0 20px 64px; } .p-find .duo-text h2 { font-size: var(--fs-h3); } .p-find .rail { gap: 10px; } .rail:empty::before { margin-bottom: 80px; } }
+@media (min-width: 641px) { .p-find .hide { padding-bottom: 72px; } }
+/* 결과 두 가지를 나란히: 왼쪽은 증서, 오른쪽은 AI 가 한 말 */
+.both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; max-width: 1060px; margin: 0 auto; padding: 0 32px 72px; } .both h2 { font-size: var(--fs-h3); text-wrap: balance; } .both-one > p { margin-top: 10px; font-size: var(--fs-body); line-height: 1.7; text-wrap: pretty; } .both .told { max-width: none; margin-top: 24px; }
+.both .proof { width: 460px; margin: 0 auto; padding: 84px 0 0; zoom: .72; } .both .proof-nut { top: -2px; right: 60px; } .both .asker { font-size: var(--fs-body); } .both-from { grid-column: 1 / -1; margin-top: 40px; font-size: var(--fs-small); line-height: 1.7; color: var(--quiet); text-align: center; text-wrap: balance; }
+@media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); gap: 52px; max-width: 560px; } .both-from { margin-top: 0; } }
+@media (max-width: 640px) { .page.p-find .hide { display: block; padding: 32px 20px 44px; } .both { gap: 44px; padding: 0 20px 48px; } .both .proof { zoom: .66; } .both .told li + li { display: none; } .p-find .rail { gap: 10px; } .rail:empty::before { margin-bottom: 80px; } }
