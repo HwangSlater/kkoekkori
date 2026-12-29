@@ -1,6 +1,6 @@
 /* 첫 화면의 문제: 수풀 뒤에 숨은 이름 셋 */
-.page[data-turn=free] :is(.trio, .trio-end, [data-act=free]), .page:not([data-turn=free]) :is(.p-home .ask, .more [data-act=puzzle]), .page[data-turn=told] .p-home .more { display: none; }
-/* 쪽에 적힌 문제가 보였다가 무작위로 고른 문제로 바뀌지 않게, 고를 때까지 숨긴다. 스크립트가 없거나 늦으면 저절로 나온다(움직임 줄이기에서도 이 기다림은 그대로) */
+.trio[hidden], .page[data-turn=told] .p-home .more, .page[data-turn=end] :is(h1, .round, .lead, .trio, .trio-end, .more), .page:not([data-turn=end]) .end-in { display: none; }
+/* 쪽에 적힌 첫 문제가 보였다가 다른 문제로 바뀌지 않게, 고를 때까지 숨긴다. 스크립트가 없거나 늦으면 저절로 나온다(움직임 줄이기에서도 이 기다림은 그대로) */
 .page:not(.is-dealt) .p-home :is(.trio, [data-set-lead]) { visibility: hidden; animation: dealt 1ms 1.6s forwards; animation-delay: 1.6s !important; } @keyframes dealt { to { visibility: visible; } }
 .trio { display: grid; grid-template: repeat(6, auto) / repeat(3, minmax(0, 1fr)); gap: 0 14px; width: min(100%, 512px); margin: 26px auto 0; }
 .pick { position: relative; display: grid; grid-row: 1 / span 6; grid-template: subgrid / minmax(0, 1fr); justify-items: center; align-content: start; padding: 0 0 4px; background: none; color: inherit; } .pick i { display: block; } .pick svg { display: block; width: 100%; overflow: visible; }
@@ -22,9 +22,9 @@
 .tally { --s: 24px; display: flex; justify-content: center; align-items: flex-end; gap: calc(var(--s) * .1); margin-top: 12px; } .tally i { flex: none; display: flex; align-items: flex-end; width: var(--s); height: calc(var(--s) * 1.12); } .tally svg { display: block; overflow: visible; } .pick .tally { position: relative; --s: 34px; flex-wrap: wrap; width: 114px; margin-top: 6px; } .tally .say { display: none; } .tally svg, .tally svg * { animation: none !important; }
 
 .trio-end { margin-top: 20px; } .trio-end:empty { display: none; } .pick-asked { display: grid; justify-items: center; gap: 2px; text-wrap: balance; } .pick-asked a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; font-weight: 700; font-size: var(--fs-count); line-height: 1.4; text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent); } .pick-asked .plain { min-height: 44px; margin-top: 8px; padding: 0 20px; } .trio-end .acts { margin-top: 18px; } .trio-end .plain { box-shadow: var(--shade); } .pick-score { margin-top: 12px; font-size: var(--fs-body); }
-[data-turn]:not([data-turn=free]) .p-home .lead > span:first-child { font-size: var(--fs-h3); line-height: 1.3; } [data-turn]:not([data-turn=free]) .p-home .lead > span + span { margin-top: 4px; font-size: var(--fs-count); } .p-home .lead mark { padding: 0 4px; animation-delay: .5s; } .page .p-home .lead.is-told > span:first-child { font-family: var(--f-heading); font-size: var(--fs-h3); }
-/* 정답이 보이는 동안에는 글과 겹치는 게시판과 꾀꼬리의 말을 감춘다 */
-[data-turn=told][data-state=home] :is(.bulletin, .recall, .nut .say) { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+[data-turn] .p-home .lead > span:first-child { font-size: var(--fs-h3); line-height: 1.3; } [data-turn] .p-home .lead > span + span { margin-top: 4px; font-size: var(--fs-count); } .p-home .lead:focus { outline: 0; } .p-home .lead mark { padding: 0 4px; animation-delay: .5s; } .page .p-home .lead.is-told > span:first-child { font-family: var(--f-heading); font-size: var(--fs-h3); }
+/* 정답과 점수판이 보이는 동안에는 글과 겹치는 게시판과 꾀꼬리의 말을 감춘다 */
+[data-turn]:not([data-turn=ask])[data-state=home] :is(.bulletin, .recall, .nut .say) { opacity: 0 !important; visibility: hidden; pointer-events: none; }
 
 /* 자세히 보기 창. 창이 이미 카드라 결과 카드의 바탕과 테이프는 뺀다 */
 .pick-sheet { width: min(100% - 32px, 580px); padding-top: 30px; } .pick-sheet h2:focus { outline: 0; } .pick-sheet h2 { padding: 0 44px; font-size: var(--fs-h3); overflow-wrap: anywhere; } .pick-sheet h3 { margin-top: 22px; font-size: var(--fs-count); } .pick-sheet .tally { --s: 44px; margin-top: 14px; }
@@ -33,13 +33,15 @@
 .pick-asks { margin: 14px 0 0; padding: 0; list-style: none; text-align: left; } .pick-asks li { padding: 14px 2px 16px; } .pick-asks li + li { border-top: 2px dashed color-mix(in oklab, var(--c-text) 16%, var(--c-bg)); } .pick-asks a { display: block; padding: 2px 0; font-weight: 700; font-size: var(--fs-lead); line-height: 1.45; } .pick-hits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .pick-hits span { padding: 3px 12px; border-radius: var(--r-pill); background: color-mix(in oklab, var(--c-accent) 52%, var(--c-bg)); } .pick-hits b { font-weight: 900; }
 .pick-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 700; } .pick-sheet .acts { margin-top: 16px; }
 
-@media (min-width: 641px) { [data-turn][data-state=home] .center { padding-top: 96px; } [data-turn][data-state=home] h1 { font-size: 60px; } [data-turn=ask][data-state=home] .stage { min-height: max(900px, 100svh); } .has-recall[data-turn=ask][data-state=home] .stage { min-height: max(936px, 100svh); } [data-turn=told][data-state=home] .p-home { padding-bottom: 384px; } }
+@media (min-width: 641px) { [data-turn][data-state=home] .center { padding-top: 86px; } [data-turn][data-state=home] h1 { font-size: 60px; } [data-turn=ask][data-state=home] .stage { min-height: max(952px, 100svh); } .has-recall[data-turn=ask][data-state=home] .stage { min-height: max(988px, 100svh); } [data-turn]:not([data-turn=ask])[data-state=home] .p-home { padding-bottom: 384px; } }
+/* 태블릿에서는 게시판이 가운데로 와서 보기 카드와 겹치므로 무대를 늘린다. 친구 링크로 온 알림이 있으면 그만큼 더 */
+@media (min-width: 641px) and (max-width: 1000px) { [data-turn=ask][data-state=home] .stage { min-height: max(1020px, 100svh); } [data-turn=ask][data-state=home]:has(.from:not([hidden])) .stage { min-height: max(1138px, 100svh); } }
 @media (max-width: 640px) {
-  .page[data-turn]:not([data-turn=free]) .p-home .lead > span + span { font-size: var(--fs-lead); }
+  .page[data-turn] .p-home .lead > span + span { font-size: var(--fs-lead); }
   .trio { column-gap: 8px; margin-top: 20px; } .pick > b { min-height: 58px; padding: 6px; font-size: var(--fs-body); } .pick .tally { --s: 30px; width: 100px; margin-top: 4px; } .pick-sum { margin-top: 6px; font-size: var(--fs-small); } .pick-more { margin: 6px 0 10px; padding: 0 12px; font-size: var(--fs-tiny); } .trio-end { margin-top: 16px; } .pick-asked a { font-size: var(--fs-lead); } .trio-end .acts { margin-top: 14px; }
   .trio-end .acts > .solid { flex: 1 1 100%; } .trio-end .acts > .plain { flex: 1 1 0; padding: 0 12px; } .pick-sheet { width: 100%; } .pick-sheet .tally { --s: 40px; }
-  [data-turn=ask][data-state=home] .p-home { padding-bottom: calc(446px + var(--room)); } [data-turn=told][data-state=home] .p-home { padding-bottom: 356px; }
+  [data-turn=ask][data-state=home] .p-home { padding-bottom: calc(446px + var(--room)); } [data-turn]:not([data-turn=ask])[data-state=home] .p-home { padding-bottom: 336px; }
 }
 @media (max-width: 359px) { .trio { column-gap: 6px; } .pick > b { padding-inline: 4px; font-size: var(--fs-small); } .pick .tally { --s: 26px; width: 88px; } .pick-more { padding: 0 6px; } .pick-sum { font-size: var(--fs-tiny); } .trio-end .acts > .plain { padding: 0 8px; } .trio-end .plain .ico { display: none; } }
 /* 눕힌 휴대폰: 문제와 이름 셋이 한 화면에 들어오게 */
-@media (min-width: 641px) and (max-height: 480px) { [data-turn][data-state=home] .center { padding-top: 66px; } [data-turn][data-state=home] h1 { font-size: 38px; } [data-turn=ask] .p-home .lead > span:last-child { display: none; } [data-turn]:not([data-turn=free]) .p-home .lead { margin-top: 8px; } .trio { margin-top: 12px; } .pick-art { width: 34%; } .pick-bush { width: 62%; } }
+@media (min-width: 641px) and (max-height: 480px) { [data-turn][data-state=home] .center { padding-top: 66px; } [data-turn][data-state=home] h1 { font-size: 38px; } [data-turn] .p-home .lead { margin-top: 6px; } .page[data-turn] .p-home .lead > span + span { margin-top: 0; font-size: var(--fs-body); } .trio { margin-top: 12px; } .pick-art { width: 34%; } .pick-bush { width: 62%; } }

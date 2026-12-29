@@ -20,12 +20,14 @@
 /* 물음만 늘어놓고 누르면 답이 펼쳐진다. 이름(name)이 같아서 하나를 열면 다른 것은 접힌다 */
 .qa { border-bottom: 2px dotted color-mix(in oklab, var(--c-text) 22%, var(--c-bg)); } .qa summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 10px 6px 10px 2px; font-family: var(--f-heading); font-weight: 700; font-size: var(--fs-count); line-height: 1.35; cursor: pointer; list-style: none; } .qa summary::-webkit-details-marker { display: none; }
 .qa p { max-width: 40em; padding: 2px 2px 22px; line-height: 1.75; text-wrap: pretty; }
-.how-end { padding: 28px 20px 88px; text-align: center; }
+.how-end { padding: 28px 20px 88px; text-align: center; } .how-end .plain { box-shadow: var(--shade); } #where { scroll-margin-top: 72px; } /* 접힌 답으로 바로 온 링크에서 물음까지 보이게 */
 
 /* 종류별 쪽: 언덕 위에 그 물건과 탐정 둘이 서 있고, 아래에 센 결과와 질문 목록이 온다 */
 .p-kind .sheet-top { padding-bottom: 0; } .p-kind h1 span { white-space: nowrap; } .p-kind h1.long { font-size: min(var(--fs-verdict), 8vw); } .p-kind .ask { margin-top: 26px; }
 .kind-art { position: relative; display: flex; justify-content: center; align-items: end; gap: 22px; margin-top: 34px; } .kind-art::before { content: ""; position: absolute; left: 50%; bottom: 0; width: max(100vw, 720px); height: 74px; translate: -50% 0; background: var(--hill-front); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 .kind-art > span { position: relative; flex: none; padding-bottom: 14px; } .kind-art svg { display: block; width: 100%; overflow: visible; } .pal { width: 104px; } .pal .say { display: none; } .kind-thing { width: 118px; } .kind-thing .shrub { display: none; }
+/* 그림이 오기 전에도 그만큼 자리를 비워 두어 아래 글이 밀리지 않게 */
+:is(.pal, .kind-thing):empty::before { content: ""; display: block; aspect-ratio: 120 / 133; } .kind-thing:empty::before { aspect-ratio: 120 / 116; }
 .kind-facts { padding: 18px 20px 54px; background: var(--hill-front); border-radius: 0 0 50% 50% / 0 0 48px 48px; text-align: center; } .kind-facts p { margin-top: 8px; text-wrap: balance; } .p-kind h2 { font-size: var(--fs-h3); }
 /* 종류별 쪽의 이름 몇 개와 들킨 정도, 이름별 쪽 */
 .kind-names { max-width: 860px; margin: 0 auto; padding: 56px 20px 0; text-align: center; } .kind-names ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
@@ -60,3 +62,8 @@
   .sheet-top { padding: calc(98px + env(safe-area-inset-top)) 20px 36px; } .sheet-top .cloud { display: none; } .meadow { padding: 20px 20px 48px; }
   .kind-art { gap: 14px; margin-top: 26px; } .pal { width: 84px; } .kind-thing { width: 96px; } .kind-asked { padding: 44px 20px 12px; } .asked-list:not(.is-places) { grid-template-columns: 1fr; } .is-regions b { width: 4.6em; } .is-regions a { min-width: 48px; padding: 0 4px; } .kind-more { padding: 36px 16px 56px; }
 }
+
+/* 이름 찾기: 처음에는 적는 칸이 있는 쪽, 찾기 시작하면 언덕(stage)으로 바뀐다 */
+.p-find[data-state=home] .stage { display: none; } .p-find .p-kind h1 { text-wrap: balance; } .p-find .hide { padding-top: 56px; }
+@media (min-width: 641px) { .p-find .hide { padding-bottom: 104px; } }
+@media (max-width: 640px) { .page.p-find .hide { display: block; padding: 40px 20px 60px; } .page.p-find .duo { display: grid; padding: 0 20px 64px; } .p-find .duo-text h2 { font-size: var(--fs-h3); } .p-find .rail { gap: 10px; } .rail:empty::before { margin-bottom: 80px; } }

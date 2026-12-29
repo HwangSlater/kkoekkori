@@ -50,7 +50,7 @@ window.Art = (() => {
   };
   const shrub = '<svg class="shrub" viewBox="0 0 150 84"><path d="M12 84C2 84 0 74 4 64C8 52 16 50 20 48C16 22 34 4 54 6C70 7 80 16 84 26C94 16 122 18 124 44C140 48 150 62 146 74C144 82 140 84 134 84Z"/></svg>';
   const wave = `<svg class="shrub sea" viewBox="0 0 200 60"><path class="t-sea" d="M0 14${'q8 -10 16 0t16 0'.repeat(7)}V60H0Z"/></svg>`;
-  THINGS.만화 = THINGS.책;
+  THINGS.만화 = THINGS.책; THINGS.도토리 = `<g transform="translate(60 58) scale(4.6)">${nutlet(0, 0)}</g>`;
   const TOOLS = { face, eyes, blush, grin, dots, spark, star, heart, steam, nutlet }, add = (draw) => Object.assign(THINGS, draw(TOOLS)); // 첫 화면의 문제에만 나오는 그림은 puzzle-art.js 에 있다
   const thing = (k) => `<svg class="thing" viewBox="0 0 120 116">${THINGS[k] ?? THINGS.비밀}</svg>${k === '섬' ? wave : shrub}`;
 

@@ -2,13 +2,11 @@
 // 몇 곳이 추천했는지는 화면과 똑같이 나오도록 직접 세지 않고 사이트가 쓰는 찾기(look)에 물어본다. 새 답에서 정답이 들켰거나 나머지가 너무 적게 나오면 그 문제는 빼고 알려 준다
 import { readFileSync } from 'node:fs';
 import { lookUp } from './name_pages.mjs';
-import { PALS, html } from './news_page.mjs';
-import { swap } from './home_page.mjs';
+import { PALS } from './news_page.mjs';
 import { tidy } from './spellings.mjs';
 
 const LEAST = 3, SHORTEST = 4; // 나머지 두 이름은 AI 몇 곳은 추천했어야 하는지, 글자가 우연히 겹치기 쉬워 원문과 맞춰 보지 않는 길이
-const AIS = Object.keys(PALS), closed = (s) => (s.charCodeAt(s.length - 1) - 0xac00) % 28;
-const eun = (s) => s + (closed(s) ? '은' : '는'); // 종류를 부르는 말은 모두 한글로 끝난다
+const AIS = Object.keys(PALS);
 const spotsAt = (d, slug) => (slug === d.slug ? [...new Set(d.weeks.flatMap((w) => w.ais))] : d.also.find((q) => q.slug === slug)?.ais ?? []);
 
 /** 문제를 만든다. rows 는 받은 답 전부, at 은 찾기에 물어볼 때 쓸 값(lookUp 과 같다). 결과: { until, asked, sets } */
@@ -35,20 +33,12 @@ export const makePicks = async (rows, at) => {
 };
 
 /** site/picks.js 에 적을 글. 같은 질문이 여러 문제에 나오므로 질문은 한 번만 적고 문제에는 그 차례를 적는다 */
-export const picksFile = ({ sets, ...head }) => {
+export const picksFile = ({ sets, ...head }, fact) => {
   const table = new Map(), rowsOf = (list) => list.map(([slug, text, spots]) => { if (!table.has(slug)) table.set(slug, [table.size, text]); return [table.get(slug)[0], ...spots]; });
   const lines = sets.map((s) => JSON.stringify({ ...s, asks: rowsOf(s.asks), more: rowsOf(s.more) })), questions = [...table].map(([slug, [, text]]) => JSON.stringify([slug, text]));
-  return `// scripts/picks.mjs 가 받은 답으로 만든다. 고칠 때는 scripts/picks.json 을 고친다. questions 는 [GenRank 질문, 글], names 는 [이름, 추천한 AI 의 차례(cards.js 의 ORDER)], asks 와 more 는 [questions 의 차례, 이름마다 추천한 AI 수 셋]
-window.PICKS = ${JSON.stringify(head).slice(0, -1)},"questions":[${questions.join(',')}],"sets":[
+  return `// scripts/picks.mjs 가 받은 답으로 만든다. 고칠 때는 scripts/picks.json 을 고친다. questions 는 [GenRank 질문, 글], names 는 [이름, 추천한 AI 의 차례(cards.js 의 ORDER)], asks 와 more 는 [questions 의 차례, 이름마다 추천한 AI 수 셋]. fact 는 첫 문제(scripts/fact.mjs)
+window.PICKS = ${JSON.stringify({ ...head, fact }).slice(0, -1)},"questions":[${questions.join(',')}],"sets":[
 ${lines.join(',\n')}
 ]};
 `;
-};
-
-/** 첫 문제는 스크립트가 돌기 전에도 보이게 첫 화면의 HTML 에 적는다. 스크립트를 끈 사람에게는 정답과 근거를 글로 보인다 */
-export const firstPick = (home, { until, asked, sets: [s] }, { question, korean }) => {
-  const answer = s.names.find(([, ais]) => !ais)[0], rest = s.names.filter(([, ais]) => ais).map(([n, ais]) => `${eun(n)} AI ${ais.length}곳`).join(', ');
-  const picks = s.names.map(([n]) => `\n            <button class="pick" type="button" data-name="${html(n)}"><i class="pick-art" data-thing="${s.art}" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>${html(n)}</b></button>`).join('');
-  const why = `<p class="hint">정답은 ${html(answer)}. ${html(rest)}이 추천했는데, ${html(eun(answer))} ${korean(until)}까지 모은 질문 ${asked.toLocaleString('ko-KR')}개의 답변에 한 번도 안 나왔어요. 물어본 질문: ${s.asks.map(([slug, text]) => `<a class="link" href="${question}${html(slug)}">${html(text)}</a>`).join(', ')}</p><p class="hint">다음 문제를 풀거나 이름을 찾으려면 브라우저 설정에서 자바스크립트를 켜 주세요</p>`;
-  return [['data-set-lead', `<span>AI 여섯이 한 번도 추천하지 않은 <mark>${s.word}</mark>${eun(s.word).slice(s.word.length)}?</span><span>셋 중에서 골라 보세요</span>`], ['data-set-trio', `${picks}\n          `], ['data-set-answer', why]].reduce((t, [mark, body]) => swap(t, mark, body), home);
 };

@@ -1,0 +1,9 @@
+{
+  "id": "rating",
+  "kind": "방송",
+  "art": "방송",
+  "source": { "title": "Korean drama", "url": "https://en.wikipedia.org/wiki/Korean_drama" },
+  "asks": ["korean-dramas-all-time-ko", "drama-series-all-time-ko", "tv-kdramas-best-general", "tv-kdramas-best-general-4", "tv-kdramas-best-general-2", "tv-kdramas-best-general-6", "tv-kdramas-best-general-3", "tv-kdramas-best-general-5", "k-dramas-popular-globally-ko"],
+  "dramas": [["그대 그리고 나", 66.9], ["첫사랑", 65.8], ["사랑이 뭐길래", 64.9], ["모래시계", 64.5], ["허준", 63.5], ["젊은이의 양지", 62.7], ["아들과 딸", 61.1], ["태조 왕건", 60.2], ["여명의 눈동자", 58.4], ["대장금", 57.8], ["보고 또 보고", 57.3], ["진실", 56.5], ["파리의 연인", 56.3], ["질투", 56.1], ["바람은 불어도", 55.8], ["목욕탕집 남자들", 53.4], ["국희", 53.1], ["청춘의 덫", 53.1], ["토마토", 52.7], ["M", 52.2]],
+  "words": ["첫사랑", "아들과 딸", "진실", "질투", "국희", "토마토", "M"]
+}

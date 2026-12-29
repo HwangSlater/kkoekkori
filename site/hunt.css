@@ -1,0 +1,20 @@
+/* 드라마 스무 편 장면(hunt.js): 수풀에 숨은 TV 와 언덕에 나온 TV */
+.hunt { --k: 1; --each: 4; container-type: inline-size; position: relative; overflow: clip; border-radius: var(--r-card); background: linear-gradient(color-mix(in oklab, var(--sky) 50%, var(--c-bg)), var(--c-bg) 60%); box-shadow: var(--shade); text-align: center; }
+.hunt i { display: block; } .hunt svg { display: block; width: 100%; overflow: visible; } .hunt [data-thing] svg + svg { display: none; }
+.hunt-wood { position: relative; height: calc(236px * var(--k)); }
+.hunt-sun { position: absolute; top: 14px; right: 7%; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in oklab, var(--c-accent) 88%, var(--c-bg)); }
+.hunt-tv { position: absolute; left: var(--x); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); margin-left: calc(var(--w) * var(--k) / -2); rotate: var(--r, 0deg); transform-origin: 50% 100%; animation: hunt-up .7s calc(var(--n) * .05s) var(--boing) backwards; }
+.hunt-hedge { position: absolute; left: 50%; top: calc(var(--y) * var(--k)); width: 1040px; margin-left: -520px; pointer-events: none; } .hunt-hedge.is-back { --bush: var(--bush-lit); } .hunt-hedge.is-mid { --bush: color-mix(in oklab, var(--leafy) 69%, var(--c-bg)); }
+.hunt-flower { fill: var(--c-bg); } .hunt-flower.two { fill: var(--toy-pink); }
+.hunt-lawn { position: relative; padding: 32px 12px 18px; background: var(--hill-front); }
+/* 언덕 마루가 수풀 앞으로 둥글게 올라온다 */
+.hunt-lawn::before { content: ""; position: absolute; left: -6%; right: -6%; top: -15px; height: 46px; border-radius: 50%; background: inherit; }
+.hunt-sign { position: absolute; left: 50%; top: -30px; translate: -50% 0; padding: 7px 20px 10px; border-radius: 13px; background: var(--wood); box-shadow: inset 0 -5px 0 var(--wood-low); font-family: var(--f-heading); font-weight: 900; font-size: var(--fs-lead); line-height: 1.25; color: var(--c-on-action); white-space: nowrap; }
+.hunt-name { position: relative; font-weight: 700; font-size: var(--fs-small); }
+.hunt-lawn ul { --gap: 8px; position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px var(--gap); margin: 8px 0 0; padding: 0; list-style: none; }
+.hunt-lawn li { container-type: inline-size; position: relative; width: calc((100% - var(--gap) * (var(--each) - 1)) / var(--each)); animation: hunt-up .5s calc(.5s + var(--n) * .06s) var(--boing) backwards; }
+.hunt-lawn b { position: absolute; left: 9%; top: 36%; display: grid; place-items: center; width: 70.5%; height: 47.5%; font-family: var(--f-heading); font-weight: 900; font-size: 16.6cqw; line-height: 1.12; letter-spacing: -.02em; text-align: center; word-break: keep-all; }
+.tone-0 { --tone: var(--toy-coral); } .tone-1 { --tone: var(--toy-mint); } .tone-2 { --tone: var(--toy-honey); } .tone-3 { --tone: var(--toy-blue); } .tone-4 { --tone: var(--toy-pink); }
+@keyframes hunt-up { from { transform: translateY(70%) scale(.8); } }
+@media (min-width: 641px) { .hunt { --k: 1.14; --each: 8; } .hunt-lawn { padding: 36px 20px 22px; } }
+@media (max-width: 359px) { .hunt { --each: 3; } }

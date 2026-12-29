@@ -41,7 +41,7 @@ ${styles}
 <div class="page ${cls}" data-state="${state}">
   <header class="top" data-base="1">
     <a class="brand" href="index.html"><span class="brand-nut" data-nut></span>못 찾겠다 꾀꼬리!</a>
-    <nav aria-label="메뉴"><a href="how.html" class="how"><i data-icon="help"></i><span>이용 방법</span></a></nav>
+    <nav aria-label="메뉴"><a href="find.html" class="how find-link"><i data-icon="search"></i><span>이름 찾기</span></a><a href="how.html" class="how"><i data-icon="help"></i><span>이용 방법</span></a></nav>
   </header>
 
 ${main}

@@ -24,6 +24,7 @@ body { margin: 0; background: var(--c-bg); }
 .brand-nut { width: 28px; transform-origin: 50% 100%; transition: transform .4s var(--boing); }
 .brand:hover .brand-nut { transform: rotate(-14deg) translateY(-3px); }
 .brand-nut svg { display: block; width: 100%; }
+@media (max-width: 780px) { .top .find-link { display: none; } } /* 휴대폰과 좁은 태블릿 머리에는 자리가 없다. 첫 화면의 단추와 아래 메뉴로 간다 */
 .top nav { display: flex; gap: 6px; font-weight: 700; font-size: var(--fs-small); }
 .top nav a { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); white-space: nowrap; transition: background .15s var(--ease); }
 .top nav a:hover { background: color-mix(in oklab, var(--c-bg) 70%, transparent); } .scrolled .top nav a:hover { background: var(--c-surface); }

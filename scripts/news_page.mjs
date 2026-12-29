@@ -7,7 +7,7 @@ export const PALS = { ChatGPT: ['cat', 'ChatGPT', '와', '가'], Claude: ['seal'
 const QUOTED = new Set(['책', '영화']), SPOTS = ['p1', 'p2', 'p3'];
 
 export const html = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const called = (d) => html(QUOTED.has(d.kind) ? `「${d.name}」` : d.name), go = (d) => `index.html#${encodeURIComponent(d.name)}`;
+const called = (d) => html(QUOTED.has(d.kind) ? `「${d.name}」` : d.name), go = (d) => `find.html#${encodeURIComponent(d.name)}`;
 const places = (d) => `AI&nbsp;${d.ais.length}곳`, day = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}월&nbsp;${d}일`; };
 const crowd = (ais) => { const all = ais.map((a) => PALS[a]); return all.map(([, name, and, is], i) => name + (i === all.length - 1 ? is : i ? ', ' : `${and} `)).join(''); };
 
@@ -54,7 +54,7 @@ ${posters.map((d) => `        <li class="notice"><a class="poster" href="${to(d.
     <section class="news-ask">
       <h2>내가 아는 이름은 잘 숨어 있을까요?</h2>
       <form class="ask" data-away method="dialog" novalidate>
-        <div class="field"><input id="q" name="q" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: 승봉도" aria-label="찾아볼 이름"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
+        <div class="field"><input id="q" name="q" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: 쇼코의 미소" aria-label="찾아볼 이름"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
         <p class="hint" role="status" aria-live="polite"></p>
       </form>
     </section>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#dfe9f0">
-<title>못 찾겠다 꾀꼬리! | AI 여섯이 한 번도 추천하지 않은 이름은?</title>
-<meta name="description" content="무한도전, 정글의 법칙, 1박 2일. AI 여섯이 한 번도 추천하지 않은 예능은? 셋 중에서 골라 보고, AI가 뭐라고 했는지 확인해 보세요.">
+<title>못 찾겠다 꾀꼬리! | AI 여섯이 한 번도 추천하지 않은 국민 드라마는 몇 편일까요?</title>
+<meta name="description" content="역대 시청률 1위부터 20위까지의 드라마 중 AI 여섯이 한 번도 추천하지 않은 건 몇 편일까요? 누구나 아는 이름으로 다섯 문제를 풀고 친구와 점수를 겨뤄 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="못 찾겠다 꾀꼬리!">
-<meta property="og:description" content="무한도전, 정글의 법칙, 1박 2일. AI 여섯이 한 번도 추천하지 않은 예능은? 셋 중에서 골라 보고, AI가 뭐라고 했는지 확인해 보세요.">
+<meta property="og:description" content="역대 시청률 1위부터 20위까지의 드라마 중 AI 여섯이 한 번도 추천하지 않은 건 몇 편일까요? 누구나 아는 이름으로 다섯 문제를 풀고 친구와 점수를 겨뤄 보세요.">
 <meta property="og:image" content="https://kkoekkori.vercel.app/og.png">
 <meta property="og:url" content="https://kkoekkori.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,12 +25,14 @@
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="sheets.css">
 <link rel="stylesheet" href="pick.css">
+<link rel="stylesheet" href="round.css">
+<link rel="stylesheet" href="hunt.css">
 </head>
 <body>
 <div class="page" data-state="home" data-turn="ask">
   <header class="top" data-base="1">
     <a class="brand" href="./" data-home><span class="brand-nut" data-nut></span>못 찾겠다 꾀꼬리!</a>
-    <nav aria-label="메뉴"><a href="how" class="how"><i data-icon="help"></i><span>이용 방법</span></a></nav>
+    <nav aria-label="메뉴"><a href="find" class="how find-link"><i data-icon="search"></i><span>이름 찾기</span></a><a href="how" class="how"><i data-icon="help"></i><span>이용 방법</span></a></nav>
   </header>
 
   <main>
@@ -71,100 +73,54 @@
         <div class="panel p-home">
           <p class="from" hidden></p>
           <h1 tabindex="-1">못 찾겠다 꾀꼬리!</h1>
-          <p class="lead" data-set-lead aria-live="polite"><span>AI 여섯이 한 번도 추천하지 않은 <mark>예능</mark>은?</span><span>셋 중에서 골라 보세요</span></p>
+          <div class="round" role="img" aria-label="다섯 문제 중 1번째"><i class="five-one is-now"><i data-thing="도토리"></i></i><i class="five-one"><i data-thing="도토리"></i></i><i class="five-one"><i data-thing="도토리"></i></i><i class="five-one"><i data-thing="도토리"></i></i><i class="five-one"><i data-thing="도토리"></i></i></div>
+          <p class="lead" data-set-lead aria-live="polite"><span>역대 시청률 1~20위 <mark>드라마</mark> 중</span><span>AI 여섯이 한 번도 추천하지 않은 건 몇 편일까요?</span></p>
           <div class="trio" data-set-trio>
-            <button class="pick" type="button" data-name="무한도전"><i class="pick-art" data-thing="방송" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>무한도전</b></button>
-            <button class="pick" type="button" data-name="정글의 법칙"><i class="pick-art" data-thing="방송" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>정글의 법칙</b></button>
-            <button class="pick" type="button" data-name="1박 2일"><i class="pick-art" data-thing="방송" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>1박 2일</b></button>
+            <button class="pick" type="button" data-name="3편"><i class="pick-art" data-thing="방송" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>3편</b></button>
+            <button class="pick" type="button" data-name="7편"><i class="pick-art" data-thing="방송" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>7편</b></button>
+            <button class="pick" type="button" data-name="12편"><i class="pick-art" data-thing="방송" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>12편</b></button>
           </div>
           <div class="trio-end"></div>
-          <noscript data-set-answer><p class="hint">정답은 정글의 법칙. 무한도전은 AI 6곳, 1박 2일은 AI 6곳이 추천했는데, 정글의 법칙은 2026년 12월 20일까지 모은 질문 1,378개의 답변에 한 번도 안 나왔어요. 물어본 질문: <a class="link" href="https://www.genrank.com/ko-kr/q/tv-variety-best-general-2">역대 레전드 예능 프로그램 뭐 있어?</a>, <a class="link" href="https://www.genrank.com/ko-kr/q/tv-variety-best-general-3">멤버들 케미 좋은 버라이어티 예능 추천해 줘</a>, <a class="link" href="https://www.genrank.com/ko-kr/q/tv-variety-best-general-6">가족이랑 같이 보기 좋은 예능 뭐 있어?</a>, <a class="link" href="https://www.genrank.com/ko-kr/q/tv-variety-best-general">요즘 재밌는 예능 프로그램 추천해 줘</a>, <a class="link" href="https://www.genrank.com/ko-kr/q/tv-reality-best-general-6">재밌는 여행 예능 뭐 있어?</a>, <a class="link" href="https://www.genrank.com/ko-kr/q/tv-variety-best-general-4">게임이나 미션 하는 예능 중에 재밌는 거 뭐 있어?</a></p><p class="hint">다음 문제를 풀거나 이름을 찾으려면 브라우저 설정에서 자바스크립트를 켜 주세요</p></noscript>
-          <form class="ask" method="dialog" novalidate>
-            <label for="q">좋아하는 책, 카페, 가수, 게임, 섬 이름</label>
-            <div class="field"><input id="q" name="q" maxlength="40" autocomplete="off" enterkeyhint="search" placeholder="예: 승봉도"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
-            <p class="hint" role="status" aria-live="polite"></p>
-          </form>
-          <div class="more"><button type="button" data-act="free"><i data-icon="search"></i>직접 찾아보기</button><button type="button" data-act="puzzle"><i data-icon="undo"></i>문제로 돌아가기</button><button type="button" data-open="talk"><i data-icon="talk"></i>서비스 소개</button></div>
+          <noscript data-set-answer><p class="hint">정답은 12편. 그대 그리고 나, 아들과 딸, 여명의 눈동자, 보고 또 보고, 진실, 파리의 연인, 바람은 불어도, 목욕탕집 남자들, 국희, 청춘의 덫, 토마토, M. 모두 시청률 50%를 넘긴 드라마인데, 2026년 12월 20일까지 AI 6곳에 물어본 질문 1,378개의 답변에 한 번도 안 나왔어요.</p><p class="hint">자바스크립트를 켜면 다섯 문제를 풀고 친구와 점수를 겨룰 수 있어요</p></noscript>
+          <div class="more"><a href="find"><i data-icon="search"></i>이름 찾기</a><button type="button" data-open="talk"><i data-icon="talk"></i>서비스 소개</button></div>
+          <div class="end-in"></div>
         </div>
-        <div class="panel p-seek" role="status"><p class="seek-name"></p><p class="lead">AI 6곳의 최근 추천을 살펴보고 있어요</p></div>
-        <div class="panel p-result"><p class="shout"></p><h2 class="verdict" tabindex="-1"></h2></div>
-      </div>
-    </section>
-
-    <section class="ground result-only" aria-label="결과">
-      <div class="card-wrap"></div>
-      <div class="next">
-        <div class="next-list"></div>
-        <form class="ask small" method="dialog" novalidate>
-          <label for="q2">다음은 뭘 찾아볼까요?</label>
-          <div class="field"><input id="q2" name="q" maxlength="40" autocomplete="off" enterkeyhint="search"><button type="submit"><i data-icon="search"></i>찾아보기</button></div>
-          <p class="hint" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
 
     <svg class="edge home-only" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V34C1180 96 940 78 700 48S230 12 0 66Z"/></svg>
+    <section class="fact home-only" data-base="4">
+      <h2 data-fact-title>역대 시청률 1~20위 드라마 중 12편은 AI&nbsp;추천에 한&nbsp;번도 없었어요</h2>
+      <p data-fact-say>“<a class="link" href="https://www.genrank.com/ko-kr/q/korean-dramas-all-time-ko" target="_blank" rel="noopener">역대 최고의 한국 드라마는?</a>” 같은 드라마 질문 9개에 AI 6곳이 뭐라고 답했는지 모두 찾아봤어요. 추천에 나온 드라마는 첫사랑, 사랑이 뭐길래, 모래시계, 허준, 젊은이의 양지, 태조 왕건, 대장금, 질투예요.</p>
+      <div class="fact-scene" data-hunt></div>
+      <div class="acts"><button class="solid" type="button" data-act="set-fact">어떤 드라마인지 보기</button></div>
+    </section>
+
     <section class="duo home-only" data-base="4">
       <div class="duo-art crowd watch" aria-hidden="true"><i class="tree " data-prop="tree" style="--x:7%;--b:150px;--w:92px;--t:-1s"></i><i class="tree " data-prop="pine" style="--x:93%;--b:140px;--w:58px;--t:-2s"></i><i class="cloud" data-prop="cloud"></i><span data-animal="panda"></span><span data-animal="puppy"></span><span data-animal="seal"></span><span data-animal="cat"></span><span data-animal="capybara"></span><span data-animal="hamster"></span></div>
       <div class="duo-text">
-        <h2>AI 6곳을 한&nbsp;번에 확인해요</h2>
-        <p>ChatGPT, Claude, Gemini, 구글&nbsp;AI&nbsp;개요, 네이버&nbsp;AI&nbsp;브리핑, 네이버&nbsp;AI탭이 최근에 추천한 이름을 살펴봐요.</p>
-        <p><a class="link" href="https://www.genrank.com" target="_blank" rel="noopener">GenRank.com</a>이 매주 같은 질문을 하고 모은 답변에서 찾아요.</p>
+        <h2>AI 6곳의 답변에서 문제를 골라요</h2>
+        <p>ChatGPT, Claude, Gemini, 구글&nbsp;AI&nbsp;개요, 네이버&nbsp;AI&nbsp;브리핑, 네이버&nbsp;AI탭이 같은 질문에 뭐라고 답했는지 봐요.</p>
+        <p><a class="link" href="https://www.genrank.com" target="_blank" rel="noopener">GenRank.com</a>이 매주 모으는 답변에서, 누구나 아는데 한&nbsp;번도 추천되지 않은 이름을 찾아 <b data-set-count>159</b>문제를 만들었어요.</p>
       </div>
     </section>
 
     <section class="duo flip home-only" data-base="5">
       <div class="duo-text">
-        <h2>안 들켰다면 증서를 드려요</h2>
-        <p>이미지로 저장해 자랑하거나, 이름을 가린 문제로 만들어 친구에게 보내 보세요.</p>
-        <p data-proof-say>승봉도는 “<a class="link" href="https://www.genrank.com/ko-kr/q/travel-islands-best-general" target="_blank" rel="noopener">국내 섬 여행지 추천해 줘</a>” 등 질문 1,378개의 답변에 한 번도 안 나왔어요.</p>
+        <h2>내가 아는 이름도 숨어 있을까요?</h2>
+        <p>좋아하는 책이나 단골 카페가 AI 추천에 나왔는지 찾아보세요. 안 나왔으면 ‘안 들킴 증서’를 드려요.</p>
+        <div class="acts"><a class="solid" href="find"><i data-icon="search"></i>이름 찾으러 가기</a></div>
       </div>
       <div class="duo-art proof watch" aria-hidden="true">
         <div class="proof-cert" data-name="승봉도" data-week="2026-12-20" data-span="4" data-asked="1378"></div>
         <span class="proof-nut" data-nut></span>
       </div>
     </section>
-
-    <section class="duo home-only" data-base="5">
-      <div class="duo-art told watch">
-        <p class="asker" data-told-ask>책 잘 안 읽는 사람도 술술 읽히는 책 추천해 줘</p>
-        <ul class="answers" data-told-said>
-          <li><span class="pet" data-animal="puppy" aria-hidden="true"></span><div><b>네이버 AI 브리핑</b><p>《<mark>일의 기쁨과 슬픔</mark>》: 소설집, 현실적인 직장인들의 이야기를 담고 있어 술술 읽히며 공감대를 형성합니다.</p></div></li>
-          <li><span class="pet" data-animal="panda" aria-hidden="true"></span><div><b>네이버 AI탭</b><p>《<mark>일의 기쁨과 슬픔</mark>》: 판교의 스타트업 회사원이나 중고 거래 앱에서 만난 사람들처럼 우리 주변에 있을 법한 사람들의 이야기를 담은 소설집이에요.</p></div></li>
-        </ul>
-      </div>
-      <div class="duo-text">
-        <h2>들켰다면 AI가 한&nbsp;말을 보여&nbsp;드려요</h2>
-        <p data-told-say>「일의 기쁨과 슬픔」은 지난 3주 동안 안 나오다가 12월&nbsp;20일에 AI&nbsp;3곳(ChatGPT, 네이버&nbsp;AI&nbsp;브리핑, 네이버&nbsp;AI탭)이 추천했어요. <a class="link" href="https://www.genrank.com/ko-kr/q/books-best-general-2" target="_blank" rel="noopener">GenRank.com에서 이 질문 보기</a></p>
-        <h3 data-told-day>12월&nbsp;20일에 새로 들킨 이름</h3>
-        <ul class="told-more" data-told-more>
-          <li><a href="name/원산도"><b>원산도</b> <span>섬, AI&nbsp;2곳</span></a> <a class="link" href="https://www.genrank.com/ko-kr/q/islands-relaxing-getaway-ko" target="_blank" rel="noopener">“휴양하기 가장 좋은 섬은?”</a></li>
-          <li><a href="name/행복-목욕탕"><b>행복 목욕탕</b> <span>영화, AI&nbsp;3곳</span></a> <a class="link" href="https://www.genrank.com/ko-kr/q/japanese-films-newcomers-ko" target="_blank" rel="noopener">“입문자에게 추천할 일본 영화는?”</a></li>
-          <li><a href="name/사야스시앤카츠"><b>사야스시앤카츠</b> <span>창원 맛집, AI&nbsp;3곳</span></a> <a class="link" href="https://www.genrank.com/ko-kr/q/places-dining-japanese--changwon" target="_blank" rel="noopener">“창원 일식 맛집 추천해 줘”</a></li>
-        </ul>
-        <div class="told-news"><a class="link" href="news">꾀꼬리 소식 모두 보기</a></div>
-      </div>
-    </section>
-
-    <section class="duo flip home-only" data-base="5">
-      <div class="duo-text">
-        <h2 data-isles>한국의 섬 이름 510개 중 61개만 들켰어요</h2>
-        <p>위키백과에 문서가 있는 섬 이름을 AI의 최근 추천에서 찾아봤어요. 여행지나 단골 가게도 남에게 소개하기 전에 먼저 찾아보세요.</p>
-        <p><a class="link" href="islands">아직 안 들킨 섬 보기</a></p>
-        <div class="from-ask">“<a class="link" href="https://www.genrank.com/ko-kr/q/islands-relaxing-getaway-ko" target="_blank" rel="noopener">휴양하기 가장 좋은 섬은?</a>” 같은 질문의 답변에서 찾았어요.</div>
-      </div>
-      <div class="duo-art isles watch" aria-hidden="true"><i class="cloud" data-prop="cloud"></i><span><i data-thing="섬"></i><b>생일도</b></span><span><i data-thing="섬"></i><b>소청도</b></span><span><i data-thing="섬"></i><b>차귀도</b></span></div>
-    </section>
-
-    <section class="hide home-only" data-base="6">
-      <h2>이런 이름은 어때요?</h2>
-      <div class="rail"></div>
-    </section>
   </main>
 
   <footer class="foot" data-base="13">
     <p class="foot-name">못 찾겠다 꾀꼬리!</p>
-    <nav aria-label="아래 메뉴"><a href="news">꾀꼬리 소식</a><a href="quiz">오늘의 문제</a><a href="how">이용 방법</a><a href="town">지역별로 보기</a><details><summary>종류별로 보기</summary><span><a href="books">책</a><a href="movies">영화</a><a href="music">음악</a><a href="islands">섬과 산</a><a href="cafes">카페</a><a href="restaurants">맛집</a><a href="games">게임과 만화</a><a href="shows">방송과 유튜브</a><a href="travel">여행지와 축제</a><a href="brands">브랜드와 물건</a><a href="apps">앱</a><a href="services">가게와 서비스</a></span></details></nav>
+    <nav aria-label="아래 메뉴"><a href="find">이름 찾기</a><a href="news">꾀꼬리 소식</a><a href="quiz">오늘의 문제</a><a href="how">이용 방법</a><a href="town">지역별로 보기</a><details><summary>종류별로 보기</summary><span><a href="books">책</a><a href="movies">영화</a><a href="music">음악</a><a href="islands">섬과 산</a><a href="cafes">카페</a><a href="restaurants">맛집</a><a href="games">게임과 만화</a><a href="shows">방송과 유튜브</a><a href="travel">여행지와 축제</a><a href="brands">브랜드와 물건</a><a href="apps">앱</a><a href="services">가게와 서비스</a></span></details></nav>
     <p>출처: <a class="link" href="https://www.genrank.com" rel="noopener">GenRank.com</a> <span data-until>2026년 12월 20일까지의 AI 답변</span></p>
     <p>이 페이지에는 데브시스터즈에서 제작한 ‘<a class="link" href="fonts/CookieRun-License.pdf">쿠키런 글꼴</a>’이 적용되어 있습니다.</p>
   </footer>
@@ -180,14 +136,47 @@
     <div class="talk-dots" aria-hidden="true"></div>
     <button class="solid talk-next" type="button">다음</button>
   </dialog>
-  <dialog class="sheet share" aria-labelledby="share-title">
+  <dialog class="sheet fact-sheet" aria-labelledby="fact-name">
     <button class="sheet-close" type="button" data-do="close" aria-label="닫기"><i data-icon="close"></i></button>
-    <h2 id="share-title">결과 공유하기</h2>
-    <div class="share-frame"><img class="share-pic" alt=""><p class="share-wait" role="status" hidden>이미지를 만들고 있어요</p></div>
-    <label class="share-check"><input type="checkbox" name="hide"><i data-icon="hide"></i>이름 가리기</label>
-    <input class="share-tip" name="tip" maxlength="30" autocomplete="off" aria-label="친구에게 줄 힌트" placeholder="힌트 한마디 (안 적어도 돼요)" hidden>
-    <div class="share-row"><button class="solid" type="button" data-do="send"><i data-icon="share"></i>공유하기</button><button class="plain" type="button" data-do="save"><i data-icon="download"></i>이미지 저장</button><button class="plain" type="button" data-do="copy"><i data-icon="link"></i><span>링크 복사</span></button></div>
-    <p class="share-note"></p>
+    <h2 id="fact-name" tabindex="-1" autofocus data-fact-hidden-title>AI 추천에 한 번도 안 나온 12편</h2>
+    <ul class="fact-list" data-fact-hidden>
+        <li><b>그대 그리고 나</b> <span>66.9%</span></li>
+        <li><b>아들과 딸</b> <span>61.1%</span></li>
+        <li><b>여명의 눈동자</b> <span>58.4%</span></li>
+        <li><b>보고 또 보고</b> <span>57.3%</span></li>
+        <li><b>진실</b> <span>56.5%</span></li>
+        <li><b>파리의 연인</b> <span>56.3%</span></li>
+        <li><b>바람은 불어도</b> <span>55.8%</span></li>
+        <li><b>목욕탕집 남자들</b> <span>53.4%</span></li>
+        <li><b>국희</b> <span>53.1%</span></li>
+        <li><b>청춘의 덫</b> <span>53.1%</span></li>
+        <li><b>토마토</b> <span>52.7%</span></li>
+        <li><b>M</b> <span>52.2%</span></li>
+      </ul>
+    <h3 data-fact-seen-title>AI가 추천한 8편</h3>
+    <ul class="fact-list is-seen" data-fact-seen>
+        <li><b>첫사랑</b> <span>65.8%</span></li>
+        <li><b>사랑이 뭐길래</b> <span>64.9%</span></li>
+        <li><b>모래시계</b> <span>64.5%</span></li>
+        <li><b>허준</b> <span>63.5%</span></li>
+        <li><b>젊은이의 양지</b> <span>62.7%</span></li>
+        <li><b>태조 왕건</b> <span>60.2%</span></li>
+        <li><b>대장금</b> <span>57.8%</span></li>
+        <li><b>질투</b> <span>56.1%</span></li>
+      </ul>
+    <h3 data-fact-asks-title>물어본 드라마 질문 9개</h3>
+    <ul class="fact-asks" data-fact-asks>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/korean-dramas-all-time-ko" target="_blank" rel="noopener">역대 최고의 한국 드라마는?</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/drama-series-all-time-ko" target="_blank" rel="noopener">역대 최고의 드라마 시리즈는?</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/tv-kdramas-best-general" target="_blank" rel="noopener">밤새 정주행할 한국 드라마 추천해 줘</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/tv-kdramas-best-general-4" target="_blank" rel="noopener">재밌는 사극 드라마 추천해 줘</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/tv-kdramas-best-general-2" target="_blank" rel="noopener">설레는 로코 드라마 추천해 줘</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/tv-kdramas-best-general-6" target="_blank" rel="noopener">힐링되는 드라마 추천해 줘</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/tv-kdramas-best-general-3" target="_blank" rel="noopener">몰입감 있는 한국 스릴러 드라마 추천해 줘</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/tv-kdramas-best-general-5" target="_blank" rel="noopener">요즘 방영 중인 드라마 중에 재밌는 거 뭐야?</a></li>
+        <li><a class="link" href="https://www.genrank.com/ko-kr/q/k-dramas-popular-globally-ko" target="_blank" rel="noopener">글로벌하게 가장 인기 있는 K-드라마는?</a></li>
+      </ul>
+    <p class="fact-source" data-fact-source>2026년 12월 20일까지 모은 답변이에요. 다른 질문까지 모두 1,378개의 답변에도 안 나왔어요. 최고 시청률은 위키백과 <a class="link" href="https://en.wikipedia.org/wiki/Korean_drama" target="_blank" rel="noopener">Korean drama</a> 문서(CC&nbsp;BY-SA)에 있는 닐슨 전국 기준이에요.</p>
   </dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 </div>
@@ -199,18 +188,17 @@
 <script src="config.js" fetchpriority="high"></script>
 <script src="sound.js" fetchpriority="high"></script>
 <script src="db.js" fetchpriority="high"></script>
-<script src="wiki.js" fetchpriority="high"></script>
-<script src="secret.js" fetchpriority="high"></script>
 <script src="cards.js" fetchpriority="high"></script>
-<script src="share.js" fetchpriority="high"></script>
 <script src="shell.js" fetchpriority="high"></script>
 <script src="life.js" fetchpriority="high"></script>
+<script src="reveal.js" fetchpriority="high"></script>
 <script src="sheets.js" fetchpriority="high"></script>
 <script src="trend.js" fetchpriority="high"></script>
 <script src="recall.js" fetchpriority="high"></script>
 <script src="picks.js" fetchpriority="high"></script>
 <script src="puzzle-art.js" fetchpriority="high"></script>
+<script src="hunt.js" fetchpriority="high"></script>
+<script src="pick-sheet.js" fetchpriority="high"></script>
 <script src="pick.js" fetchpriority="high"></script>
-<script src="app.js" fetchpriority="high"></script>
 </body>
 </html>

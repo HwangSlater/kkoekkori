@@ -40,6 +40,7 @@ window.Recall = (() => {
 
   // 달라진 이름이 있으면 그것을, 없으면 마지막에 찾은 이름을 알려 준다. 한 이름씩 차례로 물어보고, 하나를 못 받으면 멈춘다
   const greet = async () => {
+    if (!$('[data-recall]')) return; // 말풍선은 첫 화면에만 있다
     const list = read(); if (!list.length || Date.now() - list[0].at < REST_MS) return;
     page.classList.add('has-recall'); // 휴대폰에서 말풍선 자리를 먼저 비워 둔다
     const seen = [];

@@ -1,11 +1,11 @@
 // 실시간 현황: 사람들이 자랑한 이름을 머리에서 한 줄씩 넘기고, 누르면 모아서 보여 준다. 결과 아래에는 이어서 찾아볼 이름으로 보여 준다
 window.Trend = (() => {
-  const { make, paint, icon, animal } = window.Art, { page, $, $$, calm, to } = window.Shell, { Db, KINDS } = window;
+  const { make, paint, icon, animal } = window.Art, { page, $, $$, calm, seekAt } = window.Shell, { Db, KINDS } = window;
   const TURN_MS = 2800, ROLL_MS = 420, LOAD_MS = 60000; // 한 줄이 머무는 시간, 넘어가는 시간, 새로 받는 간격
   const ALL = 6, FEW = 5, NEXT = 5, ALIKE = 3, TOP = 3; // AI 수, 이보다 적으면 예시로 채움, 결과 아래 줄 수와 그중 같은 종류, 색을 넣는 순위
   const FACES = ['cat', 'puppy', 'seal', 'panda', 'hamster', 'capybara'];
   const tip = (name, kind = Db.kindOf(name)) => ({ name, kind, tip: true });
-  // 모자라면 찾아볼 만한 이름으로 채운다. 첫 화면에 실린 「아직 안 들킨 섬」(build_pages.mjs 가 새 답으로 고쳐 넣는다)과 번갈아 넣는다
+  // 모자라면 찾아볼 만한 이름으로 채운다. 이름 찾기에 실린 「아직 안 들킨 섬」(build_pages.mjs 가 새 답으로 고쳐 넣는다)과 번갈아 넣는다
   const hidden = $$('.isles b').map((b) => ({ ...tip(b.textContent, '섬'), quiet: true })), tips = Db.known.map((k) => tip(k)).flatMap((t, i) => [hidden[i], t]).filter(Boolean);
   const filled = (list, n, skip = '') => [...list, ...tips.filter((t) => !Db.same(t.name, skip) && !list.some((x) => Db.same(x.name, t.name))).slice(0, Math.max(0, n - list.length))];
   let items = filled([], FEW), at = 0, lost = false; // 다 받기 전에 결과가 먼저 나와도 이어서 찾아볼 이름이 있게
@@ -54,11 +54,11 @@ window.Trend = (() => {
   };
   page.append(sheet); now.addEventListener('click', open); $$('[data-open=trend]').forEach((b) => b.addEventListener('click', open));
   sheet.addEventListener('close', () => page.append($('.toast')));
-  // 이름을 누르면 창을 닫고 찾는다(찾기는 app.js). 첫 페이지가 아니면 첫 페이지로 가서 찾는다. 이름은 서버로 가지 않게 # 뒤에 둔다
+  // 이름을 누르면 창을 닫고 찾는다(찾기는 app.js). 이름 찾기가 아닌 쪽이면 그 쪽으로 가서 찾는다
   sheet.addEventListener('click', (e) => {
     if (e.target === sheet || e.target.closest('[data-do=close]')) { sheet.close(); return; }
     const pick = e.target.closest('[data-pick]'); if (!pick) return;
-    sheet.close(); if (page.dataset.state === 'page') location.href = to(`./#${encodeURIComponent(pick.dataset.pick)}`);
+    sheet.close(); if (!$('.p-result')) location.href = seekAt(pick.dataset.pick);
   });
 
   // ── 결과 아래: 이어서 찾게 ────────────────────────────

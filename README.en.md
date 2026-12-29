@@ -2,10 +2,10 @@
 
 # 못 찾겠다 꾀꼬리!
 
-### Which of these did none of six AI services recommend?
+### Of the 20 highest-rated Korean dramas ever, how many did six AI services never recommend?
 
-Three names every Korean knows, and one of them never came up in any of the answers.<br>
-Pick one, then tap each name to see what the AI services actually said. You can also try to beat them with a name of your own.
+Twelve. Neither *Eyes of Dawn* nor *Lovers in Paris* came up in any recommendation.<br>
+Guess the names everyone knows but AI leaves out, five puzzles a round, then send the same five to a friend.
 
 [![Try it](https://img.shields.io/badge/try_it-kkoekkori.vercel.app-e97f4a.svg)](https://kkoekkori.vercel.app)
 [![Data: GenRank.com](https://img.shields.io/badge/data-GenRank.com-607b8f.svg)](https://www.genrank.com)
@@ -14,9 +14,9 @@ Pick one, then tap each name to see what the AI services actually said. You can 
 
 [한국어](README.md) · **English**
 
-<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="A puzzle with three board games. After picking, Blue Marble turns out to be the one no AI service recommended, and tapping Halli Galli shows what each AI said" width="820"></a>
+<a href="https://kkoekkori.vercel.app"><img src="docs/images/demo.gif" alt="The first puzzle asks how many of 20 dramas no AI service recommended. Twelve appear as televisions hiding in the bushes, the eight that were recommended stand on a hill with their titles lit, and the next puzzle follows" width="820"></a>
 
-<sub>The board game puzzle, based on the answers we hold up to December 20, 2026. The site is in Korean.</sub>
+<sub>The first puzzle a new visitor sees, based on the answers we hold up to December 20, 2026. The site is in Korean.</sub>
 
 </div>
 
@@ -25,12 +25,18 @@ Pick one, then tap each name to see what the AI services actually said. You can 
 > **Built for the developer track of the [GenRank.com Contest 2027](https://www.genrank.com/ko-kr/contest).**<br>
 > If you enjoyed it, a star would mean a lot.
 
-## Names everyone knows and AI doesn't recommend
+## You can't see what an AI answer leaves out
 
-More and more people ask AI what to watch and where to go. Yet some names everyone knows never come up. *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is that name, and the six animals in detective coats are the AI services.
+Ask AI what to watch or where to go and you only see the names it picked. A name everyone knows can be missing without anyone noticing. So instead of counting what comes up most, we looked for what never comes up at all.
+
+We searched every answer six AI services gave to 1,378 recommendation questions collected by GenRank.com.
+
+- **12 of the 20 highest-rated Korean dramas never came up.** There are nine drama questions, such as [What are the best Korean dramas of all time?](https://www.genrank.com/ko-kr/q/korean-dramas-all-time-ko), yet *You and I* (그대 그리고 나, 66.9% of households), *Sons and Daughters* (아들과 딸, 61.1%) and *Eyes of Dawn* (여명의 눈동자, 58.4%) are in none of the answers. Eight did come up: *First Love*, *What Is Love*, *Sandglass*, *Hur Jun*, *A Sunny Place of the Young*, *Taejo Wang Geon*, *Jewel in the Palace* and *Jealousy*.
+- **449 of 510 Korean island names never came up.** These are all the islands Korean Wikipedia has articles on ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands)).
+- Household names such as Blue Marble, T-ara and Sailor Moon were missing too. We turned 158 of them into puzzles.
 
 <details>
-<summary><b>See the answers to 4 of the 158 puzzles</b></summary>
+<summary><b>See the answers to 4 of the other 158 puzzles</b></summary>
 
 | Puzzle | Recommended by AI | Never came up | Question asked |
 | --- | --- | --- | --- |
@@ -41,18 +47,49 @@ More and more people ask AI what to watch and where to go. Yet some names everyo
 
 </details>
 
+<sub>Ratings are the peak Nielsen nationwide figures listed in Wikipedia's [Korean drama](https://en.wikipedia.org/wiki/Korean_drama) article. "Never came up" means the name is not in the answers we hold, not that AI has never heard of it.</sub>
+
+## Five puzzles against a friend
+
+*Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is the name AI left out, and the six animals in detective coats are the AI services.
+
+1. The first puzzle is there as soon as the page opens. No sign-up, no typing: tap one of three.
+2. You then see how many AI services recommended each name. Tap a name to read what each AI said, or "See all questions" (질문 모두 보기) for the actual questions, each linked to GenRank.com.
+3. After five puzzles you get a scoreboard. "Challenge a friend" (친구와 겨루기) sends a link with **the same five puzzles**, and the two scores appear side by side. The score lives only in the link, not on a server.
+4. "Another round" (한 판 더) deals five more from the ones you haven't solved. There are 159 in all, from TV shows and snacks to webtoons and travel spots.
+
+<p align="center"><img src="docs/images/round.jpg" alt="Three phone screens: the drama puzzle, the answer with 12 dramas hiding in the bushes and 8 on the hill, and the scoreboard showing 4 to 3 against a friend" width="760"></p>
+
 Open it when
 
-- your group chat can't decide what to watch or eat and you want to throw in a puzzle. "Send to a friend" (친구에게 보내기) opens the same one for them
-- you want to beat the AI services with a name you know. You win if none of them recommended it and Wikipedia has an article on it
-- you're about to post your favourite café and wonder if AI already recommends it. If not, you get a certificate
-- you want a place AI hasn't recommended yet. Korean Wikipedia has articles on islands with 510 different names in Korea, and the six AI services recommended only 61 of them ([islands and mountains still in hiding](https://kkoekkori.vercel.app/islands))
+- your group chat can't decide what to watch or eat and you want a quick match
+- AI keeps recommending the same things and you want a classic it leaves out. The 12 missing dramas are listed with their ratings
+- you're about to post your favourite café and wonder if AI already recommends it. Check it under [Name search](https://kkoekkori.vercel.app/find)
 
-There are 158 puzzles, from TV shows and snacks to webtoons and travel spots, and they come up at random from the ones you haven't solved. When you come back, the oriole tells you if a name you looked up has been found since. There is also [today's puzzle](https://kkoekkori.vercel.app/quiz), a new one every day.
+## How we use GenRank data
 
-## What you get
+```text
+GenRank API   answers from six AI services asked the same questions every week
+→ scripts/    sort the questions into categories and fetch the answers
+→ Supabase    search the answers for a name
+→ scripts/    turn names everyone knows that never came up into puzzles
+→ site/       show the puzzles, the scoreboard, what each AI said and the questions asked
+```
 
-This is what comes back when you type a name under "Search yourself" (직접 찾아보기). Real results from the answers we hold up to December 20, 2026. Depending on the category, that is up to four weeks.
+| [API](https://www.genrank.com/api/v2/docs.md) route | Used for |
+| --- | --- |
+| `/runs` | finding the latest completed week |
+| `/categories/{key}/questions` | seeing which questions exist and sorting them into categories |
+| `/regions` | picking the regions asked about cafés and restaurants |
+| `/questions/results` | reading the latest week's answers |
+| `/questions/{slug}/results` | reading earlier weeks' answers |
+
+- Results, [Oriole News](https://kkoekkori.vercel.app/news) and the [name](https://kkoekkori.vercel.app/name/승봉도) and [question](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) pages all link to the GenRank question the answer came from, with its date.
+- When a new week is out, `scripts/update.mjs` renews the answers, the puzzles, the pages and the pictures in one go. It also recounts the dramas (`scripts/fact.mjs`), and if a hidden name gets recommended, its puzzle is dropped (`scripts/picks.mjs`).
+
+## Look up a name you know
+
+Type a book, café, singer or game into [Name search](https://kkoekkori.vercel.app/find) (이름 찾기) and it tells you whether any of the six AI services has recommended it. If not, you get a certificate; if so, you see what they said. When you come back, the oriole tells you if a name you looked up has been found since. Real results from the answers we hold up to December 20, 2026. Depending on the category, that is up to four weeks.
 
 | Name | Recommended by | Result | Question on GenRank |
 | --- | --- | --- | --- |
@@ -79,26 +116,6 @@ This is how it looks on a phone. Nothing overflows on a screen 360px wide, and t
 <td valign="top"><img src="docs/images/result-caught.jpg" alt="Result for the film House of Hummingbird: all six AI services recommended it, with what three of them said to the same question" width="100%"></td>
 </tr>
 </table>
-
-## How we use GenRank data
-
-```text
-GenRank API   answers from six AI services asked the same questions every week
-→ scripts/    sort the questions into categories and fetch the answers
-→ Supabase    look for the name in the answers each time someone searches
-→ site/       show the certificate, or what the AI said
-```
-
-| [API](https://www.genrank.com/api/v2/docs.md) route | Used for |
-| --- | --- |
-| `/runs` | finding the latest completed week |
-| `/categories/{key}/questions` | seeing which questions exist and sorting them into categories |
-| `/regions` | picking the regions asked about cafés and restaurants |
-| `/questions/results` | reading the latest week's answers |
-| `/questions/{slug}/results` | reading earlier weeks' answers |
-
-- Results, [Oriole News](https://kkoekkori.vercel.app/news) and the [name](https://kkoekkori.vercel.app/name/승봉도) and [question](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) pages all link to the GenRank question the answer came from, with its date.
-- When a new week is out, `scripts/update.mjs` renews the answers, the puzzles, the pages and the pictures in one go. If a hidden name gets recommended, its puzzle is dropped (`scripts/picks.mjs`).
 
 ## Run it yourself
 
@@ -144,7 +161,7 @@ We counted these rates ourselves from the 11,982 names in the 249 book, film, mu
 The six are ChatGPT, Claude, Gemini, Google AI Overviews, Naver AI Briefing and Naver AI Tab. We search the questions GenRank asks nationwide (books, films, music, islands, games, shows, people, travel, brands, apps, services and more) and the café and restaurant questions for 75 areas of Korea. Spacing, letter case and Korean particles don't matter. The [how-to page](https://kkoekkori.vercel.app/how#where) lists how many questions each category has and how many weeks of answers we hold, and it is updated whenever new answers go in. Nothing is sent to an AI when you search. We look through answers already collected, so results come back quickly.
 
 - The first page shows three well-known names, one of which none of the six recommended. After you pick, tap a name to see what each AI said about it, or open the full list of questions we looked at, with how many AI services named each one.
-- "Beat them" (이겨 보기) lets you hide a name of the same kind. Made-up names can't win: Wikipedia must have an article of that kind.
+- A round picks up where you left it after a refresh or a visit to another page. If a puzzle in a friend's link has been dropped since, the page says so and deals new ones.
 - If your name was found, you see what each AI said to the same question, laid out as a chat, with a link to that question on GenRank. If other questions turned it up too, those are listed as well. When some of the AIs only mention the name in passing, the page says it "appeared in the answers" rather than that they recommended it.
 - You also see which AI recommended it on each date. If one that had dropped it recommends it again, or it has since dropped out of the answers, we say so. We only compare AI services that answered that question on both dates.
 - Different things that share a name, such as the singer 하루 and a restaurant called 하루, are counted separately. You see the one more AI services recommended first, with a link to the other. A novel and its film, or a singer and their song, count together, while works that only share a title, such as the manga 킹덤 and the TV series 킹덤, are counted separately. Two films with the same title fall in one category, so those can't be told apart. Shops in different cities, such as 하루 in Seoul and 하루 in Jinju, are counted separately too, but chains with branches in several cities count together.
@@ -212,7 +229,7 @@ Keep the key file and the answers outside the repository. The rules that sort qu
 ```text
 .
 ├── site/        the pages (HTML, CSS, JavaScript). cast.js and art.js draw the characters and scenery in SVG
-├── scripts/     fetch answers (fetch_answers.mjs) and load them (load_answers.mjs), match Korean and Latin spellings (spellings.mjs), fetch abbreviations and English titles (fetch_nicknames.mjs), compare with names on Wikipedia (fetch_wiki.mjs), build the category, neighborhood, name, question and news pages (build_pages.mjs), take the bulletin board picture (news_front.mjs) and the link preview pictures (og_pages.mjs), run the site locally (serve.mjs), do the whole weekly update in one go (update.mjs)
+├── scripts/     fetch answers (fetch_answers.mjs) and load them (load_answers.mjs), match Korean and Latin spellings (spellings.mjs), fetch abbreviations and English titles (fetch_nicknames.mjs), compare with names on Wikipedia (fetch_wiki.mjs), make the drama puzzle (fact.mjs) and the other puzzles (picks.mjs), build the category, neighborhood, name, question and news pages (build_pages.mjs), take the bulletin board picture (news_front.mjs) and the link preview pictures (og_pages.mjs), run the site locally (serve.mjs), do the whole weekly update in one go (update.mjs)
 └── supabase/    tables and functions (migrations/), category rules (kinds.json), hand-written abbreviations, works that only share a title, and chains (names.json)
 ```
 

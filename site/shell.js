@@ -25,6 +25,8 @@ window.Shell = (() => {
   const wrong = (name) => (!name ? '이름을 입력해 주세요' : [...name].length > LONGEST ? TOO_LONG : /^[\sㄱ-ㅎㅏ-ㅣ]+$/.test(name) ? '자음이나 모음만으로는 찾을 수 없어요' : PHONE.test(name) ? '전화번호 대신 이름을 입력해 주세요' : VAGUE.test(name.replace(/\s/g, '')) ? '종류 말고 이름 하나를 입력해 주세요. 예: 성심당' : '');
   const to = (path) => new URL(path, $('.brand').href).href; // 지역별 쪽은 폴더 안에 있어서 첫 페이지를 기준으로 주소를 만든다
 
+  const seekAt = (name, sense = '') => to(`find#${encodeURIComponent(name)}${sense ? `&in=${encodeURIComponent(sense)}` : ''}`); // 이름 찾기 쪽에서 이 이름의 결과를 여는 주소. 이름은 서버로 가지 않게 # 뒤에 둔다
+
   let timer;
   const toast = (text) => {
     const t = $('.toast'); ($('dialog[open]') ?? page).append(t); t.replaceChildren(make('span', text));
@@ -46,5 +48,5 @@ window.Shell = (() => {
     };
     setTimeout(() => requestAnimationFrame(see), WAIT_MS);
   }
-  return { page, $, $$, calm, toast, again, button, to, plain, wrong, TOO_LONG };
+  return { page, $, $$, calm, toast, again, button, to, seekAt, plain, wrong, TOO_LONG };
 })();

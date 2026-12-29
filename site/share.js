@@ -99,7 +99,7 @@ window.Share = (() => {
   const text = (d, hideName) => (hideName ? `${d.spots ? `AI ${d.spots}곳에 들킨` : `AI ${ORDER.length}곳도 못 찾은`} ${ieyo(sizeOf(d))}. 무슨 이름인지 맞혀 보세요!` : `‘${d.name}’, ${d.spots ? `AI ${d.spots}곳에 들켰어요. 내 최애도 들켰는지 찾아보세요` : `AI ${ORDER.length}곳의 최근 추천에 ${d.notMine ? '찾던 뜻으로는 ' : ''}안 나왔어요. 못 찾겠다 꾀꼬리!`}`);
   // 이름을 가리면 친구가 맞혀 보는 쪽으로, 아니면 바로 이 결과로 이어진다. 이름은 서버로 가지 않게 # 뒤에 둔다
   const QUIZ = 'quiz', SLOW_MS = 600, HELD = matchMedia('(pointer: coarse)').matches; // HELD: 앱 안의 브라우저는 파일을 못 받는 일이 있어 길게 눌러 저장하라고 알린다. SLOW_MS: 그리는 데 이보다 오래 걸리면 기다려 달라고 적는다
-  const link = (d, hideName, tip) => { const u = new URL(hideName ? QUIZ : './', location.href); u.hash = hideName ? hideIn({ name: d.name, tip, notMine: d.notMine, sense: d.sense }) : encodeURIComponent(d.name) + (d.sense ? `&in=${encodeURIComponent(d.sense)}` : '') + (d.notMine ? '&not' : ''); return u.href; };
+  const link = (d, hideName, tip) => { const u = new URL(hideName ? QUIZ : 'find', location.href); u.hash = hideName ? hideIn({ name: d.name, tip, notMine: d.notMine, sense: d.sense }) : encodeURIComponent(d.name) + (d.sense ? `&in=${encodeURIComponent(d.sense)}` : '') + (d.notMine ? '&not' : ''); return u.href; };
 
   // 맞혀 보라고 보낼 때(quiz)는 이름 가리기를 켜고 연다
   const open = (d, toast, quiz = false) => {

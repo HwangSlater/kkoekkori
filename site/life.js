@@ -33,7 +33,7 @@ window.Life = (() => {
   // transform 이 아니라 translate 로 옮긴다. 늘 도는 움직임(transform)과 겹치면 그 뒤로 매 장면 다시 계산하게 된다
   const MOVERS = '.hills, .sun, .b3, .actor', SHIFT = { duration: 500, easing: 'cubic-bezier(.3, .8, .3, 1)' };
   const shift = (change) => {
-    if (calm || !stage) { change(); return; }
+    if (calm || !stage?.offsetHeight) { change(); return; } // 이름 찾기의 첫 모습에는 언덕이 없다
     const els = $$(MOVERS, stage), at = (el) => [el.offsetLeft, el.offsetTop], from = els.map(at); change();
     const to = els.map(at);
     els.forEach((el, i) => { const x = from[i][0] - to[i][0], y = from[i][1] - to[i][1]; if (x || y) el.animate([{ translate: `${x}px ${y}px` }, { translate: '0px 0px' }], SHIFT); });

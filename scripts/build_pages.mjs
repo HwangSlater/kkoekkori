@@ -4,13 +4,14 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:f
 import { join } from 'node:path';
 import { readAnswers, trimmed } from './answers.mjs';
 import { changes } from './changes.mjs';
-import { proof, told } from './home_page.mjs';
+import { factFile, factPage, makeFact } from './fact.mjs';
+import { proof, swap, told } from './home_page.mjs';
 import { chips, lookUp, namePage } from './name_pages.mjs';
 import { PALS, about, html, newsMain, pick } from './news_page.mjs';
 import { words } from './nicknames.mjs';
 import { HOME, count, frame, korean, landing, moreLinks, read, site, write } from './page_frame.mjs';
 import { KINDS, KKO_DB, PAGES, menuOf } from './page_table.mjs';
-import { firstPick, makePicks, picksFile } from './picks.mjs';
+import { makePicks, picksFile } from './picks.mjs';
 import { questionPage, questionsOf } from './question_pages.mjs';
 import { enrich, spellings, tidy } from './spellings.mjs';
 import { townOf, townPages } from './town_pages.mjs';
@@ -53,7 +54,7 @@ const wishes = JSON.parse(readFileSync(new URL('news.json', import.meta.url), 'u
 const wanted = new Map([...Object.entries(KINDS).filter(([, v]) => v.page).flatMap(([k, v]) => [...v.names, ...v.quiet].map((n) => [n, k])), ...(news ? [news.lead, ...news.briefs, ...news.posters].map((d) => [d.name, d.kind]) : []), ...(wiki.week === latest ? Object.entries(wiki.groups).flatMap(([k, g]) => g.hidden.map((n) => [n, k === '산' ? '섬' : k])) : [])].filter(([, k]) => KINDS[k]?.page));
 const named = await lookUp(wanted, { url: lookAt ?? KKO_DB.url, key: KKO_DB.key, file: join(source, 'names.json'), week: latest, again }).catch((e) => { console.error(`이름별 쪽은 그대로 두어요. ${e.message}`); process.exitCode = 1; return null; }) /* 다른 쪽은 끝까지 만들되, 잘 끝난 것으로 넘어가지는 않는다 */.then((list) => list?.filter((d) => KINDS[d.kind]?.page));
 const shown = (named ?? []).filter((d) => d.spots && KINDS[d.kind].quiet.includes(d.name)).map((d) => `${d.name}(${d.spots}곳)`); if (shown.length) console.warn(`이제 들킨 이름이에요. site/kinds.js 의 quiet 에서 바꿔 주세요: ${shown.join(', ')}`);
-const toName = (name) => { const d = named?.find((x) => x.name === name); return d ? `${d.file}.html` : `index.html#${encodeURIComponent(name)}`; }; // 이름별 쪽이 있으면 그 쪽으로
+const toName = (name) => { const d = named?.find((x) => x.name === name); return d ? `${d.file}.html` : `find.html#${encodeURIComponent(name)}`; }; // 이름별 쪽이 있으면 그 쪽으로
 // 이름별 쪽에 넣을 위키백과의 첫 문장. 못 받으면 빼고 만든다
 const intros = await introduce((named ?? []).map((d) => ({ name: d.name, like: KINDS[d.kind].wiki })), join(source, 'wiki-about.json')).catch((e) => { console.warn(`소개는 빼고 만들어요. ${e.message}`); return {}; });
 const namesFor = (kinds) => (named ?? []).filter((d) => kinds.includes(d.kind));
@@ -110,23 +111,23 @@ const whereText = () => {
   return `GenRank는 매주 AI ${AI_COUNT}곳에 같은 질문을 하고 답변을 모으는 서비스예요. 그중 질문 ${count(all.size)}개의 답변에서 찾아요. ${lines.join(', ')} 답변이 있어요. 카페와 맛집은 성수, 강릉, 전주 같은 <a class="link" href="town.html">${count(towns.length)}개 지역</a>에서 물어봤어요. ${korean(latest)}까지의 답변 기준이에요.`;
 };
 // 바닥글 메뉴는 종류별 쪽이 늘 때마다 함께 바뀐다. 없는 주소에서 열리는 404 는 주소가 / 로 시작해야 한다
-const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['news', '꾀꼬리 소식'], ['quiz', '오늘의 문제'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };
-for (const [file, at] of [['index.html', ''], ['how.html', ''], ['404.html', '/']]) write(file, read(file).replace(/(<nav aria-label="아래 메뉴">)[\s\S]*?(<\/nav>)/, (_, a, b) => a + foot(at) + b));
-for (const file of ['index.html', 'how.html', '404.html']) write(file, read(file).replace(/(<span data-until>)[^<]*/, (_, a) => `${a}${korean(latest)}까지의 AI 답변`));
-// 첫 화면의 섬 구역: 센 수와, 아직 한 번도 안 나온 섬 이름 셋. 지금 적힌 이름이 아직 안 나왔으면 그대로 둔다
+const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['find', '이름 찾기'], ['news', '꾀꼬리 소식'], ['quiz', '오늘의 문제'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };
+for (const [file, at] of [['index.html', ''], ['find.html', ''], ['how.html', ''], ['404.html', '/']]) write(file, read(file).replace(/(<nav aria-label="아래 메뉴">)[\s\S]*?(<\/nav>)/, (_, a, b) => a + foot(at) + b));
+for (const file of ['index.html', 'find.html', 'how.html', '404.html']) write(file, read(file).replace(/(<span data-until>)[^<]*/, (_, a) => `${a}${korean(latest)}까지의 AI 답변`));
+// 이름 찾기의 섬 구역: 센 수와, 아직 한 번도 안 나온 섬 이름 셋. 지금 적힌 이름이 아직 안 나왔으면 그대로 둔다
 if (wiki.week === latest && wiki.groups['섬']) {
-  const { total, found, hidden } = wiki.groups['섬'], home = read('index.html'), was = [...home.match(/<div class="duo-art isles[\s\S]*?<\/div>/)[0].matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]), next = hidden.filter((n) => !was.includes(n)), now = was.map((n) => (hidden.includes(n) ? n : next.shift() ?? n));
-  write('index.html', home.replace(/(<h2 data-isles>)[^<]*/, (_, a) => `${a}한국의 섬 이름 ${count(total)}개 중 ${count(found)}개만 들켰어요`).replace(/<div class="duo-art isles[\s\S]*?<\/div>/, (art) => art.replace(/<b>[^<]+<\/b>/g, () => `<b>${now.shift()}</b>`)));
+  const { total, found, hidden } = wiki.groups['섬'], home = read('find.html'), was = [...home.match(/<div class="duo-art isles[\s\S]*?<\/div>/)[0].matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]), next = hidden.filter((n) => !was.includes(n)), now = was.map((n) => (hidden.includes(n) ? n : next.shift() ?? n));
+  write('find.html', home.replace(/(<h2 data-isles>)[^<]*/, (_, a) => `${a}한국의 섬 이름 ${count(total)}개 중 ${count(found)}개만 들켰어요`).replace(/<div class="duo-art isles[\s\S]*?<\/div>/, (art) => art.replace(/<b>[^<]+<\/b>/g, () => `<b>${now.shift()}</b>`)));
 }
-// 첫 화면의 증서와 들킨 이름 구역: 실제 결과와 GenRank 의 그 질문
+// 증서(첫 화면과 이름 찾기)와 들킨 이름 구역(이름 찾기): 실제 결과와 GenRank 의 그 질문
 if (named) {
-  const sample = factsOf({ kinds: ['섬'] }).questions.find((q) => /여행지/.test(q.text)) ?? factsOf({ kinds: ['섬'] }).questions[0], home = proof(read('index.html'), { named, question: QUESTION, sample });
-  write('index.html', news ? told(home, { news, named, question: QUESTION, to: toName }) : home);
+  const sample = factsOf({ kinds: ['섬'] }).questions.find((q) => /여행지/.test(q.text)) ?? factsOf({ kinds: ['섬'] }).questions[0], given = { named, question: QUESTION, sample }, home = proof(read('find.html'), given);
+  write('index.html', proof(read('index.html'), given)); write('find.html', news ? told(home, { news, named, question: QUESTION, to: toName }) : home);
 }
-// 첫 화면의 문제. 찾기에 물어보지 못하면 전에 만든 문제를 그대로 둔다
+// 첫 화면의 문제. 첫 문제(드라마)는 답에서 바로 세고, 나머지는 찾기에 물어보지 못하면 전에 만든 문제를 그대로 둔다
 const picks = await makePicks(every, { url: lookAt ?? KKO_DB.url, key: KKO_DB.key, file: join(source, 'picks.json'), week: latest, again }).catch((e) => { console.error(`첫 화면의 문제는 그대로 두어요. ${e.message}`); process.exitCode = 1; });
-if (picks) { write('picks.js', picksFile(picks)); write('index.html', firstPick(read('index.html'), picks, { question: QUESTION, korean })); console.log('문제', picks.sets.length); }
-write('how.html', read('how.html').replace(/(<p data-kinds>)[\s\S]*?(<\/p>)/, (_, a, b) => a + whereText() + b));
+if (picks) { const fact = makeFact(every); write('picks.js', picksFile(picks, factFile(fact))); write('index.html', swap(factPage(read('index.html'), fact, { ...picks, question: QUESTION, korean }), 'data-set-count', String(picks.sets.length + 1))); console.log('문제', picks.sets.length, '드라마', fact.hidden.length, '/', fact.total); }
+write('how.html', read('how.html').replace(/(<p [^>]*data-kinds>)[\s\S]*?(<\/p>)/, (_, a, b) => a + whereText() + b));
 
 // 답을 받지 않은 종류와 지역의 쪽은 전에 만든 것을 그대로 둔다
 for (const p of PAGES) { const f = factsOf(p); if (!f.questions.length) { console.warn(`${p.kind}: 받은 답이 없어서 ${p.file}.html 은 그대로 두어요`); continue; } write(`${p.file}.html`, pageOf(p, f)); console.log(p.file, `질문 ${f.questions.length}개, 이름 ${f.all}개, 한 곳만 ${f.lone}개, 여섯 곳 ${f.every}개, ${f.span}주`); }
@@ -158,11 +159,13 @@ if (news) {
   const line = (d) => `${d.name}(${d.what}, ${d.ais.length}곳)`; console.log('소식', line(news.lead), '/ 새로 들킴', news.briefs.map(line).join(', '), '/ 다시 숨음', news.posters.map(line).join(', '));
 } else console.log('달라진 이름이 모자라 꾀꼬리 소식은 그대로 두었어요');
 
+// ── 풍경을 함께 쓰는 쪽 ──────────────────────────────────
+// 풍경은 첫 화면(index.html)에서 그대로 가져온다. 게시판과 지난번에 찾은 이름은 뺀다
+const sceneOf = (file) => read(file).match(/<section class="stage"[^>]*>\s*([\s\S]*?)\s*<div class="center">/)[1], bare = sceneOf('index.html').replace(/\s*<a class="bulletin"[\s\S]*?<\/a>/, '').replace(/<div class="depth" data-move="14" data-recall><\/div>/, '');
+write('find.html', read('find.html').replace(sceneOf('find.html'), () => bare)); // 이름 찾기의 결과 화면
 // ── 숨은 이름 맞히기: 그냥 열면 오늘의 문제, 친구가 보낸 링크로 열면 친구가 낸 문제 ──────────────────────────────
-// 풍경은 첫 화면(index.html)에서 그대로 가져온다. 게시판과 지난번에 찾은 이름, 검색칸은 뺀다
 {
-  const [, scene] = read('index.html').match(/<section class="stage"[^>]*>\s*([\s\S]*?)\s*<div class="center">/), title = '수풀에 숨은 이름을 맞혀 보세요';
-  const bare = scene.replace(/\s*<a class="bulletin"[\s\S]*?<\/a>/, '').replace(/<div class="depth" data-move="14" data-recall><\/div>/, '');
+  const title = '수풀에 숨은 이름을 맞혀 보세요';
   write('quiz.html', frame({ file: 'quiz', title: `오늘의 문제, ${title} | 못 찾겠다 꾀꼬리!`, share: title, about: 'AI가 추천하면서 한 말에서 이름만 가렸어요. 힌트를 보고 어떤 이름인지 맞혀 보세요.', cls: 'p-quiz', state: 'home', css: ['quiz.css'],
     js: ['icons', 'cast', 'art', 'kinds', 'config', 'sound', 'db', 'secret', 'cards', 'shell', 'life', 'quiz'].map((f) => `${f}.js`), main: `  <main>
     <section class="stage" data-base="2">
@@ -176,5 +179,5 @@ if (news) {
 
 // 이번에 새로 만들지 않은 쪽도 그대로 있으므로 폴더에 있는 쪽을 모두 적는다
 const pagesIn = (dir) => (existsSync(new URL(`${dir}/`, site)) ? readdirSync(new URL(`${dir}/`, site)).filter((f) => f.endsWith('.html')).sort().map((f) => `${dir}/${f.slice(0, -5)}`) : []);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'news', 'quiz', 'how', ...PAGES.map((p) => p.file), 'town', ...['town', 'name', 'question'].flatMap(pagesIn)].map((f) => `  <url><loc>${HOME}${encodeURI(f)}</loc><lastmod>${latest}</lastmod></url>`).join('\n')}\n</urlset>\n`); // lint:allow url sitemap 형식의 이름표
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'find', 'news', 'quiz', 'how', ...PAGES.map((p) => p.file), 'town', ...['town', 'name', 'question'].flatMap(pagesIn)].map((f) => `  <url><loc>${HOME}${encodeURI(f)}</loc><lastmod>${latest}</lastmod></url>`).join('\n')}\n</urlset>\n`); // lint:allow url sitemap 형식의 이름표
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${HOME}sitemap.xml\n`);

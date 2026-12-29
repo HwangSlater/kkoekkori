@@ -66,8 +66,8 @@
     const finish = (how) => {
       state = how; page.dataset.play = how; drawTiles();
       const row = make('div', '', 'acts'), tell = button(how === 'right' ? '맞혔다고 알리기' : '다른 친구에게 묻기', 'plain', 'tell', 'share'), more = make('p', '', 'quiz-more');
-      const own = daily === undefined ? go('나도 이름 숨기기', 'solid', './?hide') : button('한 문제 더 풀기', 'solid', 'next', 'search'); if (daily !== undefined) { own.onclick = () => ask(daily + 1); more.append(go('친구에게 문제 내기', 'link', './?hide')); }
-      tell.onclick = share; row.append(own, tell); if (daily !== undefined) more.append(go('꾀꼬리 소식 보기', 'link', 'news')); more.append(go('AI 6곳에서 찾은 결과 보기', 'link', `./#${encodeURIComponent(name)}${sense ? `&in=${encodeURIComponent(sense)}` : ''}${notMine ? '&not' : ''}`));
+      const own = daily === undefined ? go('나도 이름 숨기기', 'solid', 'find?hide') : button('한 문제 더 풀기', 'solid', 'next', 'search'); if (daily !== undefined) { own.onclick = () => ask(daily + 1); more.append(go('친구에게 문제 내기', 'link', 'find?hide')); }
+      tell.onclick = share; row.append(own, tell); if (daily !== undefined) more.append(go('꾀꼬리 소식 보기', 'link', 'news')); more.append(go('AI 6곳에서 찾은 결과 보기', 'link', `find#${encodeURIComponent(name)}${sense ? `&in=${encodeURIComponent(sense)}` : ''}${notMine ? '&not' : ''}`));
       put(...head(how === 'right' ? '찾았다!' : '못 찾겠다 꾀꼬리!', how === 'right' ? `${name}, 정답이에요` : `정답은 ${ieyo(name)}`), clue(), tiles, after(how), row, more); focus();
       scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); if (how === 'right') setTimeout(Life.party, PARTY_MS);
     };

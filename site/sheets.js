@@ -10,12 +10,12 @@
   };
   const at = () => Math.round(pages.scrollLeft / Math.max(pages.clientWidth, 1));
   const MOVE_MS = 700; let want = 0, moved = -MOVE_MS;   // 넘어가는 중에 또 누르면 보이는 장이 아니라 가던 장에서 센다
-  const mark = () => { const i = at(); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); next.textContent = i === dots.children.length - 1 ? '지금 찾아보기' : '다음'; };
+  const mark = () => { const i = at(); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); next.textContent = i === dots.children.length - 1 ? '문제 풀러 가기' : '다음'; };
   pages.addEventListener('scroll', mark, { passive: true });
   next.addEventListener('click', () => {
     const from = performance.now() - moved < MOVE_MS ? want : at();
     if (from < dots.children.length - 1) { want = from + 1; moved = performance.now(); pages.scrollTo({ left: want * pages.clientWidth, behavior: calm ? 'auto' : 'smooth' }); return; }
-    talk.close(); window.Pick.acts.free();
+    talk.close();
   });
 
   $('[data-open=talk]').addEventListener('click', () => { fillTalk(); talk.showModal(); pages.scrollLeft = 0; moved = -MOVE_MS; mark(); next.focus({ preventScroll: true }); });

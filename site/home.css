@@ -50,7 +50,7 @@
 /* 찾아볼 만한 이름: 한 줄에 다 보이게 */
 .hide { padding: 0 32px 60px; text-align: center; } .hide h2 { font-size: var(--fs-h3); }
 .rail { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; max-width: 1080px; margin: 22px auto 0; }
-.rail .spot-name { margin-top: 10px; font-size: var(--fs-body); text-align: center; } .rail .spot-kind { font-size: var(--fs-tiny); text-align: center; }
+.rail:empty::before { content: ""; margin-bottom: 57px; aspect-ratio: 1 / 1.02; } .rail .spot-name { margin-top: 10px; font-size: var(--fs-body); text-align: center; } .rail .spot-kind { font-size: var(--fs-tiny); text-align: center; }
 .can-watch .rail:not(.seen) .thing { transform: translateY(58%); }
 .rail .spot:nth-child(2) .thing { transition-delay: .08s; } .rail .spot:nth-child(3) .thing { transition-delay: .16s; } .rail .spot:nth-child(4) .thing { transition-delay: .24s; } .rail .spot:nth-child(n + 5) .thing { transition-delay: .32s; }
 .rail .spot:is(:hover, :focus-visible) .thing { transition-delay: 0s; }

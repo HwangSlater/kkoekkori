@@ -1,75 +1,106 @@
-// 첫 화면의 문제. 누구나 아는 이름 셋 가운데 AI 6곳이 한 번도 추천하지 않은 하나를 고른다. 고른 뒤에는 이름마다 AI 가 뭐라고 했는지, 실제로 어떤 질문을 했는지 볼 수 있다
-// 문제는 picks.js 에 있고 새 답을 넣을 때마다 scripts/picks.mjs 가 다시 만든다. 낼 때는 무작위로 고른다. 맨 앞 문제는 스크립트가 없을 때를 위해 index.html 에도 적혀 있다
+// 첫 화면의 흐름: 다섯 문제 한 판 → 점수판 → 친구와 겨루기. 문제마다 누구나 아는 이름 셋 가운데 AI 6곳이 한 번도 추천하지 않은 하나를 고른다
+// 문제는 picks.js 에 있고 새 답을 넣을 때마다 scripts 가 다시 만든다. 처음 온 사람의 첫 문제(fact)는 index.html 에도 적혀 있어 스크립트가 늦어도 보인다
 window.Pick = (() => {
-  const { make, animal, fill, paint } = window.Art, { page, $, $$, calm, toast, button } = window.Shell, { ORDER, eun, iga, batchim, toQuestion, caught, count, dateText } = window.Cards, { Db, Life, KINDS } = window, { sets, questions: texts, until, asked } = window.PICKS;
-  const STEP_MS = calm ? 150 : 560, KEEP = 'kko-picks', SIX = 'AI 여섯'; // 이름마다 결과를 여는 간격, 푼 문제를 적어 두는 곳
-  const lead = $('[data-set-lead]'), trio = $('[data-set-trio]'), end = $('.trio-end'), form = $('.p-home .ask'), box = $('input', form), label = $('label', form), go = $('[type=submit]', form), LABEL = label.textContent;
-  const hiddenOf = (s) => s.names.find(([, ais]) => !ais)[0], short = (s) => s.short ?? s.word, ro = (s) => s + (batchim(s) && (s.charCodeAt(s.length - 1) - 0xac00) % 28 !== 8 ? '으로' : '로'); // ㄹ 받침 뒤에는 「로」
-  const wait = (ms) => new Promise((r) => { setTimeout(r, ms); }), acts = (...l) => { const d = make('div', '', 'acts'); d.append(...l); return d; }, spans = (p, ...l) => { p.replaceChildren(...l.flatMap((t) => [t.nodeType ? t : make('span', t), ' '])); return p; }, line = (...l) => { const x = make('span'); x.append(...l); return x; }, tail = (s, f) => f(s).slice(s.length); // tail: 이름 뒤에 붙는 조사만
+  const { make, fill } = window.Art, { page, $, $$, calm, toast, button, seekAt } = window.Shell, { eun, iga, toQuestion } = window.Cards, { Life, Hunt, PickSheet } = window, { sets, fact, questions: texts } = window.PICKS, { SIX, acts, spans, line, tally } = PickSheet;
+  const ROUND = 5, STEP_MS = calm ? 150 : 560, KEEP = 'kko-picks', NOW = 'kko-round'; // 한 판의 문제 수, 이름마다 결과를 여는 간격, 푼 문제와 풀던 판을 적어 두는 곳
+  const lead = $('[data-set-lead]'), trio = $('[data-set-trio]'), end = $('.trio-end'), round = $('.round'), board = $('.end-in'), from = $('.from');
+  const tail = (s, f) => f(s).slice(s.length), wait = (ms) => new Promise((r) => { setTimeout(r, ms); }), top = () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }), turn = (to) => { page.dataset.turn = to; }; // tail: 이름 뒤에 붙는 조사만. turn: ask 고르기 전, told 고른 뒤, end 점수판
+  const all = [fact, ...sets], answerOf = (s) => s.answer ?? PickSheet.hiddenOf(s), optionsOf = (s) => s.options ?? mix(s.names.map(([n]) => n));
 
   // 푼 문제와 맞혔는지만 이 기기에 적는다. 저장소를 못 쓰면 이 쪽을 닫을 때까지만 기억한다
-  let done = {}; try { const kept = JSON.parse(localStorage.getItem(KEEP)); if (kept && typeof kept === 'object') done = kept; } catch { /* 망가진 값은 없는 것으로 */ }
-  const solved = (s) => Object.hasOwn(done, s.id), note = (s, ok) => { if (solved(s)) return; done[s.id] = ok ? 1 : 0; try { localStorage.setItem(KEEP, JSON.stringify(done)); } catch { /* 못 적으면 기억만 */ } };
-  // 안 푼 문제 가운데 아무거나 낸다. 다 풀었으면 지금 것만 빼고 아무거나. 이름 셋의 자리도 낼 때마다 섞는다
-  const nextOf = (from) => { const rest = [...sets.keys()].filter((i) => i !== from), fresh = rest.filter((i) => !solved(sets[i])), pool = fresh.length ? fresh : rest; return pool[Math.floor(Math.random() * pool.length)]; };
+  const read = (store, key) => { try { const kept = JSON.parse(store().getItem(key)); return kept && typeof kept === 'object' ? kept : null; } catch { return null; } }, write = (store, key, value) => { try { store().setItem(key, JSON.stringify(value)); } catch { /* 못 적으면 기억만 */ } };
+  const local = () => localStorage, session = () => sessionStorage, done = read(local, KEEP) ?? {}, solved = (s) => Object.hasOwn(done, s.id), note = (s, ok) => { if (!solved(s)) { done[s.id] = ok ? 1 : 0; write(local, KEEP, done); } };
+
+  // ── 한 판 ──
   const mix = (list) => list.map((x) => [Math.random(), x]).sort(([a], [b]) => a - b).map(([, x]) => x);
+  // 안 푼 문제부터 무작위로 채우고, 될수록 그림이 겹치지 않게 고른다. 드라마 문제와 함께 내는 나머지에는 방송 문제를 빼서 서로 정답을 알려 주지 않게 한다
+  const deal = (first) => {
+    const list = [...first], rest = mix(sets.filter((s) => !list.includes(fact) || s.kind !== fact.kind)), fresh = rest.filter((s) => !solved(s));
+    for (const [pool, apart] of [[fresh, true], [fresh, false], [rest, true], [rest, false]]) for (const s of pool) if (list.length < ROUND && !list.includes(s) && (!apart || !list.some((x) => x.art === s.art))) list.push(s);
+    return list;
+  };
+  let list = [], hits = [], rival = null, at = 0, run = 0; // 이번 판의 문제, 맞혔는지, 친구 점수, 지금 문제, 결과를 여는 도중에 다음으로 넘어갔는지
+  const now = () => list[at], points = () => hits.filter(Boolean).length, keep = () => write(session, NOW, { ids: list.map((s) => s.id), hits, rival });
+  const mark = () => { round.setAttribute('aria-label', `다섯 문제 중 ${at + 1}번째`); [...round.children].forEach((c, i) => { c.classList.toggle('is-now', i === at && hits[i] === undefined); c.classList.toggle('is-hit', hits[i] === true); c.classList.toggle('is-miss', hits[i] === false); }); };
 
-  let at = 0, run = 0; // 지금 문제, 결과를 여는 도중에 다른 문제로 넘어갔는지
-  const turn = (to) => { page.dataset.turn = to; }, now = () => sets[at]; // ask: 고르기 전, told: 고른 뒤, free: 이름을 직접 적기
   const pick = (name, art) => { const b = make('button', '', 'pick'), pic = make('i', '', 'pick-art'), bush = make('i', '', 'pick-bush'); b.type = 'button'; b.dataset.name = name; pic.dataset.thing = art; bush.dataset.prop = 'shrub'; [pic, bush].forEach((x) => x.setAttribute('aria-hidden', 'true')); b.append(pic, bush, make('b', name)); return b; };
-  const draw = () => { const s = now(); run += 1; turn('ask'); trio.classList.remove('is-busy'); end.classList.remove('is-wait'); end.replaceChildren(); lead.classList.remove('is-told'); spans(lead, line(`${SIX}이 한 번도 추천하지 않은 `, make('mark', s.word), `${tail(s.word, eun)}?`), '셋 중에서 골라 보세요'); trio.replaceChildren(...mix(s.names).map(([n]) => pick(n, s.art))); fill(trio); };
+  const ask = (s) => (s === fact ? [line(`역대 시청률 1~${s.total}위 `, make('mark', '드라마'), ' 중'), `${SIX}이 한 번도 추천하지 않은 건 몇 편일까요?`] : [line(`${SIX}이 한 번도 추천하지 않은 `, make('mark', s.word), `${tail(s.word, eun)}?`), '셋 중에서 골라 보세요']);
+  const clear = () => { run += 1; $('.hunt', $('.p-home'))?.remove(); trio.hidden = false; trio.classList.remove('is-busy'); end.classList.remove('is-wait'); end.replaceChildren(); board.replaceChildren(); lead.classList.remove('is-told'); };
+  const draw = () => { const s = now(); clear(); turn('ask'); mark(); spans(lead, ...ask(s)); trio.replaceChildren(...optionsOf(s).map((n) => pick(n, s.art))); fill(trio); };
 
-  // 여섯 자리: 추천한 AI 자리에는 그 동물이, 추천하지 않은 자리에는 수풀이 남는다
-  const tally = (ais) => { const row = make('span', '', 'tally'); row.setAttribute('aria-hidden', 'true'); row.append(...ORDER.map((k, i) => { const c = make('i'); if (ais.includes(i)) paint(c, animal(k)); else c.dataset.prop = 'shrub'; return c; })); fill(row); return row; };
   const sumOf = (ais) => (ais ? `AI ${ais.length}곳이 추천` : '추천한 AI 없음');
   const lay = (b, ais) => { b.classList.add('is-wait'); b.append(tally(ais), make('span', sumOf(ais), 'pick-sum'), make('span', '자세히 보기', 'pick-more')); }; // 자리부터 잡아 두면 하나씩 열 때 아래가 밀리지 않는다
   const open = (b, ais) => { b.classList.remove('is-wait'); b.classList.add(ais ? 'is-out' : 'is-in'); b.setAttribute('aria-label', `${b.dataset.name}, ${sumOf(ais)}. 자세히 보기`); };
-  const askedLine = (s) => { const box = make('div', '', 'pick-asked'), [slug, text] = texts[s.asks[0][0]], n = s.asks.length; box.append(make('p', n > 1 ? `${SIX}에게 ${s.word} 질문 ${n}개를 했어요` : `${SIX}에게 이렇게 물었어요`), toQuestion(slug, `“${text}”`), button(n > 1 ? `질문 ${n}개 모두 보기` : '물어본 질문 자세히 보기', 'plain', 'set-asks', 'talk')); return box; };
-  const scoreLine = () => { const all = sets.filter(solved), right = all.filter((s) => done[s.id]).length; return make('p', all.length === sets.length ? `${sets.length}문제를 모두 풀었어요. 그중 ${right}문제를 맞혔어요` : `${sets.length}문제 중 ${all.length}문제를 풀어 ${right}문제를 맞혔어요`, 'pick-score'); };
+  const askedLine = (s) => { const box = make('div', '', 'pick-asked'), [slug, text] = texts[s.asks[0][0]]; box.append(make('p', s.asks.length > 1 ? `${SIX}에게 ${s.word} 질문 ${s.asks.length}개를 했어요` : `${SIX}에게 이렇게 물었어요`), toQuestion(slug, `“${text}”`)); return box; };
+  const onward = () => (at === ROUND - 1 ? button('결과 보기', 'solid', 'set-next', 'check') : button('다음 문제', 'solid', 'set-next'));
+  const tell = (ok, ...rest) => { lead.classList.add('is-told'); spans(lead, ok ? '맞혔어요!' : '아쉬워요!', ...rest); };
+  // 첫 문제의 정답: 수풀에 숨은 드라마와 언덕에 나온 드라마
+  const reveal = (s, ok) => {
+    trio.hidden = true; trio.after(Hunt.scene(s.seen, s.total - s.seen.length)); end.replaceChildren(acts(onward(), button('어떤 드라마인지 보기', 'plain', 'set-fact')));
+    tell(ok, line('드라마 ', make('b', `${s.total}편 중 ${s.answer}`), '은 AI\u00a0추천에 한 번도 안 나왔어요')); if (ok) Life.party();
+  };
   const choose = async (name) => {
-    const s = now(), mine = ++run, answer = hiddenOf(s), ok = name === answer, all = $$('.pick', trio), aisOf = (b) => s.names.find(([n]) => n === b.dataset.name)[1], late = (b) => (b.dataset.name === answer ? 1 : 0); turn('told'); trio.classList.add('is-busy'); all.forEach((b) => b.classList.toggle('is-mine', b.dataset.name === name));
-    await wait(0); if (mine !== run) return; // 고른 표시를 먼저 보여 준다
-    note(s, ok); all.forEach((b) => lay(b, aisOf(b))); end.classList.add('is-wait');
-    end.replaceChildren(askedLine(s), acts(button(`내가 아는 ${ro(short(s))} 이겨 보기`, 'solid', 'set-mine', 'hide'), button('한 문제 더', 'plain', 'set-next', 'undo'), button('친구에게 보내기', 'plain', 'set-send', 'share')), scoreLine());
-    for (const b of [...all].sort((x, y) => late(x) - late(y))) { open(b, aisOf(b)); await wait(STEP_MS); if (mine !== run) return; }
-    [trio, end].forEach((x) => x.classList.remove('is-busy', 'is-wait')); lead.classList.add('is-told'); spans(lead, ok ? '맞혔어요!' : '아쉬워요!', line(make('b', answer), `${tail(answer, iga)} AI\u00a0추천에 한 번도 안 나왔어요`)); if (ok) Life.party();
+    const s = now(), mine = ++run, answer = answerOf(s), ok = name === answer, cards = $$('.pick', trio), late = (b) => (b.dataset.name === answer ? 1 : 0); turn('told'); trio.classList.add('is-busy'); cards.forEach((b) => b.classList.toggle('is-mine', b.dataset.name === name)); hits[at] = ok; note(s, ok); keep();
+    await wait(0); if (mine !== run) return; mark(); // 고른 표시를 먼저 보여 준다
+    if (s === fact) { reveal(s, ok); return; }
+    const aisOf = (b) => s.names.find(([n]) => n === b.dataset.name)[1]; cards.forEach((b) => lay(b, aisOf(b))); end.classList.add('is-wait');
+    end.replaceChildren(askedLine(s), acts(onward(), button(s.asks.length > 1 ? `질문 ${s.asks.length}개 모두 보기` : '질문 자세히 보기', 'plain', 'set-asks', 'talk')));
+    for (const b of [...cards].sort((x, y) => late(x) - late(y))) { open(b, aisOf(b)); await wait(STEP_MS); if (mine !== run) return; }
+    [trio, end].forEach((x) => x.classList.remove('is-busy', 'is-wait')); tell(ok, line(make('b', answer), `${tail(answer, iga)} AI\u00a0추천에 한 번도 안 나왔어요`)); if (ok) Life.party();
   };
 
-  // ── 자세히 보기 창 ──
-  const sheet = make('dialog', '', 'sheet pick-sheet'), body = make('div', '', 'pick-body'), title = make('h2'); { const shut = make('button', '', 'sheet-close'), x = make('i'); shut.type = 'button'; shut.dataset.do = 'close'; shut.setAttribute('aria-label', '닫기'); x.dataset.icon = 'close'; shut.append(x); title.id = 'pick-title'; title.tabIndex = -1; title.autofocus = true; sheet.setAttribute('aria-labelledby', title.id); sheet.append(shut, title, body); fill(sheet); page.append(sheet); }
-  sheet.addEventListener('close', () => { page.append($('.toast')); body.replaceChildren(); });
-  const show = (text, ...list) => { title.textContent = text; body.replaceChildren(...list); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
-  const asksList = (s, rows) => { const ul = make('ul', '', 'pick-asks'); ul.append(...rows.map(([at, ...spots]) => { const [slug, text] = texts[at], li = make('li'), hits = make('p', '', 'pick-hits'), hit = s.names.flatMap(([n], i) => { const x = line(`${n} `, make('b', `${spots[i]}곳`)); return spots[i] ? [x, ' '] : []; }); hits.append(...(hit.length ? hit : ['셋 다 추천에 없었어요'])); li.append(toQuestion(slug, text), hits); return li; })); return ul; };
-  const pageLink = (s) => { if (!KINDS[s.kind]) return ''; const { page: to, menu } = KINDS[s.kind], a = make('a', `${menu ?? s.kind} 질문 전체 보기`, 'link pick-all'); a.href = to; return a; }; // 강아지, 식물처럼 따로 쪽이 없는 종류도 있다
-  const when = (s) => `${dateText(until)}까지${s.weeks > 1 ? ` ${s.weeks}주 동안` : ''}`, never = (s) => `${eun(hiddenOf(s))} 다른 질문까지 모두 ${count(asked)}개의 답변에도 안 나왔어요.`;
-  const questions = () => { const s = now(); show(`${s.word}, 이렇게 물었어요`, spans(make('p', '', 'pick-note'), `${SIX}에게 똑같이 물었어요.`, '질문을 누르면 GenRank.com에서 답변을 볼 수 있어요.'), asksList(s, s.asks), ...(s.more.length ? [make('h3', '다른 질문에서도 나왔어요'), asksList(s, s.more)] : []), make('p', never(s), 'pick-note'), make('p', `${when(s)} 모은 답변이에요.`, 'pick-note is-quiet'), pageLink(s)); };
-  const looks = new Map(), LOST = '답변을 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요'; let seen = ''; // 한 번 본 결과는 다시 묻지 않는다
-  const detail = async (name) => {
-    const s = now(), ais = s.names.find(([n]) => n === name)[1]; seen = name;
-    if (!ais) { const go = button('안 들킴 증서 보기', 'solid', '', 'check'); delete go.dataset.act; go.dataset.pick = name; show(name, tally(ais), make('p', '추천한 AI가 없어요', 'pick-state'), spans(make('p', '', 'pick-note'), `${when(s)} 모은 질문 ${count(asked)}개의 답변에 한 번도 안 나왔어요.`, `그중 ${s.word} 질문은 ${s.asks.length}개였어요.`), asksList(s, s.asks), acts(go)); return; }
-    const card = make('div', '', 'pick-found'), say = make('p', 'AI가 뭐라고 했는지 찾고 있어요', 'pick-note'); say.setAttribute('role', 'status'); card.append(say); show(name, tally(ais), card);
-    let d, why = LOST; try { d = looks.get(name) ?? await Db.look(name); if (!d) why = '체험판에서는 AI가 한 말을 볼 수 없어요'; } catch (e) { why = e.say || LOST; }
-    if (!card.isConnected) return; if (!d) { say.textContent = why; card.append(acts(button('다시 불러오기', 'plain', 'set-again', 'undo'))); return; }
-    looks.set(name, d); caught(card, { ...d, kin: [], twin: undefined }); if ($('.found-also', card)) $('.found-also', card).open = true; // 이름이 같은 다른 것으로 가는 단추는 이름 찾기 결과에만 둔다
+  // ── 점수판 ──
+  const side = (who, num, cls) => { const d = make('div', '', `score-side ${cls}`); d.append(make('span', who), make('b', num)); return d; };
+  const verdict = (n) => (rival === null ? [n ? `다섯 문제 중 ${n}문제를 맞혔어요!` : '꾀꼬리가 꼭꼭 숨었네요', '친구는 몇 문제나 맞힐까요?'] : [n > rival ? '친구를 이겼어요!' : n === rival ? '친구와 비겼어요!' : '친구가 이겼어요!', '같은 다섯 문제로 겨뤘어요']);
+  const finish = () => {
+    const n = points(), box = make('div', '', 'end'), score = make('div', '', 'score'), bird = make('i', '', 'score-nut'), names = make('ul', '', 'score-list'), tries = all.filter(solved); clear(); turn('end'); bird.dataset.nut = '';
+    score.append(bird, side('나', String(n), 'is-me'), make('i', '대', 'score-vs'), side('친구', rival === null ? '?' : String(rival), rival === null ? 'is-empty' : ''));
+    names.append(...list.map((s, i) => { const li = make('li'), b = button(s === fact ? `시청률 1~${s.total}위 드라마 ${s.answer}` : answerOf(s), `score-name ${hits[i] ? 'is-hit' : 'is-miss'}`, 'set-look'), nut = make('i'); nut.dataset.thing = '도토리'; b.dataset.at = i; b.prepend(nut); b.setAttribute('aria-label', `${b.textContent}, ${hits[i] ? '맞힘' : '틀림'}. 자세히 보기`); li.append(b); return li; }));
+    box.append(spans(make('p', '', 'end-title'), ...verdict(n)), score, acts(button(rival === null ? '친구와 겨루기' : '내 점수 알려 주기', 'solid', 'set-send', 'share'), button('한 판 더', 'plain', 'set-more', 'undo')), make('p', '한 번도 추천에 안 나온 이름들이에요. 누르면 물어본 질문을 볼 수 있어요', 'score-note'), names, make('p', `지금까지 ${all.length}문제 중 ${tries.length}문제를 풀어 ${tries.filter((s) => done[s.id]).length}문제를 맞혔어요`, 'pick-score'));
+    board.replaceChildren(box); fill(box); $('.end-title').tabIndex = -1; if (n > ROUND / 2) Life.party();
   };
+  const step = (change, focus) => { Life.shift(change); top(); $(focus).focus({ preventScroll: true }); };
+  const next = () => { if (at === ROUND - 1) { step(finish, '.end-title'); return; } at += 1; if (rival === null) from.hidden = true; step(draw, '[data-set-lead]'); };
+  const begin = (first) => { list = deal(first); hits = []; rival = null; at = 0; keep(); }, more = () => { from.hidden = true; begin([]); step(draw, '[data-set-lead]'); };
+  const look = (i) => { if (list[i] === fact) factSheet(); else PickSheet.detail(list[i], answerOf(list[i])); }, factSheet = () => { const d = $('.fact-sheet'); d.showModal(); d.scrollTop = 0; };
 
-  // ── 이름을 직접 적기. duel 이면 지금 문제의 종류로 이겨 보기 ──
-  const free = (duel = false) => {
-    const s = now(); run += 1; turn('free'); lead.classList.remove('is-told'); label.textContent = duel ? `숨길 ${short(s)} 이름` : LABEL; go.lastChild.textContent = duel ? '숨기기' : '찾아보기'; form.dataset.sense = duel ? s.kind : ''; box.dataset.hint = duel ? s.hint : ''; box.placeholder = `예: ${duel ? s.hint : Db.known[0]}`; $('.hint', form).textContent = ''; box.removeAttribute('aria-invalid');
-    spans(lead, ...(duel ? [`${SIX}이 못 찾을 ${eun(short(s))}?`, '최근 추천에 한 번도 안 나온 이름을 숨기면 이겨요.'] : ['내가 좋아하는 것, AI에게도 들켰을까요?', 'AI 6곳의 최근 추천에 없으면 ‘안 들킴 증서’를 드려요.']));
-  };
-  const next = () => { at = nextOf(at); draw(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }, puzzle = () => { if (solved(now())) next(); else draw(); };
+  // 같은 다섯 문제와 내 점수를 주소에 담아 보낸다. 서버에는 아무것도 남기지 않는다
   const send = async () => {
-    const s = now(), url = new URL('./', location.href), text = `${SIX}이 한 번도 추천하지 않은 ${eun(s.word)}? ${s.names.map(([n]) => n).join(', ')} 중에서 골라 보세요`; url.search = `?set=${s.id}`;
+    const n = points(), url = new URL('./', location.href), text = rival === null ? `${SIX}이 한 번도 추천하지 않은 이름 맞히기, 다섯 문제 중 ${n}문제를 맞혔어요. 같은 문제로 겨뤄 봐요!` : `같은 다섯 문제를 풀어 ${n}문제를 맞혔어요. ${n > rival ? '제가 이겼어요!' : n === rival ? '우리 비겼어요!' : '이번엔 졌어요!'}`; url.search = `?r=${list.map((s) => s.id).join('.')}&p=${n}`;
     try { if (navigator.share) { await navigator.share({ text, url: url.href }); return; } } catch (e) { if (e.name === 'AbortError') return; } // 공유 창을 못 여는 브라우저는 복사로 넘어간다
-    try { await navigator.clipboard.writeText(`${text}\n${url.href}`); toast('문제 링크를 복사했어요. 원하는 곳에 붙여넣으세요'); } catch { toast(`복사하지 못했어요. 이 주소를 보내 주세요: ${url.href}`); }
+    try { await navigator.clipboard.writeText(`${text}\n${url.href}`); toast('문제와 점수를 복사했어요. 원하는 곳에 붙여넣으세요'); } catch { toast(`복사하지 못했어요. 이 주소를 보내 주세요: ${url.href}`); }
   };
 
-  // 친구가 보낸 문제면 그 문제부터, 풀던 사람이면 안 푼 문제부터
-  { const id = new URLSearchParams(location.search).get('set'), found = sets.findIndex((s) => s.id === id), from = $('.from'); if (id !== null) { from.textContent = found < 0 ? '받은 문제는 새 답변에서 정답이 바뀌었어요. 다른 문제를 풀어 보세요' : '친구가 보낸 문제예요'; from.hidden = false; history.replaceState(history.state, '', location.pathname + location.hash); }
-    // 쪽에 적혀 있는 첫 문제는 숨겨 두었다가 고른 문제로 바꿔 보인다. 스크립트가 늦어 이미 보였으면(누군가 고르고 있을 수 있으므로) 그대로 둔다
-    const shown = getComputedStyle(trio).visibility === 'visible'; page.classList.add('is-dealt'); at = found >= 0 ? found : shown && !solved(sets[0]) ? 0 : nextOf(-1); if (at || !shown) draw(); }
+  // ── 시작: 친구가 보낸 다섯 문제, 풀던 판, 처음 온 사람의 드라마 문제, 안 푼 문제 차례로 본다 ──
+  const received = (q) => {
+    const ids = (q.get('r') ?? q.get('set') ?? '').split('.'), found = ids.map((id) => all.find((s) => s.id === id)), whole = found.every(Boolean) && new Set(found).size === ids.length, five = q.has('r') && whole && ids.length === ROUND, score = /^[0-5]$/.test(q.get('p') ?? '') ? Number(q.get('p')) : null;
+    from.hidden = false; history.replaceState(history.state, '', location.pathname);
+    if (five) { list = found; hits = []; rival = score; keep(); from.textContent = score === null ? '친구가 보낸 다섯 문제예요' : `친구가 겨루기를 신청했어요. 친구 점수는 ${score}점`; return; }
+    begin(q.has('set') && whole && ids.length === 1 ? found : []); from.textContent = q.has('set') && whole ? '친구가 보낸 문제예요' : '받은 문제는 새 답변에서 정답이 바뀌었어요. 새 문제를 풀어 보세요';
+  };
+  const resume = () => {
+    const kept = read(session, NOW), found = Array.isArray(kept?.ids) && Array.isArray(kept.hits) ? kept.ids.map((id) => all.find((s) => s.id === id)) : []; if (found.length !== ROUND || !found.every(Boolean) || kept.hits.length > ROUND) return false;
+    if (kept.hits.length === ROUND && performance.getEntriesByType('navigation')[0]?.type === 'navigate') return false; // 끝낸 판은 새로 고치거나 뒤로 왔을 때만 다시 보인다
+    list = found; hits = kept.hits.map(Boolean); rival = Number.isInteger(kept.rival) ? kept.rival : null; at = Math.min(hits.length, ROUND - 1); if (rival !== null) { from.textContent = `친구가 겨루기를 신청했어요. 친구 점수는 ${rival}점`; from.hidden = false; } return true;
+  };
+  {
+    // 쪽에 적혀 있는 첫 문제는 숨겨 두었다가 낼 문제를 정한 다음 보인다. 스크립트가 늦어 이미 보였으면(누군가 고르고 있을 수 있으므로) 그 문제부터 낸다
+    const q = new URLSearchParams(location.search), shown = getComputedStyle(trio).visibility === 'visible'; page.classList.add('is-dealt');
+    if (q.has('r') || q.has('set')) received(q); else if (!resume()) begin(shown || !solved(fact) ? [fact] : []);
+    lead.tabIndex = -1; if (hits.length === ROUND) finish(); else if (list[at] === fact) mark(); else draw();
+  }
 
-  return { press: (b) => { if (page.dataset.turn === 'ask') choose(b.dataset.name); else if (!trio.classList.contains('is-busy')) detail(b.dataset.name); }, free, puzzle, turn: () => page.dataset.turn,
-    acts: { 'set-next': next, 'set-send': send, 'set-asks': questions, 'set-again': () => detail(seen), 'set-mine': () => { free(true); scrollTo({ top: 0 }); box.focus({ preventScroll: true }); }, free: () => { free(); box.focus({ preventScroll: true }); } } };
+  const DO = { 'set-next': next, 'set-more': more, 'set-send': send, 'set-fact': factSheet, 'set-asks': () => PickSheet.questions(now()), 'set-again': PickSheet.again, 'set-look': (b) => look(Number(b.dataset.at)) };
+  document.addEventListener('click', (e) => {
+    const near = (s) => e.target.closest(s), card = near('.pick'), b = near('[data-act]');
+    if (card) { if (page.dataset.turn === 'ask') choose(card.dataset.name); else if (!trio.classList.contains('is-busy')) PickSheet.detail(now(), card.dataset.name); return; }
+    if (b && Object.hasOwn(DO, b.dataset.act)) { DO[b.dataset.act](b); return; }
+    if (near('[data-pick]') && !near('.trend')) { location.href = seekAt(near('[data-pick]').dataset.pick); return; } // 실시간 현황 창은 trend.js 가 맡는다
+    if (near('[data-do=close]') || e.target.matches('dialog')) { near('dialog').close(); return; }
+    if (near('[data-home]')) { e.preventDefault(); if (page.dataset.turn === 'end') more(); else top(); }
+  });
+  $('.fact-sheet').addEventListener('close', () => page.append($('.toast')));
+  // 아래 드라마 구역의 장면은 가까이 내려왔을 때 그려 두고, 화면에 들어오면 TV 가 올라온다. 휴대폰에서는 이 구역이 없으므로 그리지 않는다
+  { const spot = $('[data-hunt]'), once = (does, options) => { const o = new IntersectionObserver(([x]) => { if (x.isIntersecting) { o.disconnect(); does(); } }, options); o.observe(spot); }; once(() => spot.append(Hunt.scene(fact.seen, fact.total - fact.seen.length)), { rootMargin: '600px' }); once(() => spot.classList.add('is-seen'), { threshold: .12 }); }
+  window.Early.done();
 })();
