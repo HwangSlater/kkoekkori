@@ -79,12 +79,12 @@ h1 { font-size: var(--fs-hero); }
 .spot { display: block; padding: 0; background: none; text-align: left; }
 .spot-art { --s: var(--c-surface); --h: var(--c-accent); position: relative; display: block; aspect-ratio: 1 / 1.02; overflow: hidden; border-radius: var(--r-tile); background: var(--s); }
 .spot-art::before { content: ""; position: absolute; left: -20%; right: -14%; bottom: -34%; height: 78%; border-radius: 50%; background: var(--h); }
-.spot .thing { position: absolute; left: 50%; bottom: 27%; width: 58%; margin-left: -29%; overflow: visible; transform: translateY(4%) rotate(var(--lean, -3deg)); transform-origin: 50% 100%; transition: transform .5s var(--boing); }
+.spot .thing { position: absolute; left: 50%; bottom: 27%; width: 58%; margin-left: -29%; overflow: visible; transform: translateY(-14%) rotate(var(--lean, -3deg)); transform-origin: 50% 100%; transition: transform .5s var(--boing); }
 .shrub { position: absolute; left: 50%; bottom: 13%; width: 62%; margin-left: -31%; fill: var(--g, var(--bush)); transform-origin: 50% 100%; transition: transform .4s var(--boing); }
 .spot:nth-child(3n + 2) .spot-art { --s: color-mix(in oklab, var(--c-action) 24%, var(--c-bg)); --h: color-mix(in oklab, var(--c-accent) 62%, var(--c-bg)); --lean: 4deg; }
 .spot:nth-child(3n) .spot-art { --s: color-mix(in oklab, var(--c-accent) 52%, var(--c-bg)); --h: color-mix(in oklab, var(--bush) 52%, var(--c-bg)); --g: var(--leafy); }
 .spot:nth-child(3n + 2) .spot-art { border-radius: 50% 50% var(--r-tile) var(--r-tile) / 46% 46% var(--r-tile) var(--r-tile); } .spot:nth-child(3n) .spot-art { border-radius: var(--r-tile) 72px var(--r-tile) var(--r-tile); }
-.spot:is(:hover, :focus-visible) .thing { transform: translateY(-20%) rotate(calc(var(--lean, -3deg) * -1)); }
+.spot:is(:hover, :focus-visible) .thing { transform: translateY(-30%) rotate(calc(var(--lean, -3deg) * -1)); }
 .spot:is(:hover, :focus-visible) .shrub { transform: translateY(8%); }
 .spot:active .thing { transform: translateY(6%) scale(1.05, .93); }
 .spot-name { display: block; margin-top: 14px; font-family: var(--f-heading); font-weight: 700; font-size: var(--fs-count); line-height: 1.35; overflow-wrap: anywhere; }

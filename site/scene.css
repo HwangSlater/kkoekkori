@@ -109,7 +109,7 @@
 /* 중간 폭에서는 해와 구름이 제목 곁을 비켜난다 */
 @media (min-width: 641px) and (max-width: 1040px) {
   .lone, .sign { display: none; }
-  .sun { top: 250px; right: 3%; width: 92px; } .c1 { top: 84px; left: -3%; scale: .62; } .c2 { top: 96px; right: -3%; scale: .6; } .c3 { top: 330px; left: -2%; scale: .54; }
+  .sun { top: 250px; right: 3%; width: 92px; } [data-state=home] .sun { top: 326px; } .c1 { top: 84px; left: -3%; scale: .62; } .c2 { top: 96px; right: -3%; scale: .6; } .c3 { top: 330px; left: -2%; scale: .54; }
   [data-state=caught] .n0 { --x: 32%; } [data-state=caught] .n1 { --x: 67%; } [data-state=caught] .n2 { --x: 15%; } [data-state=caught] .n3 { --x: 86%; }
   .page:is([data-state=safe], [data-state=caught]) .sun { top: 96px; right: 9%; } .page:is([data-state=safe], [data-state=caught]) .c2 { top: 200px; }
 }

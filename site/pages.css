@@ -25,7 +25,7 @@
 /* 종류별 쪽: 언덕 위에 그 물건과 탐정 둘이 서 있고, 아래에 센 결과와 질문 목록이 온다 */
 .p-kind .sheet-top { padding-bottom: 0; } .p-kind h1 span { white-space: nowrap; } .p-kind h1.long { font-size: min(var(--fs-verdict), 8vw); } .p-kind .ask { margin-top: 26px; }
 .kind-art { position: relative; display: flex; justify-content: center; align-items: end; gap: 22px; margin-top: 34px; } .kind-art::before { content: ""; position: absolute; left: 50%; bottom: 0; width: max(100vw, 720px); height: 74px; translate: -50% 0; background: var(--hill-front); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
-.kind-art > span { position: relative; flex: none; padding-bottom: 14px; } .kind-art svg { display: block; width: 100%; overflow: visible; } .pal { width: 104px; } .pal .say { display: none; } .kind-thing { width: 118px; } .kind-thing .shrub { display: none; }
+.kind-art > span { position: relative; flex: none; padding-bottom: 14px; } .kind-art svg { display: block; width: 100%; overflow: visible; } .pal { width: 104px; } .pal .say { display: none; } .kind-thing { width: 118px; } .kind-thing .shrub { display: none; } .kind-thing[data-thing=방송] { width: 98px; }
 /* 그림이 오기 전에도 그만큼 자리를 비워 두어 아래 글이 밀리지 않게 */
 :is(.pal, .kind-thing):empty::before { content: ""; display: block; aspect-ratio: 120 / 133; } .kind-thing:empty::before { aspect-ratio: 120 / 116; }
 .kind-facts { padding: 18px 20px 54px; background: var(--hill-front); border-radius: 0 0 50% 50% / 0 0 48px 48px; text-align: center; } .kind-facts p { margin-top: 8px; text-wrap: balance; } .p-kind h2 { font-size: var(--fs-h3); }

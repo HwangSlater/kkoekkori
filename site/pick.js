@@ -23,10 +23,10 @@ window.Pick = (() => {
   const now = () => list[at], points = () => hits.filter(Boolean).length, keep = () => write(session, NOW, { ids: list.map((s) => s.id), hits, rival });
   const mark = () => { round.setAttribute('aria-label', `다섯 문제 중 ${at + 1}번째`); [...round.children].forEach((c, i) => { c.classList.toggle('is-now', i === at && hits[i] === undefined); c.classList.toggle('is-hit', hits[i] === true); c.classList.toggle('is-miss', hits[i] === false); }); };
 
-  const pick = (name, art) => { const b = make('button', '', 'pick'), pic = make('i', '', 'pick-art'), bush = make('i', '', 'pick-bush'); b.type = 'button'; b.dataset.name = name; pic.dataset.thing = art; bush.dataset.prop = 'shrub'; [pic, bush].forEach((x) => x.setAttribute('aria-hidden', 'true')); b.append(pic, bush, make('b', name)); return b; };
+  const pick = (name, art, i) => { const b = make('button', '', 'pick'), pic = make('i', '', 'pick-art'), bush = make('i', '', 'pick-bush'), hand = make('i', '', 'pick-hand'); b.type = 'button'; b.dataset.name = name; pic.dataset.thing = art; pic.dataset.look = i; bush.dataset.prop = 'shrub'; hand.dataset.prop = 'hands'; [pic, bush, hand].forEach((x) => x.setAttribute('aria-hidden', 'true')); b.append(pic, bush, hand, make('b', name)); return b; };
   const ask = (s) => [line(`${SIX}이 한 번도 추천하지 않은 `, make('mark', s.word), `${tail(s.word, eun)}?`), s.note ?? '셋 중에서 골라 보세요'];
-  const clear = () => { run += 1; $('.pick-fact')?.remove(); trio.classList.remove('is-busy'); end.classList.remove('is-wait'); end.replaceChildren(); board.replaceChildren(); lead.classList.remove('is-told'); };
-  const draw = () => { const s = now(); clear(); page.classList.toggle('is-first', s === first); turn('ask'); mark(); spans(lead, ...ask(s)); trio.replaceChildren(...mix(s.names).map(([n]) => pick(n, s.art))); fill(trio); };
+  const clear = () => { run += 1; $('.pick-fact')?.remove(); trio.classList.remove('is-busy', 'is-missed'); end.classList.remove('is-wait'); end.replaceChildren(); board.replaceChildren(); lead.classList.remove('is-told'); };
+  const draw = () => { const s = now(); clear(); page.classList.toggle('is-first', s === first); turn('ask'); mark(); spans(lead, ...ask(s)); trio.replaceChildren(...mix(s.names).map(([n], i) => pick(n, s.art, i))); fill(trio); };
 
   const sumOf = (ais) => (ais ? `AI ${ais.length}곳이 추천` : '추천한 AI 없음');
   const lay = (b, ais) => { b.classList.add('is-wait'); b.append(tally(ais), make('span', sumOf(ais), 'pick-sum'), make('span', '자세히 보기', 'pick-more')); }; // 자리부터 잡아 두면 하나씩 열 때 아래가 밀리지 않는다
@@ -35,14 +35,14 @@ window.Pick = (() => {
   const onward = () => (at === ROUND - 1 ? button('결과 보기', 'solid', 'set-next', 'check') : button('다음 문제', 'solid', 'set-next'));
   const tell = (ok, ...rest) => { lead.classList.add('is-told'); spans(lead, ok ? '맞혔어요!' : '아쉬워요!', ...rest); };
   // 첫 문제의 정답 아래: 수풀에 숨은 드라마와 언덕에 나온 드라마
-  const factBox = () => { const box = make('section', '', 'pick-fact'); box.append(make('h2', `역대 시청률 1~${fact.total}위 드라마 중 ${fact.hidden}편이 그랬어요`), Hunt.scene(fact.seen, fact.hidden), acts(button('어떤 드라마인지 보기', 'plain', 'set-fact'))); return box; };
+  const factBox = () => { const box = make('section', '', 'pick-fact'); box.append(make('h2', `역대 시청률 1~${fact.total}위 드라마 중 ${fact.hidden.length}편이 그랬어요`), make('p', '수풀 속 TV를 누르면 제목을 알려 줘요', 'hunt-tip'), Hunt.scene(fact.seen, fact.hidden), acts(button('어떤 드라마인지 보기', 'plain', 'set-fact'))); return box; };
   const choose = async (name) => {
-    const s = now(), mine = ++run, answer = answerOf(s), ok = name === answer, cards = $$('.pick', trio), late = (b) => (b.dataset.name === answer ? 1 : 0); turn('told'); trio.classList.add('is-busy'); cards.forEach((b) => b.classList.toggle('is-mine', b.dataset.name === name)); hits[at] = ok; note(s, ok); keep();
+    const s = now(), mine = ++run, answer = answerOf(s), ok = name === answer, cards = $$('.pick', trio), late = (b) => (b.dataset.name === answer ? 1 : 0); turn('told'); trio.classList.add('is-busy'); trio.classList.toggle('is-missed', !ok); cards.forEach((b) => b.classList.toggle('is-mine', b.dataset.name === name)); hits[at] = ok; note(s, ok); keep();
     await wait(0); if (mine !== run) return; mark(); // 고른 표시를 먼저 보여 준다
     const aisOf = (b) => s.names.find(([n]) => n === b.dataset.name)[1]; cards.forEach((b) => lay(b, aisOf(b))); end.classList.add('is-wait');
     end.replaceChildren(askedLine(s), acts(onward(), button(s.asks.length > 1 ? `질문 ${s.asks.length}개 모두 보기` : '질문 자세히 보기', 'plain', 'set-asks', 'talk')));
     for (const b of [...cards].sort((x, y) => late(x) - late(y))) { open(b, aisOf(b)); await wait(STEP_MS); if (mine !== run) return; }
-    [trio, end].forEach((x) => x.classList.remove('is-busy', 'is-wait')); tell(ok, line(make('b', answer), `${tail(answer, iga)} AI\u00a0추천에 한 번도 안 나왔어요`)); if (s === first) end.after(factBox()); if (ok) Life.party();
+    [trio, end].forEach((x) => x.classList.remove('is-busy', 'is-wait')); tell(ok, line(make('b', answer), `${tail(answer, iga)} AI\u00a0추천에 한 번도 안 나왔어요`)); if (s === first) end.after(factBox()); if (ok) { Life.act($('.is-in .pick-art', trio), null); Life.party(); }
   };
 
   // ── 점수판 ──

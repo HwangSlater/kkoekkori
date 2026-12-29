@@ -138,9 +138,10 @@ window.Cards = (() => {
   };
 
   // 숨은 것 한 칸
+  const LOP = 3; // 귀가 처진 TV(art.js 의 EARS). 귀가 선 것은 칸 위로 잘린다
   const spot = (name, kind) => {
     const b = make('button', '', 'spot'); b.type = 'button'; b.dataset.pick = name;
-    const art = make('span', '', 'spot-art'); art.dataset.kind = kind; paint(art, thing(kind));
+    const art = make('span', '', 'spot-art'); art.dataset.kind = kind; paint(art, thing(kind, LOP));
     b.append(art, make('span', name, 'spot-name'), make('span', kind, 'spot-kind'));
     return b;
   };

@@ -20,13 +20,13 @@ export const makeFact = (rows, sets) => {
 };
 
 /** picks.js 에 적을 만큼만 */
-export const factFile = ({ set, seen, hidden, total }) => ({ id: set.id, total, hidden: hidden.length, seen: seen.map(([n]) => n) });
+export const factFile = ({ set, seen, hidden, total }) => ({ id: set.id, total, hidden, seen: seen.map(([n]) => n) });
 
 /** 첫 문제와 그 정답, 아래의 드라마 구역, 자세히 보는 창을 첫 화면의 HTML 에 적는다. 스크립트가 없어도 문제와 근거를 읽을 수 있다 */
 export const factPage = (home, { set, source, seen, hidden, total }, { until, asked, question, korean }) => {
   const link = ([slug, text]) => `<a class="link" href="${question}${html(slug)}" target="_blank" rel="noopener">${html(text)}</a>`, rates = (list) => list.map(([n, rate]) => `\n        <li><b>${html(n)}</b> <span>${rate}%</span></li>`).join(''), end = '\n      ';
   const { asks, word, note, art } = set, answer = set.names.find(([, ais]) => !ais)[0];
-  const picks = set.names.map(([n]) => `\n            <button class="pick" type="button" data-name="${n}"><i class="pick-art" data-thing="${art}" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><b>${n}</b></button>`).join('');
+  const picks = set.names.map(([n], i) => `\n            <button class="pick" type="button" data-name="${n}"><i class="pick-art" data-thing="${art}" data-look="${i}" aria-hidden="true"></i><i class="pick-bush" data-prop="shrub" aria-hidden="true"></i><i class="pick-hand" data-prop="hands" aria-hidden="true"></i><b>${n}</b></button>`).join('');
   return [
     ['data-set-lead', `<span>AI 여섯이 한 번도 추천하지 않은 <mark>${html(word)}</mark>${eun(word)}?</span><span>${html(note)}</span>`], ['data-set-trio', `${picks}\n          `],
     ['data-set-answer', `<p class="hint">정답은 ${html(answer)}. 역대 시청률 1~${total}위 드라마 중 ${hidden.length}편이 그랬어요. ${names(hidden)}. ${korean(until)}까지 AI 6곳에 물어본 질문 ${count(asked)}개의 답변에 한 번도 안 나왔어요.</p><p class="hint">자바스크립트를 켜면 다섯 문제를 풀고 친구와 점수를 겨룰 수 있어요</p>`],

@@ -54,7 +54,7 @@ We searched every answer six AI services gave to 1,378 recommendation questions 
 *Mot chatgetda kkoekkori* is what Korean children shout in hide-and-seek when they give up: "I can't find you, oriole!" Here the oriole hiding in the bush is the name AI left out, and the six animals in detective coats are the AI services.
 
 1. The first puzzle is there as soon as the page opens. No sign-up, no typing: tap one of three.
-2. You then see how many AI services recommended each name. Tap a name to read what each AI said, or "See all questions" (질문 모두 보기) for the actual questions, each linked to GenRank.com.
+2. You then see how many AI services recommended each name. Tap a name to read what each AI said, or "See all questions" (질문 모두 보기) for the actual questions, each linked to GenRank.com. In the drama puzzle's answer, tap a TV hiding in the bushes and it tells you the title and rating of a drama that never came up.
 3. After five puzzles you get a scoreboard. "Challenge a friend" (친구와 겨루기) sends a link with **the same five puzzles**, and the two scores appear side by side. The score lives only in the link, not on a server.
 4. "Another round" (한 판 더) deals five more from the ones you haven't solved. There are 159 in all, from TV shows and snacks to webtoons and travel spots.
 
