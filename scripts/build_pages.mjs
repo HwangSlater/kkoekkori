@@ -110,7 +110,7 @@ if (named) {
 }
 // 첫 화면의 문제. 찾기에 물어보지 못하면 전에 만든 문제를 그대로 둔다. 첫 문제의 정답에 쓰는 드라마 스무 편은 답에서 바로 센다
 const picks = await makePicks(every, { url: lookAt ?? KKO_DB.url, key: KKO_DB.key, file: join(source, 'picks.json'), week: latest, again }).catch((e) => { console.error(`첫 화면의 문제는 그대로 두어요. ${e.message}`); process.exitCode = 1; });
-if (picks) { const before = picksOf(read('picks.js')), fact = makeFact(every, picks.sets); picks.out = outSince(before, picks); write('picks.js', picksFile(picks, factFile(fact))); write('index.html', swap(factPage(read('index.html'), fact, { ...picks, question: QUESTION, korean }), 'data-set-count', String(picks.sets.length))); console.log('문제', picks.sets.length, '새로 추천된 정답', picks.out.length, '드라마', fact.hidden.length, '/', fact.total); }
+if (picks) { const before = picksOf(read('picks.js')), fact = makeFact(raw.flatMap((w) => w.rows.map((r) => ({ ...r, week: w.week }))), picks.sets); picks.out = outSince(before, picks); write('picks.js', picksFile(picks, factFile(fact))); write('index.html', swap(factPage(read('index.html'), fact, { ...picks, question: QUESTION, korean }), 'data-set-count', String(picks.sets.length))); console.log('문제', picks.sets.length, '새로 추천된 정답', picks.out.length, '드라마', fact.hidden.length, '/', fact.total); }
 write('how.html', read('how.html').replace(/(<p [^>]*data-kinds>)[\s\S]*?(<\/p>)/, (_, a, b) => a + whereText() + b));
 
 // 답을 받지 않은 종류와 지역의 쪽은 전에 만든 것을 그대로 둔다

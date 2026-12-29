@@ -26,7 +26,7 @@ window.Pick = (() => {
   const pick = (name, art, i) => { const b = make('button', '', 'pick'), pic = make('i', '', 'pick-art'), bush = make('i', '', 'pick-bush'), hand = make('i', '', 'pick-hand'); b.type = 'button'; b.dataset.name = name; pic.dataset.thing = art; pic.dataset.look = i; bush.dataset.prop = 'shrub'; hand.dataset.prop = 'hands'; [pic, bush, hand].forEach((x) => x.setAttribute('aria-hidden', 'true')); b.append(pic, bush, hand, make('b', name)); return b; };
   const ask = (s) => [line(`${SIX}이 한 번도 추천하지 않은 `, make('mark', s.word), `${tail(s.word, eun)}?`), s.note ?? '셋 중에서 골라 보세요'];
   const clear = () => { run += 1; $('.pick-fact')?.remove(); trio.classList.remove('is-busy', 'is-missed'); end.classList.remove('is-wait'); end.replaceChildren(); board.replaceChildren(); lead.classList.remove('is-told'); };
-  const draw = () => { const s = now(); clear(); page.classList.toggle('is-first', s === first); turn('ask'); mark(); spans(lead, ...ask(s)); trio.replaceChildren(...mix(s.names).map(([n], i) => pick(n, s.art, i))); fill(trio); };
+  const draw = () => { const s = now(); clear(); page.classList.toggle('is-first', s === first); turn('ask'); mark(); $('.tagline').hidden = at > 0 || !from.hidden; spans(lead, ...ask(s)); trio.replaceChildren(...mix(s.names).map(([n], i) => pick(n, s.art, i))); fill(trio); };
 
   const sumOf = (ais) => (ais ? `AI ${ais.length}곳이 추천` : '추천한 AI 없음');
   const lay = (b, ais) => { b.classList.add('is-wait'); b.append(tally(ais), make('span', sumOf(ais), 'pick-sum'), make('span', '자세히 보기', 'pick-more')); }; // 자리부터 잡아 두면 하나씩 열 때 아래가 밀리지 않는다

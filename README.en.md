@@ -31,11 +31,14 @@ Ask AI what to watch or where to go and you only see the names it picked. A name
 
 We searched every answer six AI services gave to 1,378 recommendation questions collected by GenRank.com.
 
-- **12 of the 20 highest-rated Korean dramas never came up.** There are nine drama questions, such as [What are the best Korean dramas of all time?](https://www.genrank.com/ko-kr/q/korean-dramas-all-time-ko), yet *You and I* (그대 그리고 나, 66.9% of households), *Sons and Daughters* (아들과 딸, 61.1%) and *Eyes of Dawn* (여명의 눈동자, 58.4%) are in none of the answers. Eight did come up: *First Love*, *What Is Love*, *Sandglass*, *Hur Jun*, *A Sunny Place of the Young*, *Taejo Wang Geon*, *Jewel in the Palace* and *Jealousy*.
+- **12 of the 20 highest-rated Korean dramas never came up.** There are nine drama questions, such as [What are the best Korean dramas of all time?](https://www.genrank.com/ko-kr/q/korean-dramas-all-time-ko), yet *Sons and Daughters* (아들과 딸, 61.1% of households), *Eyes of Dawn* (여명의 눈동자, 58.4%) and *Lovers in Paris* (파리의 연인, 56.3%) are in none of the answers.
+- **Not even number one.** *You and I* (그대 그리고 나, 66.9%) tops the ratings list but is in none of the answers, and three AI services named the runner-up, *First Love* (첫사랑), as number one. On December 20, 2026 Claude answered: "첫사랑(KBS2, 1997)이 최고 시청률 65.8%로 1위로 꼽힙니다." (*First Love* is considered number one, with a peak rating of 65.8%.)
 - **Asking pointedly changed that.** All 25 Korean films with over ten million admissions came up in the answers to [Which Korean films passed ten million admissions?](https://www.genrank.com/ko-kr/q/film-korean-best-general) Yet seven of them, including *The King and the Clown* (왕의 남자), *The Attorney* (변호인) and *Haeundae* (해운대), are in none of the answers to the other 48 film questions.
-- Household names such as Blue Marble, T-ara and Sailor Moon were missing too. We turned 158 of them into puzzles.
+- **Answers change every week.** Of the books, films, music, islands and cafés only one AI service recommended, 74% turned up in just one of four weeks. So we count again every week instead of asking once.
 
-<sub>Ratings are the peak Nielsen nationwide figures listed in Wikipedia's [Korean drama](https://en.wikipedia.org/wiki/Korean_drama) article. "Never came up" means the name is not in the answers we hold, not that AI has never heard of it.</sub>
+We picked names everyone knows that never came up, such as Blue Marble, T-ara and Sailor Moon, and made 159 puzzles in all, dramas included.
+
+<sub>Ratings are the peak Nielsen nationwide figures listed in Wikipedia's [Korean drama](https://en.wikipedia.org/wiki/Korean_drama) article, and the order can differ between ratings companies. The drama answers were collected on December 20, 2026. "Never came up" means the name is not in the answers we hold, not that AI has never heard of it.</sub>
 
 ## Open it when your group chat is picking a drama for the weekend
 
@@ -43,12 +46,12 @@ It is for the person who, on a Friday evening, asks AI what to watch and keeps g
 
 | When | What you do right there |
 | --- | --- |
-| You can't settle on a drama | see the 12 dramas AI left out, with their ratings, and send the list to your chat (목록 보내기) |
-| AI keeps recommending the same things | copy a ready-made question that asks by viewer rating (AI에게 물을 말 복사) and paste it into the AI you use |
+| You can't settle on a drama | see the 12 dramas AI left out with their final year and rating, tap a title to find it on YouTube, or send the list to your chat (목록 보내기) |
+| AI keeps recommending the same things | copy a ready-made question (AI에게 물을 말 복사) and paste it into the AI you use. It asks pointedly: "List every Korean drama that passed a 50% rating…" |
 | You want a quick match | solve five puzzles and send the same five to a friend (친구와 겨루기) |
-| You're about to post your favourite café | check under [Name search](https://kkoekkori.vercel.app/find) whether AI already recommends it |
+| You wonder if your favourite café is still your secret | type it into [Name search](https://kkoekkori.vercel.app/find) to see whether AI recommends it |
 
-New answers come in every week. If the answer to a puzzle you solved, or a name you looked up, has been recommended since, the oriole tells you on your next visit. There are 159 puzzles, and "Another round" (한 판 더) starts with the ones you haven't solved.
+New answers come in every week. If the answer to a puzzle you solved, or a name you looked up, has been recommended since, the oriole tells you on your next visit. The [puzzle of the day](https://kkoekkori.vercel.app/quiz) changes daily, and "Another round" (한 판 더) starts with the ones you haven't solved.
 
 ## Five puzzles against a friend
 
@@ -68,17 +71,23 @@ New answers come in every week. If the answer to a puzzle you solved, or a name 
 - Details open in a sheet from the bottom, and the page behind it stays still. The introduction turns one page at a time.
 - If the device is set to reduce motion, the animations stop.
 
-## When there is no result, or it is slow
+## Run it yourself
 
-| When | What happens | Code |
-| --- | --- | --- |
-| The box is empty or the text can't be a name | a line under the box says what to fix | `site/shell.js` |
-| The name isn't in any answer | if a name that sounds like it exists, we ask if that is the one. Otherwise you get the certificate | `site/db.js` |
-| Server error | we send the request up to three times, then keep what you typed and tell you to try again | `site/db.js` |
-| No answer for 8 seconds, or you are offline | we stop waiting and ask you to check your connection | `site/db.js`, `site/app.js` |
-| More than 30 searches a minute | we ask you to wait a moment | `supabase/migrations/` |
-| The GenRank API is busy or the daily limit is used up | the script waits as long as it is told to. At the limit it saves what it has and stops, and the same command picks up the next day | `scripts/fetch_answers.mjs` |
-| A new week isn't fully fetched | if any category has under 80% of the previous week's questions, that week isn't used and searches keep using the earlier ones | `finish_week` in `supabase/migrations/` |
+There is no build step, and Node 18 or later is all you need to run it.
+
+```bash
+git clone https://github.com/HwangSlater/kkoekkori.git
+cd kkoekkori
+node scripts/serve.mjs    # http://localhost:8000
+```
+
+Set `url` and `key` in `site/config.js` to empty strings to get an offline demo with seven searchable names. The `key` in the repository is a publishable one. The GenRank API key and the secret database key are in neither the repository nor the code sent to the browser.
+
+The command below renews everything for a new week. It also takes pictures, so it needs Node 22 or later and Edge or Chrome. For the first-time setup, see [Run it on your own data](#run-it-on-your-own-data).
+
+```bash
+node scripts/update.mjs <API key file> <output folder> <DB key file>
+```
 
 ## How we use GenRank data
 
@@ -99,7 +108,21 @@ GenRank API   answers from six AI services asked the same questions every week
 | `/questions/{slug}/results` | reading earlier weeks' answers |
 
 - Results, [Oriole News](https://kkoekkori.vercel.app/news) and the [name](https://kkoekkori.vercel.app/name/승봉도) and [question](https://kkoekkori.vercel.app/question/islands-relaxing-getaway-ko) pages all link to the GenRank question the answer came from, with its date.
-- When a new week is out, `scripts/update.mjs` renews the answers, the puzzles, the pages and the pictures in one go. It also recounts the dramas (`scripts/fact.mjs`), and if a hidden name gets recommended, its puzzle is dropped (`scripts/picks.mjs`).
+- When a new week is out, `scripts/update.mjs` renews the answers, the puzzles, the pages and the pictures in one go. It also recounts the dramas and who was named number one (`scripts/fact.mjs`), and if a hidden name gets recommended, its puzzle is dropped (`scripts/picks.mjs`).
+
+## When there is no result, or it is slow
+
+| When | What happens | Code |
+| --- | --- | --- |
+| The box is empty or the text can't be a name | a line under the box says what to fix | `site/shell.js` |
+| The name isn't in any answer | if a name that sounds like it exists, we ask if that is the one. Otherwise you get the certificate | `site/db.js` |
+| Server error | we send the request up to three times, then keep what you typed and tell you to try again | `site/db.js` |
+| A puzzle in the link you received was dropped by a newer answer | we say its answer has changed and deal new puzzles | `site/pick.js` |
+| JavaScript is off | the first puzzle's answer and the 12 missing dramas are shown as text | `site/index.html` |
+| No answer for 8 seconds, or you are offline | we stop waiting and ask you to check your connection | `site/db.js`, `site/app.js` |
+| More than 30 searches a minute | we ask you to wait a moment | `supabase/migrations/` |
+| The GenRank API is busy or the daily limit is used up | the script waits as long as it is told to. At the limit it saves what it has and stops, and the same command picks up the next day | `scripts/fetch_answers.mjs` |
+| A new week isn't fully fetched | if any category has under 80% of the previous week's questions, that week isn't used and searches keep using the earlier ones | `finish_week` in `supabase/migrations/` |
 
 ## Look up a name you know
 
@@ -132,24 +155,6 @@ This is how a search looks on a phone.
 <td valign="top"><img src="docs/images/result-caught.jpg" alt="Result for the film House of Hummingbird: all six AI services recommended it, with what three of them said to the same question" width="100%"></td>
 </tr>
 </table>
-
-## Run it yourself
-
-There is no build step, and Node 18 or later is all you need to run it.
-
-```bash
-git clone https://github.com/HwangSlater/kkoekkori.git
-cd kkoekkori
-node scripts/serve.mjs    # http://localhost:8000
-```
-
-Set `url` and `key` in `site/config.js` to empty strings to get an offline demo with seven searchable names. The `key` in the repository is a publishable one, and secret keys are kept out of it.
-
-The command below renews everything for a new week. It also takes pictures, so it needs Node 22 or later and Edge or Chrome. For the first-time setup, see [Run it on your own data](#run-it-on-your-own-data).
-
-```bash
-node scripts/update.mjs <API key file> <output folder> <DB key file>
-```
 
 ## More details
 

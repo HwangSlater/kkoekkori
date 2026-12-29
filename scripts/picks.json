@@ -132,7 +132,7 @@
   { "id": "appliance", "word": "가전 브랜드", "short": "가전", "kind": "물건", "art": "가전", "names": ["다이슨", "쿠쿠", "딤채"], "asks": ["home-appliance-brands-reliable-ko", "electronics-brands-everyday-life"] },
   { "id": "diary", "word": "다이어리와 노트 브랜드", "short": "다이어리", "kind": "물건", "art": "책", "names": ["모닝글로리", "양지사", "몰스킨"], "aka": ["Moleskine"], "asks": ["notebooks-planners-offer-value-money-ko"] },
   { "id": "vitamin", "word": "비타민", "kind": "물건", "art": "영양제", "names": ["센트룸", "고려은단", "레모나"], "asks": ["health-vitamins-best-multivitamin-2", "trusted-vitamins-supplements-ko"] },
-  { "id": "airline", "word": "항공사", "kind": "서비스", "art": "비행기", "names": ["대한항공", "싱가포르항공", "루프트한자"], "aka": ["Lufthansa"], "asks": ["airlines-long-haul-international-flights-ko"] },
+  { "id": "airline", "word": "항공사", "kind": "서비스", "art": "비행기", "names": ["카타르항공", "싱가포르항공", "루프트한자"], "aka": ["Lufthansa"], "asks": ["airlines-long-haul-international-flights-ko"] },
   { "id": "english", "word": "영어 학원", "kind": "서비스", "art": "책", "names": ["파고다어학원", "해커스어학원", "윤선생"], "asks": ["english-academies-highly-regarded-ko", "education-english-best-test-prep"] },
   { "id": "lecture", "word": "인터넷 강의", "short": "인강", "kind": "서비스", "art": "앱", "names": ["메가스터디", "이투스", "수박씨닷컴"], "aka": ["수박씨"], "asks": ["education-best-general-2"] },
   { "id": "courier", "word": "택배 회사", "short": "택배", "kind": "서비스", "art": "택배", "names": ["CJ대한통운", "한진택배", "페덱스"], "aka": ["FedEx"], "asks": ["courier-parcel-delivery-services-ko", "logistics-courier-best-general-2"] },

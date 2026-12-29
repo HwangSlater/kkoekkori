@@ -23,9 +23,8 @@ window.PickSheet = (() => {
     await paste(`${text}\n${url}`, `${what} 복사했어요. 원하는 곳에 붙여넣으세요`, `복사하지 못했어요. 이 주소를 보내 주세요: ${url}`);
   };
   // 안 나온 드라마를 본 다음에 할 일: 시청률을 넣어 AI에게 다시 묻기, 단톡방에 목록 보내기
-  const TEN = 10, floor = Math.floor(Math.min(...fact.hidden.map(([, rate]) => rate)) / TEN) * TEN, [[one], [two]] = fact.hidden;
-  const words = () => { const text = `시청률 ${floor}%를 넘긴 한국 드라마를 모두 알려 줘. ${one}, ${two}처럼 오래된 드라마도 빼지 말고.`; return paste(text, '복사했어요. 쓰는 AI에 붙여넣어 물어보세요', `복사하지 못했어요. AI에게 이렇게 물어보세요: ${text}`); };
-  const passFact = () => pass(`${SIX}이 한 번도 추천하지 않은 국민 드라마 ${fact.hidden.length}편\n${fact.hidden.map(([name, rate]) => `- ${name} ${rate}%`).join('\n')}\n이 중에 뭐 봤어요?`, new URL('./', location.href).href, '목록을');
+  const words = () => { const text = $('[data-fact-words]').textContent.replace(/[“”]/g, ''); return paste(text, '복사했어요. 쓰는 AI에 붙여넣어 물어보세요', `복사하지 못했어요. AI에게 이렇게 물어보세요: ${text}`); };
+  const passFact = () => pass(`${SIX}이 한 번도 추천하지 않은 국민 드라마 ${fact.hidden.length}편\n${fact.hidden.map(([name, rate, year]) => `- ${name}(${year}) ${rate}%`).join('\n')}\n이 중에 뭐 봤어요?`, new URL('./', location.href).href, '목록을');
 
   const looks = new Map(); let seen = []; // 한 번 본 결과는 다시 묻지 않는다. seen 은 지금 열어 본 문제와 이름
   const detail = async (s, name) => {
