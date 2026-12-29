@@ -1,5 +1,5 @@
 /* 첫 화면의 문제: 수풀 뒤에 숨은 이름 셋 */
-.trio[hidden], .page[data-turn=told] .p-home .more, .page[data-turn=end] :is(h1, .round, .lead, .trio, .trio-end, .more), .page:not([data-turn=end]) .end-in { display: none; }
+.trio[hidden], .page[data-turn=told] .p-home .trio-end:not(:empty) ~ .more, .page[data-turn=end] :is(h1, .round, .lead, .trio, .trio-end, .more), .page:not([data-turn=end]) .end-in { display: none; } .page[data-turn=told] .p-home .more { visibility: hidden; } /* 카드가 열릴 때까지 자리를 지켜 아래 들판이 튀지 않는다 */
 /* 쪽에 적힌 첫 문제가 보였다가 다른 문제로 바뀌지 않게, 고를 때까지 숨긴다. 스크립트가 없거나 늦으면 저절로 나온다(움직임 줄이기에서도 이 기다림은 그대로) */
 .page:not(.is-dealt) .p-home :is(.trio, [data-set-lead]) { visibility: hidden; animation: dealt 1ms 1.6s forwards; animation-delay: 1.6s !important; } @keyframes dealt { to { visibility: visible; } }
 .trio { display: grid; grid-template: repeat(6, auto) / repeat(3, minmax(0, 1fr)); gap: 0 14px; width: min(100%, 512px); margin: 26px auto 0; }

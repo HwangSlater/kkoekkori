@@ -29,8 +29,9 @@ window.Shell = (() => {
 
   let timer;
   const toast = (text) => {
-    const t = $('.toast'); ($('dialog[open]') ?? page).append(t); t.replaceChildren(make('span', text));
-    t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), Math.max(TOAST_MS, text.length * READ_MS));
+    const t = $('.toast'), home = $('dialog[open]') ?? page; if (t.parentElement !== home) home.append(t); t.replaceChildren(make('span', text));
+    t.getBoundingClientRect(); t.classList.add('on'); // 자리를 한 번 재야 아래에서 미끄러져 올라온다. 옮긴 뒤 곧바로 켜면 갑자기 나타난다
+    clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), Math.max(TOAST_MS, text.length * READ_MS));
   };
 
   fill();
