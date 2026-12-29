@@ -20,7 +20,7 @@ import { introduce } from './wiki_api.mjs';
 
 const again = process.argv.includes('--again'), [, , source, lookAt] = process.argv.filter((x) => x !== '--again');
 if (!source) { console.error('사용: node scripts/build_pages.mjs <답 폴더>'); process.exit(1); }
-const QUESTION = 'https://www.genrank.com/ko-kr/q/'; // lint:allow url GenRank 의 질문 쪽 주소. 답변이 어디서 왔는지 밝히는 링크
+const GENRANK = 'https://www.genrank.com', QUESTION = `${GENRANK}/ko-kr/q/`; // lint:allow url GenRank 의 첫 쪽과 질문 쪽 주소. 답변이 어디서 왔는지 밝히는 링크
 const AI_COUNT = 6, LISTED = 12, REGIONS = 10; // 질문과 지역이 이보다 많으면 나머지는 접어 둔다
 
 // ── 답 세기 ─────────────────────────────────────────────
@@ -95,20 +95,9 @@ const pageOf = (p, f) => landing({ file: p.file, title: `나만 아는 ${p.word}
 const kindLinks = PAGES.map((x) => [`${x.file}.html`, menuOf(x)]), { towns, townPage, townIndex } = townPages(weeks, { factsOf, items, until, open: OPEN, kinds: kindLinks }); // 지역별 쪽
 
 // ── 이용 방법의 「어디에서 찾나요?」 ─────────────────────
-// 모인 주 수가 같은 종류끼리 묶어 적는다. 쪽이 있는 종류에는 링크를 걸고, 나머지는 이름만 늘어놓고 질문 수를 더해 적는다
-const REST = '그 밖';
 const whereText = () => {
-  const spans = new Map(), all = new Set(), names = Object.keys(JSON.parse(readFileSync(new URL('../supabase/kinds.json', import.meta.url), 'utf8')));
-  const paged = PAGES.map((p) => ({ kinds: p.kinds, page: p })), rest = names.filter((k) => !PAGES.some((p) => p.kinds.includes(k))).map((k) => ({ kinds: [k] }));
-  for (const { kinds, page } of [...paged, ...rest]) {
-    const { questions, span } = factsOf({ kinds }); if (!questions.length) continue;
-    questions.forEach((q) => all.add(q.slug)); const group = spans.get(span) ?? { linked: [], names: [], n: 0 };
-    if (page) group.linked.push(`<a class="link" href="${page.file}.html">${menuOf(page)} ${count(questions.length)}개</a>`);
-    else { group.n += questions.length; if (kinds[0] !== REST) group.names.push(kinds[0]); }
-    spans.set(span, group);
-  }
-  const lines = [...spans].sort(([a], [b]) => b - a).map(([span, { linked, names: others, n }]) => `${[...linked, ...(n ? [`${others.length ? `${others.join(', ')} 등 ` : '그 밖의 '}질문 ${count(n)}개`] : [])].join(', ')}는 ${span > 1 ? `최대 ${span}주` : '최근 한 주'}`);
-  return `GenRank는 매주 AI ${AI_COUNT}곳에 같은 질문을 하고 답변을 모으는 서비스예요. 그중 질문 ${count(all.size)}개의 답변에서 찾아요. ${lines.join(', ')} 답변이 있어요. 카페와 맛집은 성수, 강릉, 전주 같은 <a class="link" href="town.html">${count(towns.length)}개 지역</a>에서 물어봤어요. ${korean(latest)}까지의 답변 기준이에요.`;
+  const facts = Object.keys(JSON.parse(readFileSync(new URL('../supabase/kinds.json', import.meta.url), 'utf8'))).map((k) => factsOf({ kinds: [k] })).filter((f) => f.questions.length), all = new Set(facts.flatMap((f) => f.questions.map((q) => q.slug)));
+  return `<a class="link" href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a>이 매주 ${Object.values(PALS).map(([, name]) => name).join(', ')}에 같은 질문을 하고 모은 답변에서 찾아요. 지금은 질문 ${count(all.size)}개의 답변이 있어요. AI의 답변은 매주 조금씩 달라서 최대 ${Math.max(...facts.map((f) => f.span))}주를 함께 봐요. ${korean(latest)}까지의 답변 기준이에요.`;
 };
 // 바닥글 메뉴는 종류별 쪽이 늘 때마다 함께 바뀐다. 없는 주소에서 열리는 404 는 주소가 / 로 시작해야 한다
 const foot = (at) => { const to = ([file, name]) => `<a href="${at}${file}.html">${name}</a>`; return `${[['find', '이름 찾기'], ['news', '꾀꼬리 소식'], ['quiz', '오늘의 문제'], ['how', '이용 방법'], ['town', '지역별로 보기']].map(to).join('')}<details><summary>종류별로 보기</summary><span>${PAGES.map((p) => to([p.file, menuOf(p)])).join('')}</span></details>`; };

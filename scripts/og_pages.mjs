@@ -1,5 +1,5 @@
 // 이름별, 지역별, 질문별 쪽의 링크를 보냈을 때 뜨는 그림(site/og/)을 찍고, 그 쪽에 적어 넣는다. 그림에는 결과를 적지 않아서 새 주가 와도 다시 찍지 않는다
-// 사용: node scripts/og_pages.mjs <사이트 주소> [--all]   그림이 없는 쪽만 찍는다. --all 은 모두 다시. 끊기면 다시 돌려 이어서 찍는다
+// 사용: node scripts/og_pages.mjs <사이트 주소> [--all]   그림이 없는 쪽만 찍는다. --all 은 모두 다시. --part=1/2, --part=2/2 처럼 나눠 함께 돌릴 수 있다. 끊기면 다시 돌려 이어서 찍는다
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { sleep, withBrowser } from './browser.mjs';
 
@@ -11,7 +11,8 @@ const STYLE = `.top,.sheet-top .ask,.name-go,.sheet-top~*,.foot{display:none!imp
 const [, , address, ...flags] = process.argv; if (!address) { console.error('사용: node scripts/og_pages.mjs <사이트 주소> [--all]'); process.exit(1); }
 const site = new URL('../site/', import.meta.url), folder = new URL('og/', site); mkdirSync(folder, { recursive: true });
 const pages = ['name', 'town', 'question'].flatMap((dir) => readdirSync(new URL(`${dir}/`, site)).filter((f) => f.endsWith('.html')).map((f) => ({ dir, name: f.slice(0, -5) }))).map((p) => ({ ...p, image: `og/${p.dir}-${p.name}.jpg`, html: `${p.dir}/${p.name}.html` }));
-const left = pages.filter((p) => flags.includes('--all') || !existsSync(new URL(p.image, site)));
+const [part, parts] = (flags.find((f) => f.startsWith('--part='))?.slice('--part='.length) ?? '1/1').split('/').map(Number);
+const left = pages.filter((p, i) => i % parts === part - 1 && (flags.includes('--all') || !existsSync(new URL(p.image, site))));
 if (left.length) await withBrowser({ width: WIDTH, height: HEIGHT }, async ({ open, run, shoot }) => {
   for (const [i, p] of left.entries()) {
     await open(new URL(`${p.dir}/${encodeURIComponent(p.name)}`, `${address.replace(/\/$/, '')}/`).href, "window.Art && document.querySelector('.kind-art svg')", STYLE);
